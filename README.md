@@ -2,12 +2,12 @@
 
 **Measuring and fixing how large-language-model tokenizers treat Dhivehi (ދިވެހި / Thaana script).**
 
-**Live interactive explorer:** https://raidwaleed.github.io/akuru/  
+**Live interactive explorer:** https://raidwaleed.github.io/akuru/ · **Live Dhivehi tokenizer sandbox (zero-backend):** https://raidwaleed.github.io/akuru/sandbox.html  
 **Preprint manuscript:** [`paper/akuru_preprint.md`](paper/akuru_preprint.md) · **Citation:** [`CITATION.cff`](CITATION.cff)
 
 Dhivehi is the national language of the Maldives, written right-to-left in **Thaana** (`U+0780–U+07BF`), an abugida with **no inherent vowel**: nearly every consonant (*akuru*, Unicode category `Lo`) carries a mandatory vowel or *sukun* combining mark (*fili*, Unicode category `Mn`). Every Thaana codepoint encodes to 2 UTF-8 bytes (`0xDE 0x80..0xBF`), so every syllable occupies 4 UTF-8 bytes.
 
-`akuru` (v0.3.0) benchmarks **24 production LLM tokenizers** (including 2026 releases `Qwen 3.5`, `OpenAI gpt-oss`, `GLM-5.3`, and `LFM2.5`) across **1,997 human-translated parallel sentences** from Microsoft Research's [NTREX-128](https://github.com/MicrosoftTranslator/NTREX) in **13 languages** plus **461 held-out Dhivehi Wikipedia articles** (952,846 chars), audits **deployed Dhivehi models on Hugging Face Hub**, ships **zero-wrapper native Hugging Face `tokenizer.json` repairs for both `Qwen3-8B` and `Llama-3.1-8B`**, and validates the gains at the **model level** via a **3-arm × 3-seed from-scratch causal Transformer Bits-Per-Byte (BPB) study**.
+`akuru` (**v0.4.0**) benchmarks **24 production LLM tokenizers** (including 2026 releases `Qwen 3.5`, `OpenAI gpt-oss`, `GLM-5.3`, and `LFM2.5`) across **1,997 human-translated parallel sentences** from Microsoft Research's [NTREX-128](https://github.com/MicrosoftTranslator/NTREX) — mapping the **full 128-language pre-tokenization shatter atlas** plus **461 held-out Dhivehi Wikipedia articles** (952,846 chars) — audits **deployed Dhivehi models on Hugging Face Hub**, ships **zero-wrapper native Hugging Face `tokenizer.json` repairs for `Qwen3` and `Llama 3.1`** plus a **zero-backend browser sandbox**, and validates gains across **from-scratch 3-seed causal Transformers**, **real pretrained `Qwen/Qwen3-0.6B-Base` embedding surgery**, and **Dhivehi morphology, orthographic corruption & Wikipedia RAG chunking**.
 
 *(Meta's 204-language FLORES-200 benchmark omits Dhivehi entirely, which is why recent multi-script audits missed Thaana and why NTREX-128 is used here.)*
 
@@ -15,41 +15,41 @@ Dhivehi is the national language of the Maldives, written right-to-left in **Tha
 
 ## Headline findings
 
-1. **World-record pre-tokenization shatter ceiling among whitespace-delimited scripts** *(extending Regmi et al., [arXiv:2608.26449](https://arxiv.org/abs/2608.26449), Aug 2026)*.
-   Under GPT-2 / HuggingFace `ByteLevel`'s letters-only regex (`\p{L}+`, missing `\p{M}`), Regmi et al.'s highest whitespace-delimited language across 26 FLORES-200 languages was Malayalam (`5.82×` shatter). On the exact same 1,997 NTREX-128 sentences, **Dhivehi shatters at `6.89×` (`7.85` tokens/word floor)** — exceeding **Malayalam (`6.06×`, `7.39` tok/w)**, **Tamil (`5.80×`)**, **Bengali (`4.01×`)**, **Nepali (`3.93×`)**, **Sinhala (`3.42×`)**, **Hindi (`2.92×`)**, and even **vocalized Arabic (`6.50×`)**. Because Thaana has zero inherent vowel, **49.7%** of all letter+mark codepoints in ordinary Dhivehi prose are `Mn` combining marks.
+1. **Full 128-language NTREX-128 Shatter Atlas: Dhivehi is #1 / 118 whitespace-delimited and #2 / 128 globally** *(extending Regmi et al., [arXiv:2608.26449](https://arxiv.org/abs/2608.26449), Aug 2026; `results/ntrex_shatter_atlas_128.json`)*.
+   Across all **128 distinct NTREX-128 languages** (118 whitespace-delimited + 10 non-whitespace, 128/128 script-vs-empirical agreement), under GPT-2 / HuggingFace `ByteLevel`'s letters-only regex (`\p{L}+`, missing `\p{M}`), **Dhivehi (`div`, Thaana)** ranks **#1 / 118** whitespace-delimited (**6.891×** shatter, **7.847** tok/word floor), **#2 / 128** globally behind only no-space Khmer (`khm`, `11.000×`), **#1 / 128** on `cl100k` floor vs English (**3.417×**), and **#1 / 128** on `Mn` combining-mark share (**49.70%**). In a controlled 10-sentence Semitic vocalization probe (`10/10` exact `strip_Mn` identity), everyday unedited Dhivehi (**7.281×**, 49.6% `Mn`) still exceeds fully vocalized Arabic (`arb_tashkeel`, **6.648×**, 44.7% `Mn`) and pointed Hebrew (`heb_niqqud`, **5.981×**, 44.2% `Mn`).
 2. **A 10.95× Token Tax on GPT-4o / o3 (`o200k_base`) and `OpenAI gpt-oss` — worsening cross-lingual Gini inequality.**
    When OpenAI doubled its vocabulary from `cl100k_base` (100k) to `o200k_base` (200k), it cut Malayalam (`9.45× → 2.03×`), Sinhala (`8.91× → 2.72×`), Tamil (`7.97× → 2.09×`), Bengali (`5.65× → 1.67×`), and Hindi (`4.91× → 1.62×`) — while leaving Dhivehi with **0 Thaana tokens** at **`10.95×`** (`[10.85, 11.05]`), actually *increasing* 13-language Gini inequality from **`0.3441 → 0.3587`** and leaving only **9.1%** of a 128k context window (`9,475` vs `103,750` English-equivalent words). **15 of 22 lossless production tokenizers** (including 2026 releases `OpenAI gpt-oss`, `GLM-5.3`, `LFM2.5`, and Indic `Sarvam-1`) have **0 valid Thaana tokens** and **100.0% UTF-8 byte splits**.
-3. **The `Qwen 3 → Qwen 3.5` natural experiment (2025 → 2026).**
-   `Qwen 3` (`\p{M}` missing) spends **9.99×** (`15.65` tok/word, `85.4%` UTF-8 splits, `100.0%` syllable splits, Rényi `0.287`). `Qwen 3.5` (2026, mark-aware regex) more than halves the tax to **4.78×** (`7.45` tok/word, `5.4%` UTF-8 splits, Rényi `0.681`), yet still splits **76.6%** of syllables and emits **39.1%** mark-initial tokens (detached *fili* with no base consonant — alongside `44.1%` for `Gemma 3` and `39.2%` for `mT5`).
-4. **Llama 4's `0xDE` Lead-Byte Trap & Silent `<unk>` Erasure.**
-   `Llama 4` (`4.96×`) fixes `\p{M}`, but raw byte-level BPE greedily merges `[fili_bytes + 0xDE]` across character boundaries, emitting **73.4% invalid partial UTF-8 tokens** and splitting **98.0%** of syllables. Meanwhile `XLM-RoBERTa` (`1.20×`) and `NLLB-200` (`1.77×`) erase Dhivehi into `<unk>` (`0.0%` round-trip).
-5. **Data-mixture ceiling sweep** *(replicating Regmi et al. §4 on Dhivehi)*.
-   Sweeping Dhivehi share from **5% → 95%** (19× more data) moves letters-only BPE fertility by only **−4.8%** (`5.22 → 4.97`, trapped at its `4.94` mathematical floor), whereas mark-aware BPE drops **−35.0%** (`4.03 → 2.62`) — **7.3× greater data responsiveness**.
-6. **Native Hugging Face `Qwen3-8B` repair (`akuru_qwen3_thaana_4096.json`) with 0/23,964 cross-lingual regressions.**
-   Combining Chaudhary's ([arXiv:2610.33016](https://arxiv.org/abs/2610.33016), Oct 2026) script-specific regex repair (`[\u07A6-\u07B0]` only) with Shahi / Ancoda's ([arXiv:2612.03368](https://arxiv.org/abs/2612.03368), Dec 2026) Ranked Protected Blocks inside Qwen 3's native BPE merge table (Block 0: 56 missing Thaana codepoints; Block 1: **all 429 canonical `consonant + fili` syllables** — 100.00% coverage; Block 2: 3,611 learned syllable merges) loads directly via stock `tokenizers.Tokenizer.from_file(...)` with zero custom wrapper:
-   - Cuts Qwen 3's Dhivehi tax from **`9.99× → 1.49×`** (`[1.48, 1.50]`), raising Rényi efficiency **`0.287 → 0.713`**
-   - **0.00% UTF-8 byte splits**, **0.00% syllable splits**, **100.0% exact round-trip**, and **0.089%** mark-initial tokens (exact `70 / 78,935` = the 70 orphaned-*fili* typos in source NTREX-128, zero created by the tokenizer)
-   - **0 token-ID mismatches out of 23,964 sentences across all 12 non-Dhivehi NTREX-128 languages** (`eng`, `mal`, `tam`, `ben`, `nep`, `sin`, `hin`, `urd`, `arb`, `ind`, `jpn`, `zho`).
-7. **Honest tight-budget SuperBPE finding** *(Liu et al., COLM 2025; [arXiv:2604.05192](https://arxiv.org/abs/2604.05192), COLM 2026)*.
-   Reallocating 512 of `+4,096` slots to Phase-2 cross-whitespace Dhivehi superwords (`+3,584` within-word + `512` superwords) stays 100% lossless with 0% splits, but slightly *worsens* held-out NTREX-128 news tax (`1.51× → 1.56×`) and Rényi efficiency (`0.653`), because Wikipedia-specific multi-word idioms (e.g., `ވަނަ އަހަރު`, `ވަނަ ދުވަހެވެ`) displace generalizable within-word morphemes at tight budgets.
+3. **The `Qwen 3 → Qwen 3.5` natural experiment (2025 → 2026) & Llama 4's `0xDE` backwards-slice trap.**
+   `Qwen 3` (`\p{M}` missing) spends **9.99×** (`15.65` tok/word, `85.4%` UTF-8 splits, `100.0%` syllable splits, Rényi `0.287`). `Qwen 3.5` (2026, mark-aware regex) more than halves the tax to **4.78×** (`7.45` tok/word, `5.4%` UTF-8 splits, Rényi `0.681`), yet still splits **76.6%** of syllables and emits **39.1%** mark-initial tokens (alongside `44.1%` for `Gemma 3` and `39.2%` for `mT5`). `Llama 4` (`4.96×`) fixes `\p{M}`, but raw byte-level BPE greedily merges `[fili_bytes + 0xDE]` across character boundaries, emitting **73.4% invalid partial UTF-8 tokens**, splitting **98.0%** of syllables, and exhibiting **91.4% backwards-slice inversion** on interior vowel edits. Meanwhile `XLM-RoBERTa` (`1.20×`) and `NLLB-200` (`1.77×`) erase Dhivehi into `<unk>` (`0.0%` round-trip).
+4. **Native Hugging Face `Qwen3` & `Llama 3.1` repairs with 0/23,964 cross-lingual regressions & real `Qwen/Qwen3-0.6B-Base` embedding surgery.**
+   Combining Chaudhary's ([arXiv:2610.33016](https://arxiv.org/abs/2610.33016), Oct 2026) script-specific regex repair (`[\u07A6-\u07B0]` only) with Shahi / Ancoda's ([arXiv:2612.03368](https://arxiv.org/abs/2612.03368), Dec 2026) Ranked Protected Blocks (Block 0: missing codepoints; Block 1: **all 429 canonical `consonant + fili` syllables** — 100.00% coverage; Block 2: learned syllable merges) cuts `Qwen 3` from **`9.99× → 1.49×`** and `Llama 3.1` from **`10.87× → 1.50×`** with **0.00% UTF-8/syllable splits** and **0 / 23,964 token-ID diffs** across 12 non-Dhivehi languages. Performing real embedding surgery on pretrained **`Qwen/Qwen3-0.6B-Base`** (`results/embed_init.json`, fixing both Chaudhary §V's `tokenizer_class` trap and Qwen3's 26 `added_tokens` ID collisions) with **`mean_subword`** initialization achieves **exact `0.0`** English original-vocab logit diff, **100.0%** English top-1 agreement, and cuts held-out Dhivehi BPB from **`2.1448 → 1.7338 (−19.2%) → 1.6746 (−21.9%)`** on NTREX-128 and **`2.0702 → 1.5935 (−23.0%) → 1.5409 (−25.6%)`** on clean held-out Wikipedia (`0/20` train overlap) with just 2,560 warm-up tokens.
+5. **Dhivehi morphological alignment, syllable-clean word rate & −86.9% Wikipedia RAG chunking** (`results/morph_bench.json`).
+   Across **9 canonical Dhivehi suffixes (`N = 26,944`)**, `akuru` patches achieve **99.91%** clean preservation (vs **0.00%–70.60%** across all 9 frontier tokenizers) and **100.00%** syllable-clean words (`N = 128,183`, vs **0.00%–3.92%**), while cutting lossless 512-token RAG chunks across 461 Dhivehi Wikipedia articles from **`3,363 → 451`** (**−86.6% / 7.46×**, `qwen3_akuru_4096`) and **`3,363 → 440`** (**−86.9% / 7.64×**, `llama3_akuru_4096`).
+6. **Zero-backend live browser sandbox (`docs/sandbox.html`) + honest tight-budget SuperBPE & `0xDE` anisotropy findings.**
+   Users can test the real trained `+4,096` `akuru` BPE live in any browser at [raidwaleed.github.io/akuru/sandbox.html](https://raidwaleed.github.io/akuru/sandbox.html) (78.6 KB self-contained HTML; 72,097/72,097 token IDs bit-for-bit cross-validated against Python across all 1,997 NTREX-128 sentences). We also report two honest negative/trade-off findings: (a) under Qwen3's tied LM head, `norm_matched_mean` amplifies `0xDE` constituent anisotropy (`cos = 0.6786`) and leaks `7.99%` English softmax mass zero-shot (unlike unscaled `mean_subword` at `0.0078%`), and (b) reallocating 512 of `+4,096` slots to cross-space `SuperBPE` superwords slightly worsens cross-domain news tax (`1.51× → 1.56×`).
 
 ---
 
-## Training-free pre-tokenization shatter ceiling (13 NTREX-128 languages)
+## Full 128-language NTREX-128 pre-tokenization shatter atlas
 
-Extending **Regmi et al. (Aug 2026, Table 4)** to Dhivehi on 1,997 parallel NTREX-128 sentences:
+Extending **Regmi et al. (Aug 2026)** across all **128 distinct NTREX-128 languages** (1,997 parallel sentences each; `results/ntrex_shatter_atlas_128.json` & `.csv`), cleanly partitioned into **118 whitespace-delimited** and **10 non-whitespace** languages (`128/128` script-vs-empirical agreement). Top 10 globally by GPT-2 `\p{L}+` shatter ratio:
 
-| Language | Script | Combining Mark Share | GPT-2 `\p{L}+` Shatter | GPT-2 Fertility Floor | Fixed `[\p{L}\p{M}]+` Floor | `cl100k` Floor vs EN |
-|---|---|---:|---:|---:|---:|---:|
-| **Dhivehi (`div`)** | **Thaana** | **49.7%** | **6.89×** | **7.85 tok/w** | 1.14 tok/w | **3.42×** |
-| Malayalam (`mal`) | Malayalam | 40.9% | 6.06× | 7.39 tok/w | 1.22 tok/w | 3.19× |
-| Tamil (`tam`) | Tamil | 41.2% | 5.80× | 6.97 tok/w | 1.20 tok/w | 3.00× |
-| Bengali (`ben`) | Bengali | 37.6% | 4.01× | 4.59 tok/w | 1.14 tok/w | 2.38× |
-| Nepali (`nep`) | Devanagari | 36.8% | 3.93× | 4.50 tok/w | 1.15 tok/w | 2.66× |
-| Sinhala (`sin`) | Sinhala | 34.8% | 3.42× | 4.17 tok/w | 1.22 tok/w | 2.44× |
-| Hindi (`hin`) | Devanagari | 30.8% | 2.92× | 3.25 tok/w | 1.11 tok/w | 2.64× |
-| Arabic (`arb`, unvocalized) | Arabic | 1.8% | 1.06× | 1.20 tok/w | 1.13 tok/w | 0.93× |
-| English / Urdu / Indonesian | Latin / Nastaliq | 0.0% | 1.00× | 1.08–1.17 | identical | 0.95–1.20× |
+| All | WS | Code | Language | Script | WS? | GPT-2 Shatter | GPT-2 tok/w | `cl100k` Shatter | `cl100k`/EN | Mark% (`Mn` / `Mc`) |
+|---:|---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 1 | — | `khm` | Khmer | Khmer | N | 11.000× | — | 6.218× | 2.408× | 37.3% (20.8 / 16.5) |
+| **2** | **1** | **`div`** | **Dhivehi (Divehi)** | **Thaana** | **Y** | **6.891×** | **7.847** | **4.299×** | **3.417×** | **49.7% (49.7 / 0.0)** |
+| 3 | — | `tha` | Thai | Thai | N | 6.703× | — | 4.381× | 1.192× | 20.3% (20.3 / 0.0) |
+| 4 | 2 | `mal` | Malayalam | Malayalam | Y | 6.064× | 7.394 | 3.815× | 2.873× | 40.9% (21.3 / 19.6) |
+| 5 | 3 | `tam` | Tamil | Tamil | Y | 5.799× | 6.969 | 3.671× | 2.995× | 41.2% (17.3 / 23.8) |
+| 6 | — | `mya` | Myanmar | Myanmar | N | 5.599× | — | 4.423× | 3.126× | 51.8% (30.2 / 21.5) |
+| 7 | 4 | `kan` | Kannada | Kannada | Y | 4.865× | 5.999 | 3.301× | 2.605× | 40.7% (22.6 / 18.1) |
+| 8 | 5 | `tel` | Telugu | Telugu | Y | 4.521× | 5.710 | 3.229× | 2.569× | 43.4% (32.2 / 11.3) |
+| 9 | 6 | `mar` | Marathi | Devanagari | Y | 4.296× | 4.944 | 2.942× | 2.589× | 39.7% (18.6 / 21.0) |
+| 10 | 7 | `ben` | Bengali | Bengali | Y | 4.008× | 4.589 | 2.708× | 2.376× | 37.6% (10.2 / 27.5) |
+
+*(Whitespace ranks #8–#10: Nepali `nep` `3.933×`, Gujarati `guj` `3.533×`, Sinhala `sin` `3.416×`.)*
+
+**Controlled Semitic Vocalization Probe** (10 parallel NTREX-128 sentences, exact `strip_Mn` identity verified `10/10`): everyday unedited **`div`** (`49.6% Mn`, **`7.281×`** GPT-2 shatter, `8.738` tok/w) still shatters worse than fully vocalized Arabic (`arb_tashkeel`: `44.7% Mn`, **`6.648×`**, `7.638` tok/w; everyday `arb` `1.000×`) and pointed Hebrew (`heb_niqqud`: `44.2% Mn`, **`5.981×`**, `7.000` tok/w; everyday `heb` `1.000×`).
 
 ---
 
@@ -138,6 +138,43 @@ Training identical **2.0M-parameter** Llama-style causal Transformers (`MiniLlam
 
 ---
 
+## Real pretrained `Qwen/Qwen3-0.6B-Base` embedding surgery (`results/embed_init.json`)
+
+Resizing real pretrained **`Qwen/Qwen3-0.6B-Base`** (`Qwen3ForCausalLM`, 28 layers, `d=1024`, tied embeddings, `151,936 → 156,032 = 1219×128`) by attaching our `+4,096` Thaana patch and comparing three embedding initializations zero-shot (ZS) and after just **2,560 warm-up tokens** (20 steps, frozen 28-layer backbone + frozen rows `0..151935`, sampled strictly from `data/wiki_dv_train.txt`, `0/20` verbatim overlap with held-out eval):
+
+| Strategy (exact same UTF-8 bytes) | EN Orig-Logit Diff | EN Top-1 (ZS → PW) | EN BPB (ZS → PW) | NTREX DV BPB (ZS → PW) | Clean Wiki DV BPB (ZS → PW) | Init L2 / Cos |
+|---|---:|---:|---:|---:|---:|---:|
+| `R0_base` (unpatched Qwen3-0.6B) | — | 100.0% | `1.2575` | `2.1448` | `2.0702` | `0.9677` / `0.0342` |
+| **`mean_subword`** | **`0.0`** | **`100.0% → 100.0%`** | **`1.2575 → 1.2575`** | **`1.7338 (−19.2%) → 1.6746 (−21.9%)`** | **`1.5935 (−23.0%) → 1.5409 (−25.6%)`** | `0.5005` / `0.6786` |
+| `norm_matched_mean` (1.93×) | `0.0` | `87.4% → 92.9%` | `1.2915 → 1.2736` | `2.1388 (−0.3%) → 2.0446 (−4.7%)` | `2.1248 (+2.6%) → 2.0203 (−2.4%)` | `0.9677` / `0.6786` |
+| `random_normal` | `0.0` | `99.4% → 99.4%` | `1.2599 → 1.2598` | `3.1176 (+45.4%) → 3.1611 (+47.4%)` | `2.8254 (+36.5%) → 2.8254 (+36.5%)` | `0.9663` / `0.0002` |
+
+- **Two production HF loading pitfalls audited & fixed**: (1) Chaudhary §V `tokenizer_class` trap — upstream `Qwen/Qwen3-0.6B-Base` ships `"tokenizer_class": "Qwen2Tokenizer"` (slow Python class), which bypasses patched `tokenizer.json` unless overridden to `"PreTrainedTokenizerFast"`; (2) Qwen3 `added_tokens` ID displacement — raw BPE append collides with 26 special tokens (`151643..151668`, shifting `<|endoftext|>`), resolved by pinning special + pad slots and placing the `+4,096` Thaana tokens at `151936..156031`.
+- **Honest `0xDE` tied-head anisotropy finding**: Because 50% of Thaana UTF-8 bytes are shared lead byte `0xDE`, constituent means shrink 48.3% in L2 norm (`0.5005` vs `0.9677`) with high pairwise cosine (`0.6786` vs `0.0342`). Rescaling up 1.93× under Qwen3's tied LM head (`norm_matched_mean`) inflates the shared softmax denominator zero-shot (7.99% leaked English mass, halved to 4.17% after warm-up), whereas unscaled **`mean_subword`** preserves **100.0% English top-1** (`0.0078%` leaked mass, exact `0.0` original-vocab logit drift) and cuts held-out Dhivehi BPB immediately zero-shot and further after warm-up.
+
+---
+
+## Dhivehi morphology, orthographic corruption & Wikipedia RAG audit (`results/morph_bench.json`)
+
+Evaluated with identical denominators across 11 tokenizers (9 frontier models + native HF `qwen3_akuru_4096` & `llama3_akuru_4096`):
+
+| Model | Suffix Preserved (`N=26,944`) | Syllable-Clean Words (`N=128,183`) | Backwards Inversion (`N=10,792`) | 512-tok RAG Chunks (med w) | 4,096-tok Chunks | 32,768-tok Chunks |
+|---|---:|---:|---:|---:|---:|---:|
+| `o200k` / `cl100k` / `llama3` | 0.00% | 0.00% | 0.0% *(20.5 tok/w)* | 3,363 (30.0w) | 414 | 52 |
+| `qwen3` | 0.00% | 0.00% | 0.0% *(19.1 tok/w)* | 3,137 (32.0w) | 386 | 49 |
+| `llama4` | 0.00% | 0.00% | **91.4%** *(9.99 tok/w)* | 1,550 (66.0w) | 192 | 24 |
+| `qwen35` (2026) | 44.07% | 2.16% | 28.9% *(8.84 tok/w)* | 1,534 (67.0w) | 191 | 24 |
+| `gemma3` | 39.07% | 3.92% | 44.8% *(7.03 tok/w)* | 1,179 (87.0w) | 147 | 19 |
+| `mt5` | 70.60% | 3.67% | 30.1% *(7.64 tok/w)* | 1,245 (82.0w) | 155 | 20 |
+| **`qwen3_akuru_4096`** | **99.91%** | **100.00%** | **0.0%** *(3.28 tok/w)* | **451 (236.0w · −86.6%)** | **57** | **8** |
+| **`llama3_akuru_4096`** | **99.91%** | **100.00%** | **0.0%** *(3.28 tok/w)* | **440 (242.0w · −86.9%)** | **55** | **7** |
+
+- **Morphology (`N = 26,944` across 9 canonical suffixes `-ތަކުގެ`, `-އަކުން`, `-އެވެ`, `-ތައް`, `-ގައި`, `-އަށް`, `-އިން`, `-އެއް`, `-ގެ`)**: `akuru` preserves **99.91%** cleanly (`0.00%` shattered), whereas 6 frontier models shatter **100.00%** (`qwen35` preserves only `-ގެ`, 0.0% on all 8 multi-syllable suffixes).
+- **Llama 4 backwards-slice inversion**: On interior *fili* edits (`N = 10,792`), `llama4` flips the *next* syllable's consonant **97.3%** of the time while coupling to its own consonant only **5.9%** of the time (**91.4%** backwards-slice inversion, plus **96.1%** cross-boundary shatter on suffix stripping). `akuru` achieves **0.0%** backwards-slice inversion and **100.0%** own-consonant coupling (while honestly documenting BPE's compression-vs-locality trade-off: `28.0%` other-syllable re-tokenization at `3.28` tok/word).
+- **Wikipedia RAG chunking (461 articles, 105,916 words)**: Lossless 512-token chunks drop by **−86.6% (7.46×)** for `qwen3_akuru_4096` (`3,363 → 451`) and **−86.9% (7.64×)** for `llama3_akuru_4096` (`3,363 → 440`), lifting median words per 512-token chunk from **30.0 → 236–242 words** (`~1.05` full articles vs `0.14`).
+
+---
+
 ## Live Hugging Face ecosystem census & orthographic stress tests
 
 - **Deployed Dhivehi models on Hugging Face Hub (`results/hf_census.json`)**: Out of **34** deployed Dhivehi text models with `tokenizer.json`, **67.6% (23/34)** are broken or fragmented — **20.6% (7/34)** silently erase Dhivehi into `<unk>` (including `nomic-ai/nomic-embed-text-v2-moe`), **41.2% (14/34)** heavily fragment words (`27–34` tokens on a 3-word sentence, including `shahukareem/dhivehi-roberta-base`), and **5.9% (2/34)** fall back to raw UTF-8 bytes. Across **70** top text-generation models on HF Hub, **65.7%** of repositories (**72.7%** of 30-day downloads) still ship a letters-only `\p{L}+` pre-tokenizer.
@@ -147,12 +184,12 @@ Training identical **2.0M-parameter** Llama-style causal Transformers (`MiniLlam
 
 ## Related work (2023–2026)
 
-- **Regmi, Pudasaini & Pun (Aug 2026)** — *Vowel Signs Are Not Letters: A Pre-tokenization Ceiling on Multilingual Tokenizer Fertility* ([arXiv:2608.26449](https://arxiv.org/abs/2608.26449)). Formalized `|T(s)| >= |P(s)|`, the 5%–95% mixture sweep, and 26-language shatter bounds on FLORES-200 (which omits Dhivehi). `akuru` extends their bound to Dhivehi on NTREX-128, showing Thaana (`6.89×`) exceeds their highest whitespace-delimited script (Malayalam, `6.06×`).
-- **Chaudhary (Oct 2026)** — *Merge-Based Vocabulary Extension Stalls at the Pre-Tokenizer* ([arXiv:2610.33016](https://arxiv.org/abs/2610.33016)). Introduced the 3-factor premium decomposition and script-specific English-preserving regex repair for Nepali. `akuru` adapts this to Thaana (`[\u07A6-\u07B0]`) inside `Qwen3-8B` and `Llama-3.1-8B` and verifies exact token-ID invariance across 12 non-Thaana languages (23,964 sentences).
+- **Regmi, Pudasaini & Pun (Aug 2026)** — *Vowel Signs Are Not Letters: A Pre-tokenization Ceiling on Multilingual Tokenizer Fertility* ([arXiv:2608.26449](https://arxiv.org/abs/2608.26449)). Formalized `|T(s)| >= |P(s)|`, the 5%–95% mixture sweep, and 26-language shatter bounds on FLORES-200 (which omits Dhivehi). `akuru` extends their bound across all **128 NTREX-128 languages**, proving Thaana (`6.891×`) is **#1 / 118** whitespace-delimited and **#2 / 128** globally.
+- **Chaudhary (Oct 2026)** — *Merge-Based Vocabulary Extension Stalls at the Pre-Tokenizer* ([arXiv:2610.33016](https://arxiv.org/abs/2610.33016)). Introduced the 3-factor premium decomposition, script-specific English-preserving regex repair, and §V `tokenizer_class` slow-tokenizer warning. `akuru` adapts this to Thaana (`[\u07A6-\u07B0]`) inside `Qwen3` and `Llama 3.1`, verifies 0/23,964 cross-lingual diffs across 12 languages, and runs real `Qwen/Qwen3-0.6B-Base` embedding surgery.
 - **Shahi / Ancoda Labs (Dec 2026)** — *Fewer Tokens Are Not Enough: A Devanagari Tokenizer with Protected Letter Units* ([arXiv:2612.03368](https://arxiv.org/abs/2612.03368)). Introduced Ranked Blocks (Block 0/1/2) inside an ordinary byte-level BPE merge table. Because Thaana has only 39×11 = 429 canonical syllables (no complex Brahmic conjuncts), Block 1 achieves **100.000% syllable coverage** inside a standard `tokenizer.json`.
 - **Darshana (Mar 2026)** — *Separate Before You Compress: The WWHO Tokenization Architecture* ([arXiv:2603.25309](https://arxiv.org/abs/2603.25309)); **Velayuthan & Sarveswaran (COLING 2025)** — *Grapheme Pair Encoding*.
 - **Liu et al. (COLM 2025) & Faster Superword Tokenization (COLM 2026, [arXiv:2604.05192](https://arxiv.org/abs/2604.05192))** — Two-phase SuperBPE / BoundlessBPE.
-- **Zouhar et al. (ACL 2023)** — Rényi efficiency; **Petrov et al. (NeurIPS 2023)** — Tokenization parity; **Foroutan et al. (2025) / [arXiv:2606.15044](https://arxiv.org/abs/2606.15044)** — Cross-lingual Gini coefficient.
+- **Gee et al. (2022)** — Fast vocabulary transfer / constituent mean initialization; **Zouhar et al. (ACL 2023)** — Rényi efficiency; **Petrov et al. (NeurIPS 2023)** — Tokenization parity; **Foroutan et al. (2025) / [arXiv:2606.15044](https://arxiv.org/abs/2606.15044)** — Cross-lingual Gini coefficient.
 
 ---
 
@@ -172,13 +209,21 @@ akuru run --data-dir data --results-dir results
 akuru patch --base qwen3 --budget 4096
 akuru patch --base llama3 --budget 4096
 
-# 4. Run live Hugging Face Dhivehi & top text-gen ecosystem census
-akuru census --out results/hf_census.json
+# 4. Build the full 128-language NTREX-128 shatter atlas (+ Semitic vocalization probe)
+akuru atlas128 --json-out results/ntrex_shatter_atlas_128.json --csv-out results/ntrex_shatter_atlas_128.csv
 
-# 5. Run the 3-arm x 3-seed from-scratch MiniLlamaLM Bits-Per-Byte study
+# 5. Run Dhivehi morphological alignment, orthographic corruption & Wikipedia RAG budget benchmarks
+akuru morph-bench --out results/morph_bench.json
+
+# 6. Run real pretrained Qwen/Qwen3-0.6B-Base embedding surgery & English logit-preservation audit
+akuru embed-init --out results/embed_init.json
+
+# 7. Run live Hugging Face Dhivehi & top text-gen ecosystem census & 3-seed MiniLlamaLM BPB study
+akuru census --out results/hf_census.json
 akuru eval-lm --data-dir data --out results/lm_bpb.json --steps 250
 
-# 6. Inspect any Dhivehi phrase live & verify all invariants
+# 8. Build the zero-backend live browser sandbox (docs/sandbox.html) & verify all tests
+akuru build-sandbox --out docs/sandbox.html
 akuru inspect "ދިވެހިރާއްޖޭގެ ވެރިރަށަކީ މާލެއެވެ."
 pytest -v
 ```

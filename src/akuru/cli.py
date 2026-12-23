@@ -1,4 +1,4 @@
-"""Command-line interface for running the akuru (v0.2.0) Dhivehi tokenizer benchmark."""
+"""Command-line interface for running the akuru (v0.4.0) Dhivehi tokenizer benchmark."""
 
 from __future__ import annotations
 
@@ -268,6 +268,29 @@ def main(argv: list[str] | None = None) -> int:
     p_lm.add_argument("--out", type=Path, default=Path("results/lm_bpb.json"))
     p_lm.add_argument("--steps", type=int, default=350)
 
+    p_a128 = sub.add_parser("atlas128", help="Build full 128-language NTREX-128 pre-tokenization shatter atlas")
+    p_a128.add_argument("--cache-dir", type=Path, default=Path("/tmp/ntrex128_all"))
+    p_a128.add_argument("--json-out", type=Path, default=Path("results/ntrex_shatter_atlas_128.json"))
+    p_a128.add_argument("--csv-out", type=Path, default=Path("results/ntrex_shatter_atlas_128.csv"))
+    p_a128.add_argument("--force-download", action="store_true")
+
+    p_mb = sub.add_parser("morph-bench", help="Run Dhivehi morphological alignment, orthographic & RAG budget benchmarks")
+    p_mb.add_argument("--ntrex-dv", type=Path, default=Path("data/ntrex128/div.txt"))
+    p_mb.add_argument("--wiki-eval", type=Path, default=Path("data/wiki_dv_eval.txt"))
+    p_mb.add_argument("--manifest", type=Path, default=Path("data/manifest.json"))
+    p_mb.add_argument("--out", type=Path, default=Path("results/morph_bench.json"))
+
+    p_ei = sub.add_parser("embed-init", help="Run pretrained Qwen3-0.6B-Base embedding surgery & logit-preservation benchmark")
+    p_ei.add_argument("--model-repo", type=str, default="Qwen/Qwen3-0.6B-Base")
+    p_ei.add_argument("--patch", type=Path, default=Path("results/patches/akuru_qwen3_thaana_4096.json"))
+    p_ei.add_argument("--out", type=Path, default=Path("results/embed_init.json"))
+    p_ei.add_argument("--warmup-steps", type=int, default=20)
+    p_ei.add_argument("--seed", type=int, default=42)
+
+    p_sb = sub.add_parser("build-sandbox", help="Build zero-backend live client-side Dhivehi tokenizer sandbox (docs/sandbox.html)")
+    p_sb.add_argument("--patch", type=Path, default=Path("results/patches/akuru_thaana_bpe_4096.json"))
+    p_sb.add_argument("--out", type=Path, default=Path("docs/sandbox.html"))
+
     args = parser.parse_args(argv)
     if args.cmd == "run":
         run_full_benchmark(args.data_dir, args.results_dir)
@@ -299,6 +322,55 @@ def main(argv: list[str] | None = None) -> int:
             total_steps=args.steps,
         )
         print(json.dumps(res["comparisons"], indent=2))
+    elif args.cmd == "atlas128":
+        from akuru.atlas128 import build_atlas
+
+        atlas = build_atlas(
+            cache_dir=args.cache_dir,
+            json_out=args.json_out,
+            csv_out=args.csv_out,
+            force_download=args.force_download,
+        )
+        print(json.dumps(atlas["dhivehi_summary"], indent=2))
+    elif args.cmd == "morph-bench":
+        from akuru.morph_bench import run_morph_benchmark
+
+        res = run_morph_benchmark(
+            ntrex_dv_path=args.ntrex_dv,
+            wiki_eval_path=args.wiki_eval,
+            manifest_path=args.manifest,
+            out_path=args.out,
+        )
+        print(json.dumps({
+            "out": str(args.out),
+            "models": len(res["models"]),
+            "paired_rag": res["benchmark_c_rag_context_window_audit"]["paired_comparisons"],
+        }, indent=2))
+    elif args.cmd == "embed-init":
+        from akuru.embed_init import run_embedding_init_benchmark
+
+        res = run_embedding_init_benchmark(
+            model_repo=args.model_repo,
+            patch_path=args.patch,
+            out_path=args.out,
+            warmup_steps=args.warmup_steps,
+            seed=args.seed,
+        )
+        print(json.dumps(res["summary"], indent=2))
+    elif args.cmd == "build-sandbox":
+        import importlib.util
+
+        repo_root = Path(__file__).resolve().parents[2]
+        script_path = repo_root / "scripts" / "build_live_sandbox.py"
+        if not script_path.exists():
+            script_path = Path("scripts/build_live_sandbox.py")
+        spec = importlib.util.spec_from_file_location("akuru_build_live_sandbox", script_path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Could not load sandbox builder script from {script_path}")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        meta = mod.build_sandbox(patch_path=args.patch, output_path=args.out)
+        print(json.dumps(meta, indent=2))
     return 0
 
 

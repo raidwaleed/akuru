@@ -1,0 +1,572 @@
+{
+  "model": {
+    "repo_id": "Qwen/Qwen3-0.6B-Base",
+    "architecture": "Qwen3ForCausalLM",
+    "num_hidden_layers": 28,
+    "hidden_size": 1024,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "tie_word_embeddings": true,
+    "base_vocab_size": 151936,
+    "resized_vocab_size": 156032,
+    "added_trainable_params": 4194304,
+    "dtype": "bfloat16 (backbone) / float32 (trainable new embeddings & loss)",
+    "sanity_check": {
+      "prompt": "The capital of France is",
+      "top3_predictions": [
+        {
+          "token": " Paris",
+          "token_id": 12095,
+          "prob": 0.3438
+        },
+        {
+          "token": " ____",
+          "token_id": 30743,
+          "prob": 0.1116
+        },
+        {
+          "token": " __",
+          "token_id": 1304,
+          "prob": 0.0677
+        }
+      ]
+    }
+  },
+  "tokenizer_alignment": {
+    "base_bpe_vocab_size": 151643,
+    "base_model_vocab_size": 151936,
+    "added_thaana_tokens": 4096,
+    "aligned_total_vocab_size": 156032,
+    "new_token_id_range": [
+      151936,
+      156031
+    ],
+    "tensor_core_multiple_of_128": true,
+    "endoftext_id_preserved": true,
+    "im_start_id_preserved": true,
+    "im_end_id_preserved": true
+  },
+  "hf_loading_pitfalls": {
+    "chaudhary_section_v_tokenizer_class_pitfall": {
+      "base_repo": "Qwen/Qwen3-0.6B-Base",
+      "upstream_tokenizer_class": "Qwen2Tokenizer",
+      "is_slow_python_class": true,
+      "pitfall_explanation": "Upstream Qwen3 tokenizer_config.json specifies tokenizer_class='Qwen2Tokenizer' (slow Python BPE reading vocab.json + merges.txt). Loading a directory containing a patched tokenizer.json alongside vocab.json/merges.txt without setting tokenizer_class='PreTrainedTokenizerFast' silently ignores the patched regex and merges.",
+      "recommended_tokenizer_class": "PreTrainedTokenizerFast",
+      "remediation": "Set tokenizer_class='PreTrainedTokenizerFast' in tokenizer_config.json and remove stale vocab.json/merges.txt when packaging a patched HF checkpoint."
+    },
+    "qwen3_added_token_id_displacement_pitfall": {
+      "raw_patch_path": "results/patches/akuru_qwen3_thaana_4096.json",
+      "raw_patch_special_token_collisions": 26,
+      "raw_patch_endoftext_id_expected": 151643,
+      "raw_patch_endoftext_id_observed": 155739,
+      "first_5_collisions": [
+        {
+          "id": 151643,
+          "thaana_piece": "Þģ",
+          "displaced_special_token": "<|endoftext|>"
+        },
+        {
+          "id": 151644,
+          "thaana_piece": "ÞĤ",
+          "displaced_special_token": "<|im_start|>"
+        },
+        {
+          "id": 151645,
+          "thaana_piece": "Þħ",
+          "displaced_special_token": "<|im_end|>"
+        },
+        {
+          "id": 151646,
+          "thaana_piece": "ÞĨ",
+          "displaced_special_token": "<|object_ref_start|>"
+        },
+        {
+          "id": 151647,
+          "thaana_piece": "Þĩ",
+          "displaced_special_token": "<|object_ref_end|>"
+        }
+      ],
+      "pitfall_explanation": "Qwen3 stores its 26 special tokens (151643..151668) only in added_tokens while padding model.embed_tokens to 151936. Appending new BPE tokens at 151643..155738 causes Rust tokenizers to shift <|endoftext|> from 151643 to 155739 and collide with existing special-token embedding rows.",
+      "remediation": "Pin original added_tokens (151643..151668) and reserved pad slots (151669..151935) in model.vocab, and place the +4,096 new Thaana tokens at 151936..156031 (156032 = 1219 * 128, preserving every base & special token ID bit-for-bit)."
+    }
+  },
+  "base_active_embedding_geometry": {
+    "num_rows": 151643,
+    "hidden_size": 1024,
+    "all_finite": true,
+    "coord_mean": -0.00019,
+    "coord_std": 0.030199,
+    "l2_norm_median": 0.9677,
+    "l2_norm_mean": 0.9566,
+    "l2_norm_min": 0.3447,
+    "l2_norm_max": 1.4251,
+    "mean_pairwise_cosine": 0.0342
+  },
+  "constituent_decomposition": {
+    "num_new_tokens": 4096,
+    "byte_roundtrip_mismatches": 0,
+    "constituent_len_min": 2,
+    "constituent_len_median": 9.0,
+    "constituent_len_mean": 10.2429,
+    "constituent_len_max": 37
+  },
+  "eval_corpora": {
+    "ntrex_en": {
+      "source": "data/ntrex128/eng.txt",
+      "sentences": 30,
+      "utf8_bytes": 3421,
+      "base_tokens": 714,
+      "patched_tokens": 714
+    },
+    "ntrex_dv": {
+      "source": "data/ntrex128/div.txt",
+      "sentences": 20,
+      "utf8_bytes": 5206,
+      "base_tokens": 4850,
+      "patched_tokens": 711,
+      "token_compression_ratio": 6.821
+    },
+    "wiki_dv_eval": {
+      "source": "data/wiki_dv_eval.txt",
+      "paragraphs": 20,
+      "utf8_bytes": 4748,
+      "base_tokens": 4401,
+      "patched_tokens": 651,
+      "token_compression_ratio": 6.76,
+      "clean_prose_filter": {
+        "qualifying_pool_size": 1169,
+        "selected_count": 20,
+        "min_thaana_ratio": 0.8734,
+        "mean_thaana_ratio": 0.9494,
+        "verbatim_overlaps_with_full_wiki_train": 0,
+        "verbatim_overlaps_with_ntrex_dv": 0
+      }
+    },
+    "eval_train_verbatim_overlaps": 0,
+    "wiki_dv_eval_train_verbatim_overlaps": 0,
+    "ntrex_dv_train_verbatim_overlaps": 0,
+    "wiki_dv_eval_ntrex_verbatim_overlaps": 0,
+    "zero_data_leakage_guarantee": "Warm-up tokens sampled exclusively from data/wiki_dv_train.txt (2,764 train articles); held-out BPB evaluated strictly on clean Thaana-majority (>=75% U+0780..U+07BF, excluding HTML/pipes/dotted-leaders/URLs) paragraphs evenly strided across disjoint data/wiki_dv_eval.txt (461 eval articles) and data/ntrex128/{div,eng}.txt (WMT19 news), with 0 verbatim overlaps verified against the full data/wiki_dv_train.txt. BOS=<|endoftext|>=151643 prepended so every UTF-8 byte is scored identically across R0_base and patched arms."
+  },
+  "warmup_config": {
+    "train_source": "data/wiki_dv_train.txt (first 600,000 chars)",
+    "train_pool_tokens": 148328,
+    "trainable_subset": "ONLY rows 151936..156031 (+4,096 new Thaana embeddings); all 28 layers and rows 0..151935 frozen",
+    "optimizer": "SGD(momentum=0.9) with cosine LR decay",
+    "optimizer_rationale": "Dense AdamW amplifies tiny negative softmax gradients on the ~95% absent new tokens per mini-batch into full -lr steps, degrading held-out BPB on rare tokens; momentum SGD updates rows proportionally to actual gradient magnitude.",
+    "steps": 20,
+    "batch_size": 2,
+    "seq_len": 64,
+    "total_tokens_seen": 2560,
+    "lr_start": 0.025,
+    "lr_end": 0.005,
+    "grad_clip": 1.0
+  },
+  "baselines": {
+    "R0_base": {
+      "description": "Unpatched Qwen/Qwen3-0.6B-Base (vocab=151936, raw-byte Thaana fragmentation)",
+      "ntrex_en": {
+        "bpb": 1.2575,
+        "mean_nll_per_token": 4.1763,
+        "total_utf8_bytes": 3421,
+        "total_tokens": 714,
+        "bytes_per_token": 4.7913
+      },
+      "ntrex_dv": {
+        "bpb": 2.1448,
+        "mean_nll_per_token": 1.5958,
+        "total_utf8_bytes": 5206,
+        "total_tokens": 4850,
+        "bytes_per_token": 1.0734
+      },
+      "wiki_dv": {
+        "bpb": 2.0702,
+        "mean_nll_per_token": 1.5481,
+        "total_utf8_bytes": 4748,
+        "total_tokens": 4401,
+        "bytes_per_token": 1.0788
+      }
+    }
+  },
+  "strategies": {
+    "random_normal": {
+      "init_geometry": {
+        "num_rows": 4096,
+        "hidden_size": 1024,
+        "all_finite": true,
+        "coord_mean": -0.000215,
+        "coord_std": 0.030203,
+        "l2_norm_median": 0.9663,
+        "l2_norm_mean": 0.9663,
+        "l2_norm_min": 0.8932,
+        "l2_norm_max": 1.0429,
+        "mean_pairwise_cosine": 0.0002,
+        "median_norm_ratio_vs_base": 0.9985
+      },
+      "zero_shot": {
+        "english_logit_preservation": {
+          "sentences_evaluated": 30,
+          "total_positions": 714,
+          "total_tokens": 714,
+          "total_utf8_bytes": 3421,
+          "token_id_mismatches": 0,
+          "max_abs_orig_logit_diff": 0.0,
+          "mean_abs_orig_logit_diff": 0.0,
+          "top1_agreement_rate": 0.994398,
+          "top1_mismatches": 4,
+          "mean_new_vocab_prob_mass": 0.00584272,
+          "max_new_vocab_prob_mass": 0.79509091,
+          "mean_kl_divergence_nats": 0.00782341,
+          "english_bpb_base": 1.257513,
+          "english_bpb_patched": 1.259868,
+          "english_bpb_delta": 0.002356
+        },
+        "ntrex_en": {
+          "bpb": 1.2599,
+          "total_utf8_bytes": 3421,
+          "total_tokens": 714,
+          "bytes_per_token": 4.7913
+        },
+        "ntrex_dv": {
+          "bpb": 3.1176,
+          "mean_nll_per_token": 15.8228,
+          "total_utf8_bytes": 5206,
+          "total_tokens": 711,
+          "bytes_per_token": 7.3221
+        },
+        "wiki_dv": {
+          "bpb": 2.8254,
+          "mean_nll_per_token": 14.2833,
+          "total_utf8_bytes": 4748,
+          "total_tokens": 651,
+          "bytes_per_token": 7.2934
+        },
+        "ntrex_dv_bpb_vs_r0_pct": 45.36,
+        "wiki_dv_bpb_vs_r0_pct": 36.48
+      },
+      "post_warmup": {
+        "steps": 20,
+        "tokens_seen": 2560,
+        "english_logit_preservation": {
+          "sentences_evaluated": 30,
+          "total_positions": 714,
+          "total_tokens": 714,
+          "total_utf8_bytes": 3421,
+          "token_id_mismatches": 0,
+          "max_abs_orig_logit_diff": 0.0,
+          "mean_abs_orig_logit_diff": 0.0,
+          "top1_agreement_rate": 0.994398,
+          "top1_mismatches": 4,
+          "mean_new_vocab_prob_mass": 0.00578193,
+          "max_new_vocab_prob_mass": 0.79325223,
+          "mean_kl_divergence_nats": 0.00769097,
+          "english_bpb_base": 1.257513,
+          "english_bpb_patched": 1.259829,
+          "english_bpb_delta": 0.002316
+        },
+        "ntrex_en_bpb": 1.2598,
+        "ntrex_dv_bpb": 3.1611,
+        "wiki_dv_bpb": 2.8254,
+        "ntrex_dv_bpb_vs_r0_pct": 47.38,
+        "wiki_dv_bpb_vs_r0_pct": 36.48,
+        "ntrex_dv_bpb_delta_from_zs": 0.0435,
+        "wiki_dv_bpb_delta_from_zs": 0.0,
+        "geometry": {
+          "num_rows": 4096,
+          "hidden_size": 1024,
+          "all_finite": true,
+          "coord_mean": -0.000215,
+          "coord_std": 0.030203,
+          "l2_norm_median": 0.9663,
+          "l2_norm_mean": 0.9663,
+          "l2_norm_min": 0.8932,
+          "l2_norm_max": 1.0429,
+          "mean_pairwise_cosine": 0.0002,
+          "median_norm_ratio_vs_base": 0.9985
+        }
+      },
+      "warmup_trajectory": [
+        {
+          "step": 10,
+          "tokens_seen": 1280,
+          "lr": 0.015826,
+          "train_loss": 14.953,
+          "grad_norm": 443.4951,
+          "ntrex_dv_bpb": 3.1166,
+          "wiki_dv_bpb": 2.8146,
+          "new_embed_l2_norm_median": 0.9663,
+          "new_embed_l2_norm_max": 1.0429
+        },
+        {
+          "step": 20,
+          "tokens_seen": 2560,
+          "lr": 0.005,
+          "train_loss": 16.0994,
+          "grad_norm": 1017.0335,
+          "ntrex_dv_bpb": 3.1611,
+          "wiki_dv_bpb": 2.8254,
+          "new_embed_l2_norm_median": 0.9663,
+          "new_embed_l2_norm_max": 1.0429,
+          "ntrex_en_bpb": 1.2598
+        }
+      ],
+      "elapsed_seconds": 101.21
+    },
+    "mean_subword": {
+      "init_geometry": {
+        "num_rows": 4096,
+        "hidden_size": 1024,
+        "all_finite": true,
+        "coord_mean": -0.001122,
+        "coord_std": 0.016186,
+        "l2_norm_median": 0.5005,
+        "l2_norm_mean": 0.5169,
+        "l2_norm_min": 0.417,
+        "l2_norm_max": 0.7217,
+        "mean_pairwise_cosine": 0.6786,
+        "median_norm_ratio_vs_base": 0.5172
+      },
+      "zero_shot": {
+        "english_logit_preservation": {
+          "sentences_evaluated": 30,
+          "total_positions": 714,
+          "total_tokens": 714,
+          "total_utf8_bytes": 3421,
+          "token_id_mismatches": 0,
+          "max_abs_orig_logit_diff": 0.0,
+          "mean_abs_orig_logit_diff": 0.0,
+          "top1_agreement_rate": 1.0,
+          "top1_mismatches": 0,
+          "mean_new_vocab_prob_mass": 7.79e-05,
+          "max_new_vocab_prob_mass": 0.00225192,
+          "mean_kl_divergence_nats": 7.793e-05,
+          "english_bpb_base": 1.257513,
+          "english_bpb_patched": 1.257536,
+          "english_bpb_delta": 2.3e-05
+        },
+        "ntrex_en": {
+          "bpb": 1.2575,
+          "total_utf8_bytes": 3421,
+          "total_tokens": 714,
+          "bytes_per_token": 4.7913
+        },
+        "ntrex_dv": {
+          "bpb": 1.7338,
+          "mean_nll_per_token": 8.7995,
+          "total_utf8_bytes": 5206,
+          "total_tokens": 711,
+          "bytes_per_token": 7.3221
+        },
+        "wiki_dv": {
+          "bpb": 1.5935,
+          "mean_nll_per_token": 8.056,
+          "total_utf8_bytes": 4748,
+          "total_tokens": 651,
+          "bytes_per_token": 7.2934
+        },
+        "ntrex_dv_bpb_vs_r0_pct": -19.16,
+        "wiki_dv_bpb_vs_r0_pct": -23.03
+      },
+      "post_warmup": {
+        "steps": 20,
+        "tokens_seen": 2560,
+        "english_logit_preservation": {
+          "sentences_evaluated": 30,
+          "total_positions": 714,
+          "total_tokens": 714,
+          "total_utf8_bytes": 3421,
+          "token_id_mismatches": 0,
+          "max_abs_orig_logit_diff": 0.0,
+          "mean_abs_orig_logit_diff": 0.0,
+          "top1_agreement_rate": 1.0,
+          "top1_mismatches": 0,
+          "mean_new_vocab_prob_mass": 7.893e-05,
+          "max_new_vocab_prob_mass": 0.00228238,
+          "mean_kl_divergence_nats": 7.897e-05,
+          "english_bpb_base": 1.257513,
+          "english_bpb_patched": 1.257536,
+          "english_bpb_delta": 2.4e-05
+        },
+        "ntrex_en_bpb": 1.2575,
+        "ntrex_dv_bpb": 1.6746,
+        "wiki_dv_bpb": 1.5409,
+        "ntrex_dv_bpb_vs_r0_pct": -21.92,
+        "wiki_dv_bpb_vs_r0_pct": -25.57,
+        "ntrex_dv_bpb_delta_from_zs": -0.0592,
+        "wiki_dv_bpb_delta_from_zs": -0.0526,
+        "geometry": {
+          "num_rows": 4096,
+          "hidden_size": 1024,
+          "all_finite": true,
+          "coord_mean": -0.001122,
+          "coord_std": 0.016187,
+          "l2_norm_median": 0.5004,
+          "l2_norm_mean": 0.5169,
+          "l2_norm_min": 0.4198,
+          "l2_norm_max": 0.7216,
+          "mean_pairwise_cosine": 0.6786,
+          "median_norm_ratio_vs_base": 0.5171
+        }
+      },
+      "warmup_trajectory": [
+        {
+          "step": 10,
+          "tokens_seen": 1280,
+          "lr": 0.015826,
+          "train_loss": 8.0709,
+          "grad_norm": 11.5172,
+          "ntrex_dv_bpb": 1.7051,
+          "wiki_dv_bpb": 1.5627,
+          "new_embed_l2_norm_median": 0.5006,
+          "new_embed_l2_norm_max": 0.7216
+        },
+        {
+          "step": 20,
+          "tokens_seen": 2560,
+          "lr": 0.005,
+          "train_loss": 8.7309,
+          "grad_norm": 314.0352,
+          "ntrex_dv_bpb": 1.6746,
+          "wiki_dv_bpb": 1.5409,
+          "new_embed_l2_norm_median": 0.5004,
+          "new_embed_l2_norm_max": 0.7216,
+          "ntrex_en_bpb": 1.2575
+        }
+      ],
+      "elapsed_seconds": 102.19
+    },
+    "norm_matched_mean": {
+      "init_geometry": {
+        "num_rows": 4096,
+        "hidden_size": 1024,
+        "all_finite": true,
+        "coord_mean": -0.002107,
+        "coord_std": 0.030167,
+        "l2_norm_median": 0.9677,
+        "l2_norm_mean": 0.9677,
+        "l2_norm_min": 0.9677,
+        "l2_norm_max": 0.9677,
+        "mean_pairwise_cosine": 0.6786,
+        "median_norm_ratio_vs_base": 1.0
+      },
+      "zero_shot": {
+        "english_logit_preservation": {
+          "sentences_evaluated": 30,
+          "total_positions": 714,
+          "total_tokens": 714,
+          "total_utf8_bytes": 3421,
+          "token_id_mismatches": 0,
+          "max_abs_orig_logit_diff": 0.0,
+          "mean_abs_orig_logit_diff": 0.0,
+          "top1_agreement_rate": 0.87395,
+          "top1_mismatches": 90,
+          "mean_new_vocab_prob_mass": 0.07990755,
+          "max_new_vocab_prob_mass": 0.98479152,
+          "mean_kl_divergence_nats": 0.11286346,
+          "english_bpb_base": 1.257513,
+          "english_bpb_patched": 1.291497,
+          "english_bpb_delta": 0.033984
+        },
+        "ntrex_en": {
+          "bpb": 1.2915,
+          "total_utf8_bytes": 3421,
+          "total_tokens": 714,
+          "bytes_per_token": 4.7913
+        },
+        "ntrex_dv": {
+          "bpb": 2.1388,
+          "mean_nll_per_token": 10.855,
+          "total_utf8_bytes": 5206,
+          "total_tokens": 711,
+          "bytes_per_token": 7.3221
+        },
+        "wiki_dv": {
+          "bpb": 2.1248,
+          "mean_nll_per_token": 10.7415,
+          "total_utf8_bytes": 4748,
+          "total_tokens": 651,
+          "bytes_per_token": 7.2934
+        },
+        "ntrex_dv_bpb_vs_r0_pct": -0.28,
+        "wiki_dv_bpb_vs_r0_pct": 2.64
+      },
+      "post_warmup": {
+        "steps": 20,
+        "tokens_seen": 2560,
+        "english_logit_preservation": {
+          "sentences_evaluated": 30,
+          "total_positions": 714,
+          "total_tokens": 714,
+          "total_utf8_bytes": 3421,
+          "token_id_mismatches": 0,
+          "max_abs_orig_logit_diff": 0.0,
+          "mean_abs_orig_logit_diff": 0.0,
+          "top1_agreement_rate": 0.928571,
+          "top1_mismatches": 51,
+          "mean_new_vocab_prob_mass": 0.04172387,
+          "max_new_vocab_prob_mass": 0.95740682,
+          "mean_kl_divergence_nats": 0.0535054,
+          "english_bpb_base": 1.257513,
+          "english_bpb_patched": 1.273624,
+          "english_bpb_delta": 0.016111
+        },
+        "ntrex_en_bpb": 1.2736,
+        "ntrex_dv_bpb": 2.0446,
+        "wiki_dv_bpb": 2.0203,
+        "ntrex_dv_bpb_vs_r0_pct": -4.67,
+        "wiki_dv_bpb_vs_r0_pct": -2.41,
+        "ntrex_dv_bpb_delta_from_zs": -0.0942,
+        "wiki_dv_bpb_delta_from_zs": -0.1045,
+        "geometry": {
+          "num_rows": 4096,
+          "hidden_size": 1024,
+          "all_finite": true,
+          "coord_mean": -0.002107,
+          "coord_std": 0.030166,
+          "l2_norm_median": 0.9677,
+          "l2_norm_mean": 0.9676,
+          "l2_norm_min": 0.9617,
+          "l2_norm_max": 0.9763,
+          "mean_pairwise_cosine": 0.6788,
+          "median_norm_ratio_vs_base": 1.0
+        }
+      },
+      "warmup_trajectory": [
+        {
+          "step": 10,
+          "tokens_seen": 1280,
+          "lr": 0.015826,
+          "train_loss": 10.5294,
+          "grad_norm": 12.6715,
+          "ntrex_dv_bpb": 2.0922,
+          "wiki_dv_bpb": 2.0669,
+          "new_embed_l2_norm_median": 0.9677,
+          "new_embed_l2_norm_max": 0.9732
+        },
+        {
+          "step": 20,
+          "tokens_seen": 2560,
+          "lr": 0.005,
+          "train_loss": 10.5624,
+          "grad_norm": 175.1157,
+          "ntrex_dv_bpb": 2.0446,
+          "wiki_dv_bpb": 2.0203,
+          "new_embed_l2_norm_median": 0.9677,
+          "new_embed_l2_norm_max": 0.9763,
+          "ntrex_en_bpb": 1.2736
+        }
+      ],
+      "elapsed_seconds": 103.73
+    }
+  },
+  "summary": {
+    "best_zero_shot_strategy": "mean_subword",
+    "best_post_warmup_strategy": "mean_subword",
+    "all_strategies_exact_zero_orig_logit_drift_zero_shot": true,
+    "all_strategies_exact_zero_orig_logit_drift_post_warmup": true,
+    "key_scientific_finding": "Because every Thaana UTF-8 codepoint shares leading byte 0xDE (50% of constituent bytes), constituent-mean initialization suffers 48.3% L2 norm shrinkage (0.5005 vs 0.9677 base median) AND high anisotropy (pairwise cosine 0.6786 vs 0.0342 base). Under Qwen3's tied LM head, rescaling those anisotropic vectors up by 1.93x (norm_matched_mean) inflates the shared softmax denominator, causing a zero-shot English shift and initial Dhivehi BPB deficit that rapid embedding-only warm-up reverses. Unscaled mean_subword keeps English softmax leakage near zero while immediately beating R0_base zero-shot and improving further with just 2,560 Dhivehi warm-up tokens."
+  },
+  "elapsed_seconds": 370.82
+}
