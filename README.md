@@ -119,7 +119,7 @@ All extensions are trained strictly on `data/wiki_dv_train.txt` (2,764 Dhivehi W
 | **Native HF `Qwen3` + `akuru` Ranked Blocks (+4,096)** | **1.49×** | **0.00%** | **0.00%** | **0.00%** | **0 / 23,964 diffs (12 langs)** |
 | **Native HF `Llama 3.1` + `akuru` Ranked Blocks (+4,096)** | **1.50×** | **0.00%** | **0.00%** | **0.00%** | **0 / 23,964 diffs (12 langs)** |
 
-Both zero-wrapper native `tokenizer.json` patches load directly via `tokenizers.Tokenizer.from_file(...)` and are attached to the [GitHub Release `v0.3.0`](https://github.com/raidwaleed/akuru/releases).
+Both zero-wrapper native `tokenizer.json` patches load directly via `tokenizers.Tokenizer.from_file(...)` and reproduce deterministically in seconds via `akuru patch --base qwen3` and `akuru patch --base llama3`.
 
 ---
 
