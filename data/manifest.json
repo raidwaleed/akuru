@@ -1,0 +1,68 @@
+{
+  "ntrex128": {
+    "eng": {
+      "source_file": "newstest2019-src.eng.txt",
+      "lines": 1997,
+      "sha256": "389e8f5796c66db4f646dfad33e1ec622d74767af5ef112b42a1f2cd814df3cc"
+    },
+    "div": {
+      "source_file": "newstest2019-ref.div.txt",
+      "lines": 1997,
+      "sha256": "2f15e61af304a476692ab6b977d016418ca6fa35a6eb0eebac3c64029c49d2d5"
+    },
+    "arb": {
+      "source_file": "newstest2019-ref.arb.txt",
+      "lines": 1997,
+      "sha256": "d271c8645933421f760eba8ed8cc1ceaaa052f917d9c2839b8abb27e0ded71e6"
+    },
+    "urd": {
+      "source_file": "newstest2019-ref.urd.txt",
+      "lines": 1997,
+      "sha256": "e069058861f5f285c159dbdcf9c40a75fcf897ab4191ca3fadbdd815048f5abe"
+    },
+    "ben": {
+      "source_file": "newstest2019-ref.ben.txt",
+      "lines": 1997,
+      "sha256": "7fae73a2d1d24fdcb47f68a0691253cda05fa55c5ca944bc3cdf8eb2945825f1"
+    },
+    "hin": {
+      "source_file": "newstest2019-ref.hin.txt",
+      "lines": 1997,
+      "sha256": "10d612b3960dc1f90d297aff7e3c6d39e6eb7221b912cef0c053d9f510e41bbc"
+    },
+    "sin": {
+      "source_file": "newstest2019-ref.sin.txt",
+      "lines": 1997,
+      "sha256": "041a0e9a52887ab3d8d5e8e6791a9fbe67ac2609cb4e50250c735c00c8b4cf8d"
+    },
+    "tam": {
+      "source_file": "newstest2019-ref.tam.txt",
+      "lines": 1997,
+      "sha256": "dbc64d8191738c0bad1b6ee0e4357edfa18a02dedd15cb523ae4c9205dce55eb"
+    },
+    "ind": {
+      "source_file": "newstest2019-ref.ind.txt",
+      "lines": 1997,
+      "sha256": "a28ea049cc73a7042bbea75abd6ed02a24362d3cf8d1a1cc519a7efd8bf5ceb5"
+    },
+    "jpn": {
+      "source_file": "newstest2019-ref.jpn.txt",
+      "lines": 1997,
+      "sha256": "4debd275d04414b71c95bad5f68e7275174e32a4ed33ece1b9a43a227aea2fca"
+    },
+    "zho": {
+      "source_file": "newstest2019-ref.zho-CN.txt",
+      "lines": 1997,
+      "sha256": "8bcd6f0868d33f26c8da12f55a82f66088a7b60a5f7b0b1a99dcec51daa8054a"
+    }
+  },
+  "wiki_dv": {
+    "source": "huggingface:alakxender/wikipedia-div-thaa",
+    "source_parquet_sha256": "ba0b99410cbc37917a2f3efdfb6a8846c3057d35c4fae6d7ed4d6a5db1ceec0f",
+    "total_substantive_articles": 3225,
+    "train_articles": 2764,
+    "train_chars": 6065663,
+    "eval_articles": 461,
+    "eval_chars": 952846
+  }
+}

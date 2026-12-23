@@ -1,0 +1,21 @@
+key,name,org,vocab_size,token_tax,median_sentence_tax,utf8_byte_split_rate,syllable_split_rate,invalid_utf8_token_rate,roundtrip_exact_rate,unk_sentence_rate,dv_chars_per_token,dv_equiv_en_words_per_128k_ctx,failure_mode
+mt5,mT5,Google,250100,3.1766,3.2,1.5e-05,0.613037,3.9e-05,1.0,0.0,1.472,26065,syllable_splitting
+gemma3,Gemma 3,Google,262145,3.6311,3.6364,2.6e-05,0.644014,7.3e-05,1.0,0.0,1.5774,27932,syllable_splitting
+llama4,Llama 4,Meta,201135,4.9632,5.0,0.367339,0.980258,0.733557,1.0,0.0,1.1704,20725,utf8_boundary_straddling
+gemma2,Gemma 2,Google,256000,5.7317,5.75,3.8e-05,1.0,6.6e-05,1.0,0.0,1.002,17743,syllable_splitting
+sarvam1,Sarvam-1 (Indic),Sarvam AI,68096,9.1259,9.1429,1.0,1.0,0.93159,1.0,0.0,0.5321,9422,byte_fallback_explosion
+mistral_v03,Mistral v0.3,Mistral,32768,9.7563,9.871,1.0,1.0,0.930651,1.0,0.0,0.5326,9431,byte_fallback_explosion
+qwen3,Qwen 3,Alibaba,151669,9.9899,10.05,0.854209,1.0,0.855748,1.0,0.0,0.5733,10152,consonant_fili_asymmetry
+qwen25,Qwen 2.5,Alibaba,151665,9.9899,10.05,0.854209,1.0,0.855748,1.0,0.0,0.5733,10152,consonant_fili_asymmetry
+bloom,BLOOM,BigScience,250680,10.0972,10.0833,1.0,1.0,0.989847,1.0,0.0,0.5665,10031,byte_fallback_explosion
+smollm2,SmolLM2,Hugging Face,49152,10.4081,10.4545,1.0,1.0,0.934555,1.0,0.0,0.5338,9452,byte_fallback_explosion
+mistral_nemo,Mistral Nemo (Tekken),Mistral,131072,10.5361,10.5667,1.0,1.0,0.933622,1.0,0.0,0.5343,9461,byte_fallback_explosion
+deepseek_v3,DeepSeek-V3,DeepSeek,128818,10.8171,10.8462,1.0,1.0,0.934951,1.0,0.0,0.5351,9474,byte_fallback_explosion
+cl100k,GPT-4 (cl100k),OpenAI,100277,10.8695,10.9,1.0,1.0,0.935047,1.0,0.0,0.535,9474,byte_fallback_explosion
+phi4,Phi-4,Microsoft,100352,10.8695,10.9,1.0,1.0,0.935047,1.0,0.0,0.535,9474,byte_fallback_explosion
+olmo2,OLMo 2,AllenAI,100278,10.8695,10.9,1.0,1.0,0.935047,1.0,0.0,0.535,9474,byte_fallback_explosion
+llama3,Llama 3.1,Meta,128256,10.8716,10.9,1.0,1.0,0.934949,1.0,0.0,0.5351,9474,byte_fallback_explosion
+r50k,GPT-2 (r50k),OpenAI,50257,10.8931,10.9091,1.0,1.0,0.937075,1.0,0.0,0.5351,9475,byte_fallback_explosion
+o200k,GPT-4o / o3 (o200k),OpenAI,200019,10.9502,11.0,1.0,1.0,0.934952,1.0,0.0,0.5351,9475,byte_fallback_explosion
+xlmr,XLM-RoBERTa,Meta,250002,1.2036,1.2188,0.0,0.0,0.0,0.0,1.0,4.2676,75569,unk_erasure
+nllb200,NLLB-200,Meta,256204,1.7683,1.7778,0.0,0.0,0.0,0.0,1.0,2.8946,51255,unk_erasure
