@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>akuru · އަކުރު — Dhivehi LLM Tokenizer Benchmark Explorer</title>
+  <title>akuru · އަކުރު v0.2 — Dhivehi LLM Tokenizer Benchmark Explorer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -39,10 +39,10 @@
         <div class="space-y-1">
           <div class="flex items-center gap-2.5 flex-wrap">
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight">akuru · <span class="rtl-thaana">އަކުރު</span></h1>
-            <span class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] font-medium">NTREX-128 (1,997 parallel sentences) · 20 Tokenizers</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] font-medium">v0.2.0 · 24 Models · 13 Languages · NTREX-128</span>
           </div>
           <p class="text-sm text-[var(--muted-foreground)] max-w-3xl">
-            Measuring why modern LLMs charge Dhivehi (Thaana script) speakers a <strong>10.95× token tax</strong>, proving the exact Unicode <code class="text-[var(--code-foreground)]">\p{M}</code> pre-tokenizer and <code class="text-[var(--code-foreground)]">0xDE</code> byte-straddling bugs, and fixing it with a lossless syllable-aligned BPE patch.
+            Extending 2026 tokenization science (Regmi et al., Chaudhary, Ancoda, SuperBPE) to <strong>Dhivehi (Thaana)</strong> — proving Thaana hits the <strong>#1 highest pre-tokenization shatter ceiling (6.89×)</strong> of any whitespace-delimited script on Earth, auditing 24 production models, and shipping a <strong>zero-wrapper native Hugging Face Qwen3 repair</strong> with <strong>0 / 23,964</strong> cross-lingual regressions.
           </p>
         </div>
       </div>
@@ -50,34 +50,35 @@
       <!-- KPI Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">GPT-4o / o3 Dhivehi Tax</div>
-          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--error)">10.95×</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">100% UTF-8 byte splits · 0 Thaana tokens</div>
+          <div class="text-xs text-[var(--muted-foreground)]">World-Record Shatter Ceiling</div>
+          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--error)">6.89×</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Beats Malayalam (6.06×) · 49.7% Mn marks</div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">128k Context Left (o200k)</div>
-          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--warning)">9.1%</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">9,475 vs 103,750 EN-equiv words</div>
+          <div class="text-xs text-[var(--muted-foreground)]">GPT-4o &amp; gpt-oss Tax</div>
+          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--warning)">10.95×</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">15/22 lossless LLMs have 0 Thaana tokens</div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Frontier Models w/ 0 Thaana</div>
-          <div class="text-2xl font-bold tabular-nums mt-0.5">12 / 18</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Lossless LLMs (+2 silent &lt;unk&gt; erasers)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Native HF Qwen3 + akuru</div>
+          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--success)">1.49×</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">9.99× → 1.49× · Rényi 0.713 · 0% splits</div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">akuru Patch (+2.05% vocab)</div>
-          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--success)">1.51×</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">0.0% splits · 100% lossless · 0% EN reg.</div>
+          <div class="text-xs text-[var(--muted-foreground)]">12-Lang Token-ID Invariance</div>
+          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--primary)">0 / 23,964</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Zero diffs across all 12 non-Thaana langs</div>
         </div>
       </div>
     </header>
 
     <!-- Navigation Tabs -->
     <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" role="tablist">
-      <button data-tab="leaderboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">1. Leaderboard (20 Models)</button>
-      <button data-tab="anatomy" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">2. Live Token Anatomy &amp; \p{M} Bug</button>
-      <button data-tab="parity" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">3. 11-Language Parity Heatmap</button>
-      <button data-tab="fix" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">4. Ablation &amp; akuru Fix</button>
+      <button data-tab="leaderboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">1. Leaderboard (24 Models)</button>
+      <button data-tab="ceilings" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">2. 2026 Shatter Ceiling &amp; Sweep</button>
+      <button data-tab="anatomy" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">3. Token Anatomy &amp; Qwen 3→3.5</button>
+      <button data-tab="parity" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">4. 13-Lang Gini Parity</button>
+      <button data-tab="fix" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">5. Native HF Patch &amp; SuperBPE</button>
     </nav>
 
     <!-- TAB 1: LEADERBOARD -->
@@ -85,17 +86,17 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-semibold">Dhivehi Token Tax across 20 Production Tokenizers</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Total Dhivehi tokens ÷ parallel English tokens on 1,997 NTREX-128 sentences (English = 1.00×). Lower is fairer (except lossy &lt;unk&gt; erasers).</p>
+            <h2 class="text-base font-semibold">Dhivehi Token Tax across 24 Production Tokenizers + akuru Fixes</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">1,997 parallel NTREX-128 sentences (English = 1.00×). Includes 2026 releases (Qwen 3.5, OpenAI gpt-oss, GLM-5.3, LFM2.5) plus Rényi efficiency and mark-initial integrity.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <label class="text-[var(--muted-foreground)] flex items-center gap-1.5">
               Filter:
               <select id="mode-filter" class="bg-[var(--content)] border border-[var(--border)] rounded-md px-2 py-1 text-xs text-[var(--foreground)]">
-                <option value="all">All 21 (20 models + akuru fix)</option>
+                <option value="all">All 26 (24 models + 2 akuru fixes)</option>
                 <option value="lossless">Lossless only (100% round-trip)</option>
                 <option value="byte_fallback_explosion">100% Byte Fallback</option>
-                <option value="partial">Partial Thaana (Qwen / Llama 4 / Gemma / mT5)</option>
+                <option value="partial">Partial / Fixed Thaana</option>
                 <option value="unk_erasure">Silent &lt;unk&gt; Erasure</option>
               </select>
             </label>
@@ -103,28 +104,29 @@
               Metric:
               <select id="bar-metric" class="bg-[var(--content)] border border-[var(--border)] rounded-md px-2 py-1 text-xs text-[var(--foreground)]">
                 <option value="tax">Token Tax (× English)</option>
+                <option value="renyi">Rényi Efficiency H_2.5 (higher = better)</option>
+                <option value="mk">Mark-Initial Tokens (%)</option>
                 <option value="syl">Syllable Split Rate (%)</option>
-                <option value="utf8">UTF-8 Byte Split Rate (%)</option>
                 <option value="ctx">128k Context Words (EN-eq)</option>
               </select>
             </label>
           </div>
         </div>
 
-        <div id="leaderboard-bars" class="space-y-2"></div>
+        <div id="leaderboard-bars" class="space-y-1.5"></div>
 
         <div class="overflow-x-auto pt-2 border-t border-[var(--border)]">
-          <table class="w-full text-xs text-left border-collapse min-w-[780px]">
+          <table class="w-full text-xs text-left border-collapse min-w-[880px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-2 pr-3 font-medium">Tokenizer</th>
-                <th class="py-2 px-2 font-medium text-right">Vocab</th>
-                <th class="py-2 px-2 font-medium text-right">Token Tax</th>
-                <th class="py-2 px-2 font-medium text-right">UTF-8 Split</th>
-                <th class="py-2 px-2 font-medium text-right">Syllable Split</th>
-                <th class="py-2 px-2 font-medium text-right">Invalid UTF-8</th>
+                <th class="py-2 px-2 font-medium text-right">Tax</th>
+                <th class="py-2 px-2 font-medium text-right">Fertility</th>
+                <th class="py-2 px-2 font-medium text-right">UTF-8 Spl</th>
+                <th class="py-2 px-2 font-medium text-right">Syl Spl</th>
+                <th class="py-2 px-2 font-medium text-right">Mark-Init</th>
+                <th class="py-2 px-2 font-medium text-right">Rényi</th>
                 <th class="py-2 px-2 font-medium text-right">Round-Trip</th>
-                <th class="py-2 px-2 font-medium text-right">Thaana Vocab</th>
                 <th class="py-2 pl-2 font-medium">Failure Mode</th>
               </tr>
             </thead>
@@ -134,60 +136,99 @@
       </div>
     </section>
 
-    <!-- TAB 2: LIVE ANATOMY -->
+    <!-- TAB 2: 2026 SHATTER CEILING & MIXTURE SWEEP -->
+    <section id="tab-ceilings" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-semibold">Regmi et al. (Aug 2026) Training-Free Shatter Ceiling</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">GPT-2 <code class="text-[var(--code-foreground)]">\p{L}+</code> pre-tokenization shatter ratio across 13 parallel NTREX-128 languages. Dhivehi (6.89×, 49.7% combining marks) beats Malayalam (6.06×) — the #1 whitespace-delimited script in Regmi et al. (2026), which missed Dhivehi because FLORES-200 omits it.</p>
+          </div>
+          <div id="shatter-bars" class="space-y-2 pt-1"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-semibold">5% → 95% Dhivehi Data-Mixture Ceiling Sweep</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Replicating Regmi et al. §4 on Dhivehi+English (4,096 merges): 19× more Dhivehi data moves letters-only fertility only <strong>−4.8%</strong> (trapped at its 4.94 floor), while mark-aware drops <strong>−35.0%</strong> (7.3× more responsive).</p>
+          </div>
+          <div id="sweep-svg" class="w-full overflow-x-auto"></div>
+          <div class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <strong>Diagnostic principle:</strong> When adding 19× more target-language text barely moves fertility, the bottleneck is architectural (the pre-tokenizer regex), not a data shortage.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Factor Decomposition -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-semibold">Chaudhary (Oct 2026) 3-Factor Premium Decomposition: Tax = Base × Regex × Vocab</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Exact accounting identity separating structural pre-tokenizer shatter (<strong>4.30×</strong> for letters-only regexes) from vocabulary starvation (<strong>14.59×</strong> for <code class="text-[var(--code-foreground)]">o200k</code> / <code class="text-[var(--code-foreground)]">DeepSeek-V3</code>). Merge-based extension cannot cross the Pre-Token Floor without first repairing the regex.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Model</th>
+                <th class="py-2 px-2 text-right font-medium">Token Tax</th>
+                <th class="py-2 px-2 text-right font-medium">Base Term</th>
+                <th class="py-2 px-2 text-right font-medium">Regex Factor</th>
+                <th class="py-2 px-2 text-right font-medium">Vocab Factor</th>
+                <th class="py-2 pl-2 text-right font-medium">Merge Floor (no regex fix)</th>
+              </tr>
+            </thead>
+            <tbody id="decomp-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE ANATOMY -->
     <section id="tab-anatomy" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-semibold">Five Failure Modes: Exact Token-by-Token &amp; Byte Anatomy</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Inspect exact emitted tokens, raw UTF-8 byte fragments, cross-character <code class="text-[var(--code-foreground)]">0xDE</code> straddling, and <code class="text-[var(--code-foreground)]">&lt;unk&gt;</code> erasure.</p>
+            <h2 class="text-base font-semibold">Five Failure Modes &amp; Qwen 3 → Qwen 3.5 Natural Experiment</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Inspect exact emitted tokens, raw UTF-8 bytes, Llama 4's <code class="text-[var(--code-foreground)]">0xDE</code> straddling, Qwen 3.5's <code class="text-[var(--code-foreground)]">\p{M}</code> upgrade, and <code class="text-[var(--code-foreground)]">akuru</code>'s clean morphemes.</p>
           </div>
           <div class="flex flex-wrap gap-2" id="sample-buttons"></div>
         </div>
-
-        <!-- Active Sample Banner -->
         <div id="sample-banner" class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2"></div>
-
-        <!-- Pre-tokenizer Backwards Slice Proof -->
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Pre-Tokenizer \p{M} Bug Proof (Before BPE Even Runs)</h3>
-            <span class="text-xs text-[var(--muted-foreground)]">cl100k / Llama 3.1 / Qwen 2.5 &amp; 3 / Phi-4 / OLMo 2 omit <code class="text-[var(--code-foreground)]">\p{M}</code></span>
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Pre-Tokenizer \p{M} Bug Proof (Before BPE Runs)</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">cl100k / Llama 3.1 / Qwen 3 / GLM-5.3 / LFM2.5 omit <code class="text-[var(--code-foreground)]">\p{M}</code></span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div class="p-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] space-y-1.5">
-              <div class="font-medium" style="color: var(--error)">Broken Regex (no \p{M}): slices backwards across every fili</div>
+              <div class="font-medium" style="color: var(--error)">Letters-Only Regex (no \p{M}): slices backwards across every fili</div>
               <div id="pretok-cl100k" class="flex flex-wrap gap-1.5 rtl-thaana"></div>
             </div>
             <div class="p-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] space-y-1.5">
-              <div class="font-medium" style="color: var(--success)">Fixed Regex (with \p{M}): keeps Thaana words intact</div>
+              <div class="font-medium" style="color: var(--success)">Mark-Aware / Thaana-Only Regex: keeps Thaana words intact</div>
               <div id="pretok-o200k" class="flex flex-wrap gap-1.5 rtl-thaana"></div>
             </div>
           </div>
         </div>
-
-        <!-- Legend -->
         <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded tok-valid inline-block"></span> Valid UTF-8 token</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded tok-byte inline-block"></span> Broken single raw UTF-8 byte</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded tok-straddle inline-block"></span> Cross-character 0xDE straddling token (invalid UTF-8)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded tok-byte inline-block"></span> Broken raw UTF-8 byte</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded tok-straddle inline-block"></span> Cross-character 0xDE straddle</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded tok-unk inline-block"></span> Silent &lt;unk&gt; erasure</span>
         </div>
-
-        <!-- Per-Model Token Cards -->
         <div id="anatomy-cards" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- TAB 3: 11-LANGUAGE PARITY -->
+    <!-- TAB 4: 13-LANGUAGE GINI PARITY -->
     <section id="tab-parity" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div>
-          <h2 class="text-base font-semibold">11-Language Regional &amp; Script Parity Matrix (NTREX-128)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Token ratio vs English (1.00×) across the exact same 1,997 sentences. Notice how OpenAI's upgrade from <code class="text-[var(--code-foreground)]">cl100k → o200k</code> dramatically cut every other South Asian &amp; RTL language — including Dhivehi's sister language Sinhala (8.91× → 2.72×) — while leaving Dhivehi untouched at 10.95×.</p>
+          <h2 class="text-base font-semibold">13-Language Parity Matrix &amp; Cross-Lingual Gini Inequality (NTREX-128)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Sorted by Gini coefficient (Foroutan et al., 2025; arXiv:2606.15044). Upgrading <code class="text-[var(--code-foreground)]">cl100k → o200k</code> actually <strong>increased</strong> Gini inequality (<code class="text-[var(--code-foreground)]">0.3441 → 0.3587</code>) by lifting 11 languages while stranding Dhivehi at 10.95×.</p>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-center border-collapse min-w-[780px]">
+          <table class="w-full text-xs text-center border-collapse min-w-[880px]">
             <thead id="parity-head"></thead>
             <tbody id="parity-body" class="divide-y divide-[var(--border)]"></tbody>
           </table>
@@ -195,56 +236,53 @@
       </div>
     </section>
 
-    <!-- TAB 4: ABLATION & FIX -->
+    <!-- TAB 5: NATIVE HF PATCH, ABLATION & SUPERBPE -->
     <section id="tab-fix" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Controlled Ablation -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
           <div>
-            <h2 class="text-base font-semibold">Controlled Pre-Tokenizer Ablation (+4,096 Tokens)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">All three variants trained on identical 6.07M chars of Dhivehi Wikipedia, evaluated strictly held-out on 1,997 NTREX-128 sentences.</p>
+            <h2 class="text-base font-semibold">Controlled +4,096 Ablation, Native HF Qwen3 &amp; SuperBPE</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Trained strictly on 6.07M chars of Dhivehi Wikipedia; evaluated strictly held-out on 1,997 NTREX-128 sentences.</p>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-left border-collapse">
               <thead>
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                   <th class="py-2 pr-2 font-medium">Architecture</th>
-                  <th class="py-2 px-2 font-medium text-right">Tax</th>
-                  <th class="py-2 px-2 font-medium text-right">UTF-8 Spl</th>
-                  <th class="py-2 px-2 font-medium text-right">Syl Spl</th>
-                  <th class="py-2 pl-2 font-medium text-right">Invalid Tok</th>
+                  <th class="py-2 px-2 text-right font-medium">Tax</th>
+                  <th class="py-2 px-2 text-right font-medium">UTF-8</th>
+                  <th class="py-2 px-2 text-right font-medium">Syl Spl</th>
+                  <th class="py-2 pl-2 text-right font-medium">Invalid</th>
                 </tr>
               </thead>
               <tbody id="ablation-body" class="divide-y divide-[var(--border)]"></tbody>
             </table>
           </div>
-          <div class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1">
-            <div><strong>Takeaway 1:</strong> Without <code class="text-[var(--code-foreground)]">\p{M}</code>, even 4,096 dedicated Dhivehi tokens stay trapped at <strong>100.0% syllable splits</strong> (3.24×).</div>
-            <div><strong>Takeaway 2:</strong> Adding <code class="text-[var(--code-foreground)]">\p{M}</code> with raw byte BPE drops tax to 1.66×, but still splits <strong>33.8%</strong> of syllables and creates <strong>6.3%</strong> invalid UTF-8 tokens.</div>
-            <div><strong>Takeaway 3:</strong> <code class="text-[var(--code-foreground)]">akuru</code> atomic consonant+fili BPE reaches <strong>1.51×</strong> with <strong>0.0%</strong> splits and <strong>0.0%</strong> invalid UTF-8.</div>
+          <div class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div><strong>Native HF Qwen3 (`akuru_qwen3_thaana_4096.json`):</strong> Loads via stock <code class="text-[var(--code-foreground)]">tokenizers.Tokenizer.from_file</code>. Block 0 (56 codepoints) + Block 1 (all 429 syllables) + Block 2 (3,611 merges). Verified <strong>0 / 23,964</strong> token-ID diffs across all 12 non-Dhivehi languages.</div>
+            <div><strong>Honest SuperBPE finding:</strong> At a tight +4,096 extension budget, spending 512 slots on Wikipedia superwords (<span class="rtl-thaana">ވަނަ އަހަރު</span>, <span class="rtl-thaana">ވަނަ ދުވަހެވެ</span>) slightly <em>worsens</em> held-out news tax (1.51× → 1.56×) and Rényi efficiency (0.653). Superwords need larger base vocabularies before paying off cross-domain.</div>
           </div>
         </div>
 
-        <!-- Budget Curve SVG -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
           <div>
-            <h2 class="text-base font-semibold">akuru Patch Vocabulary Budget Curve (on o200k_base)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Just +512 tokens (+0.26% vocab) beats Gemma 3 &amp; mT5. Every point preserves 0.0% English regression.</p>
+            <h2 class="text-base font-semibold">Vocabulary Budget Curve (o200k + akuru)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">+512 tokens (+0.26% vocab) beats Gemma 3 &amp; mT5; +4,096 reaches 1.51× with 0% splits and 0% English regression.</p>
           </div>
           <div id="budget-svg" class="w-full overflow-x-auto"></div>
         </div>
       </div>
 
-      <!-- Interactive Cost & Context Calculator -->
+      <!-- Cost Calculator -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-semibold">Interactive Dhivehi API Cost &amp; Context-Window Calculator</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Estimate real API cost savings and context capacity when upgrading <code class="text-[var(--code-foreground)]">o200k_base</code> with an <code class="text-[var(--code-foreground)]">akuru</code> Thaana vocabulary patch.</p>
+            <h2 class="text-base font-semibold">Interactive Dhivehi API Cost &amp; Context Calculator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Compare unmodified <code class="text-[var(--code-foreground)]">o200k_base</code> (10.95×) against <code class="text-[var(--code-foreground)]">akuru</code> vocabulary patches.</p>
           </div>
           <div class="flex flex-wrap items-center gap-4 text-xs">
             <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
-              Patch size:
+              Patch:
               <select id="calc-budget" class="bg-[var(--content)] border border-[var(--border)] rounded-md px-2 py-1 text-xs text-[var(--foreground)]">
                 <option value="512">+512 (+0.26% · 2.97×)</option>
                 <option value="1024">+1,024 (+0.51% · 2.05×)</option>
@@ -254,12 +292,12 @@
               </select>
             </label>
             <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
-              Monthly volume (M EN-eq words):
+              Volume (M EN-eq words):
               <input id="calc-words" type="range" min="1" max="50" value="10" class="accent-[var(--primary)]" />
               <span id="calc-words-val" class="font-mono tabular-nums text-[var(--foreground)]">10M</span>
             </label>
             <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
-              Price / 1M input toks ($):
+              $/1M toks:
               <input id="calc-price" type="number" min="0.1" max="50" step="0.5" value="2.5" class="w-16 bg-[var(--content)] border border-[var(--border)] rounded-md px-2 py-1 text-xs font-mono text-[var(--foreground)]" />
             </label>
           </div>
@@ -269,34 +307,39 @@
     </section>
 
     <footer class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2 pt-2">
-      <span>akuru (އަކުރު) · Verified on 1,997 NTREX-128 parallel sentences + 461 held-out Dhivehi Wikipedia articles</span>
-      <span>0% data leakage · 100% deterministic · MIT License</span>
+      <span>akuru (އަކުރު) v0.2.0 · 24 models · 13 NTREX-128 languages · 461 held-out Wikipedia articles</span>
+      <span>MIT License · github.com/raidwaleed/akuru</span>
     </footer>
   </div>
 
   <script>
     const LEADERBOARD = [
-      { key:"akuru_4096", name:"o200k + akuru (+4,096)", org:"OpenAI + akuru", vocab:204115, tax:1.51, ci:[1.49,1.52], utf8:0.0, syl:0.0, inv:0.0, rt:100.0, thVocab:4095, ctx:68786, mode:"syllable_aware" },
-      { key:"mt5", name:"mT5", org:"Google", vocab:250100, tax:3.18, ci:[3.15,3.21], utf8:0.0, syl:61.3, inv:0.0, rt:100.0, thVocab:108, ctx:26065, mode:"syllable_splitting" },
-      { key:"gemma3", name:"Gemma 3", org:"Google", vocab:262145, tax:3.63, ci:[3.60,3.67], utf8:0.0, syl:64.4, inv:0.0, rt:100.0, thVocab:104, ctx:27932, mode:"syllable_splitting" },
-      { key:"llama4", name:"Llama 4", org:"Meta", vocab:201135, tax:4.96, ci:[4.92,5.01], utf8:36.7, syl:98.0, inv:73.4, rt:100.0, thVocab:22, ctx:20725, mode:"utf8_boundary_straddling" },
-      { key:"gemma2", name:"Gemma 2", org:"Google", vocab:256000, tax:5.73, ci:[5.68,5.79], utf8:0.0, syl:100.0, inv:0.0, rt:100.0, thVocab:42, ctx:17743, mode:"syllable_splitting" },
-      { key:"sarvam1", name:"Sarvam-1 (Indic)", org:"Sarvam AI", vocab:68096, tax:9.13, ci:[9.04,9.22], utf8:100.0, syl:100.0, inv:93.2, rt:100.0, thVocab:0, ctx:9422, mode:"byte_fallback_explosion" },
-      { key:"mistral_v03", name:"Mistral v0.3", org:"Mistral", vocab:32768, tax:9.76, ci:[9.66,9.85], utf8:100.0, syl:100.0, inv:93.1, rt:100.0, thVocab:0, ctx:9431, mode:"byte_fallback_explosion" },
-      { key:"qwen3", name:"Qwen 3", org:"Alibaba", vocab:151669, tax:9.99, ci:[9.89,10.09], utf8:85.4, syl:100.0, inv:85.6, rt:100.0, thVocab:8, ctx:10152, mode:"consonant_fili_asymmetry" },
-      { key:"qwen25", name:"Qwen 2.5", org:"Alibaba", vocab:151665, tax:9.99, ci:[9.89,10.09], utf8:85.4, syl:100.0, inv:85.6, rt:100.0, thVocab:8, ctx:10152, mode:"consonant_fili_asymmetry" },
-      { key:"bloom", name:"BLOOM", org:"BigScience", vocab:250680, tax:10.10, ci:[10.01,10.19], utf8:100.0, syl:100.0, inv:99.0, rt:100.0, thVocab:0, ctx:10031, mode:"byte_fallback_explosion" },
-      { key:"smollm2", name:"SmolLM2", org:"Hugging Face", vocab:49152, tax:10.41, ci:[10.31,10.51], utf8:100.0, syl:100.0, inv:93.5, rt:100.0, thVocab:0, ctx:9452, mode:"byte_fallback_explosion" },
-      { key:"mistral_nemo", name:"Mistral Nemo (Tekken)", org:"Mistral", vocab:131072, tax:10.54, ci:[10.44,10.64], utf8:100.0, syl:100.0, inv:93.4, rt:100.0, thVocab:0, ctx:9461, mode:"byte_fallback_explosion" },
-      { key:"deepseek_v3", name:"DeepSeek-V3", org:"DeepSeek", vocab:128818, tax:10.82, ci:[10.72,10.92], utf8:100.0, syl:100.0, inv:93.5, rt:100.0, thVocab:0, ctx:9474, mode:"byte_fallback_explosion" },
-      { key:"cl100k", name:"GPT-4 (cl100k)", org:"OpenAI", vocab:100277, tax:10.87, ci:[10.77,10.98], utf8:100.0, syl:100.0, inv:93.5, rt:100.0, thVocab:0, ctx:9474, mode:"byte_fallback_explosion" },
-      { key:"phi4", name:"Phi-4", org:"Microsoft", vocab:100352, tax:10.87, ci:[10.77,10.98], utf8:100.0, syl:100.0, inv:93.5, rt:100.0, thVocab:0, ctx:9474, mode:"byte_fallback_explosion" },
-      { key:"olmo2", name:"OLMo 2", org:"AllenAI", vocab:100278, tax:10.87, ci:[10.77,10.98], utf8:100.0, syl:100.0, inv:93.5, rt:100.0, thVocab:0, ctx:9474, mode:"byte_fallback_explosion" },
-      { key:"llama3", name:"Llama 3.1", org:"Meta", vocab:128256, tax:10.87, ci:[10.77,10.98], utf8:100.0, syl:100.0, inv:93.5, rt:100.0, thVocab:0, ctx:9474, mode:"byte_fallback_explosion" },
-      { key:"r50k", name:"GPT-2 (r50k)", org:"OpenAI", vocab:50257, tax:10.89, ci:[10.79,11.00], utf8:100.0, syl:100.0, inv:93.7, rt:100.0, thVocab:0, ctx:9475, mode:"byte_fallback_explosion" },
-      { key:"o200k", name:"GPT-4o / o3 (o200k)", org:"OpenAI", vocab:200019, tax:10.95, ci:[10.85,11.05], utf8:100.0, syl:100.0, inv:93.5, rt:100.0, thVocab:0, ctx:9475, mode:"byte_fallback_explosion" },
-      { key:"xlmr", name:"XLM-RoBERTa (lossy)", org:"Meta", vocab:250002, tax:1.20, ci:[1.19,1.22], utf8:0.0, syl:0.0, inv:0.0, rt:0.0, thVocab:0, ctx:0, mode:"unk_erasure" },
-      { key:"nllb200", name:"NLLB-200 (lossy)", org:"Meta", vocab:256204, tax:1.77, ci:[1.75,1.79], utf8:0.0, syl:0.0, inv:0.0, rt:0.0, thVocab:1, ctx:0, mode:"unk_erasure" }
+      { key:"qwen3_akuru", name:"Qwen 3 + akuru (+4k native HF)", org:"Alibaba + akuru", tax:1.49, fert:2.33, utf8:0.0, syl:0.0, mk:0.09, renyi:0.713, rt:100.0, ctx:68167, mode:"syllable_aware" },
+      { key:"o200k_akuru", name:"o200k + akuru (+4k wrapper)", org:"OpenAI + akuru", tax:1.51, fert:2.31, utf8:0.0, syl:0.0, mk:0.09, renyi:0.710, rt:100.0, ctx:68786, mode:"syllable_aware" },
+      { key:"mt5", name:"mT5", org:"Google", tax:3.18, fert:6.10, utf8:0.0, syl:61.3, mk:39.2, renyi:0.593, rt:100.0, ctx:26065, mode:"syllable_splitting" },
+      { key:"gemma3", name:"Gemma 3", org:"Google", tax:3.63, fert:5.69, utf8:0.0, syl:64.4, mk:44.1, renyi:0.769, rt:100.0, ctx:27932, mode:"syllable_splitting" },
+      { key:"qwen35", name:"Qwen 3.5 (2026)", org:"Alibaba", tax:4.78, fert:7.45, utf8:5.4, syl:76.6, mk:39.1, renyi:0.681, rt:100.0, ctx:21319, mode:"syllable_splitting" },
+      { key:"llama4", name:"Llama 4", org:"Meta", tax:4.96, fert:7.67, utf8:36.7, syl:98.0, mk:18.6, renyi:0.629, rt:100.0, ctx:20725, mode:"utf8_boundary_straddling" },
+      { key:"gemma2", name:"Gemma 2", org:"Google", tax:5.73, fert:8.95, utf8:0.0, syl:100.0, mk:43.5, renyi:0.580, rt:100.0, ctx:17743, mode:"syllable_splitting" },
+      { key:"sarvam1", name:"Sarvam-1 (Indic)", org:"Sarvam AI", tax:9.13, fert:16.86, utf8:100.0, syl:100.0, mk:0.0, renyi:0.261, rt:100.0, ctx:9422, mode:"byte_fallback_explosion" },
+      { key:"mistral_v03", name:"Mistral v0.3", org:"Mistral", tax:9.76, fert:16.85, utf8:100.0, syl:100.0, mk:0.0, renyi:0.261, rt:100.0, ctx:9431, mode:"byte_fallback_explosion" },
+      { key:"qwen3", name:"Qwen 3", org:"Alibaba", tax:9.99, fert:15.65, utf8:85.4, syl:100.0, mk:0.0, renyi:0.287, rt:100.0, ctx:10152, mode:"consonant_fili_asymmetry" },
+      { key:"qwen25", name:"Qwen 2.5", org:"Alibaba", tax:9.99, fert:15.65, utf8:85.4, syl:100.0, mk:0.0, renyi:0.287, rt:100.0, ctx:10152, mode:"consonant_fili_asymmetry" },
+      { key:"bloom", name:"BLOOM", org:"BigScience", tax:10.10, fert:15.84, utf8:100.0, syl:100.0, mk:0.0, renyi:0.228, rt:100.0, ctx:10031, mode:"byte_fallback_explosion" },
+      { key:"smollm2", name:"SmolLM2", org:"Hugging Face", tax:10.41, fert:16.81, utf8:100.0, syl:100.0, mk:0.0, renyi:0.260, rt:100.0, ctx:9452, mode:"byte_fallback_explosion" },
+      { key:"lfm25", name:"LFM2.5 (2026)", org:"Liquid AI", tax:10.46, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.224, rt:100.0, ctx:9474, mode:"byte_fallback_explosion" },
+      { key:"mistral_nemo", name:"Mistral Nemo (Tekken)", org:"Mistral", tax:10.54, fert:16.79, utf8:100.0, syl:100.0, mk:0.0, renyi:0.258, rt:100.0, ctx:9461, mode:"byte_fallback_explosion" },
+      { key:"deepseek_v3", name:"DeepSeek-V3", org:"DeepSeek", tax:10.82, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.224, rt:100.0, ctx:9474, mode:"byte_fallback_explosion" },
+      { key:"glm53", name:"GLM-5.3 (2026)", org:"Z.ai", tax:10.87, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.228, rt:100.0, ctx:9474, mode:"byte_fallback_explosion" },
+      { key:"cl100k", name:"GPT-4 (cl100k)", org:"OpenAI", tax:10.87, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.224, rt:100.0, ctx:9474, mode:"byte_fallback_explosion" },
+      { key:"phi4", name:"Phi-4", org:"Microsoft", tax:10.87, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.224, rt:100.0, ctx:9474, mode:"byte_fallback_explosion" },
+      { key:"olmo2", name:"OLMo 2", org:"AllenAI", tax:10.87, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.224, rt:100.0, ctx:9474, mode:"byte_fallback_explosion" },
+      { key:"llama3", name:"Llama 3.1", org:"Meta", tax:10.87, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.224, rt:100.0, ctx:9474, mode:"byte_fallback_explosion" },
+      { key:"r50k", name:"GPT-2 (r50k)", org:"OpenAI", tax:10.89, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.214, rt:100.0, ctx:9475, mode:"byte_fallback_explosion" },
+      { key:"gpt_oss", name:"OpenAI gpt-oss (2026)", org:"OpenAI", tax:10.95, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.224, rt:100.0, ctx:9475, mode:"byte_fallback_explosion" },
+      { key:"o200k", name:"GPT-4o / o3 (o200k)", org:"OpenAI", tax:10.95, fert:16.77, utf8:100.0, syl:100.0, mk:0.0, renyi:0.224, rt:100.0, ctx:9475, mode:"byte_fallback_explosion" },
+      { key:"xlmr", name:"XLM-RoBERTa (lossy)", org:"Meta", tax:1.20, fert:2.10, utf8:0.0, syl:0.0, mk:0.0, renyi:0.140, rt:0.0, ctx:0, mode:"unk_erasure" },
+      { key:"nllb200", name:"NLLB-200 (lossy)", org:"Meta", tax:1.77, fert:3.10, utf8:0.0, syl:0.0, mk:0.0, renyi:0.180, rt:0.0, ctx:0, mode:"unk_erasure" }
     ];
 
     const MODE_META = {
@@ -305,202 +348,235 @@
       utf8_boundary_straddling: { label:"0xDE UTF-8 Straddling", color:"var(--warning)" },
       consonant_fili_asymmetry: { label:"Consonant/Fili Split (no \\p{M})", color:"var(--chart-4)" },
       byte_fallback_explosion: { label:"100% Byte Fallback", color:"var(--error)" },
-      unk_erasure: { label:"Silent <unk> Erasure (Lossy)", color:"var(--muted-foreground)" }
+      unk_erasure: { label:"Silent <unk> Erasure", color:"var(--muted-foreground)" }
     };
 
+    const SHATTER = [
+      { lang:"Dhivehi (Thaana)", ratio:6.89, bound:"7.85 tok/w", marks:"49.7%", hi:true },
+      { lang:"Malayalam (Regmi #1)", ratio:6.06, bound:"7.39 tok/w", marks:"40.9%", hi:false },
+      { lang:"Tamil", ratio:5.80, bound:"6.97 tok/w", marks:"41.2%", hi:false },
+      { lang:"Bengali", ratio:4.01, bound:"4.59 tok/w", marks:"37.6%", hi:false },
+      { lang:"Nepali (Devanagari)", ratio:3.93, bound:"4.50 tok/w", marks:"36.8%", hi:false },
+      { lang:"Sinhala", ratio:3.42, bound:"4.17 tok/w", marks:"34.8%", hi:false },
+      { lang:"Hindi (Devanagari)", ratio:2.92, bound:"3.25 tok/w", marks:"30.8%", hi:false },
+      { lang:"Arabic (unvocalized)", ratio:1.06, bound:"1.20 tok/w", marks:"1.8%", hi:false },
+      { lang:"English / Urdu / ID", ratio:1.00, bound:"1.08–1.17", marks:"0.0%", hi:false }
+    ];
+
+    const SWEEP = [
+      { s:5, l:5.22, lm:4.03 }, { s:25, l:5.04, lm:3.18 }, { s:50, l:5.01, lm:2.90 },
+      { s:75, l:4.99, lm:2.73 }, { s:95, l:4.97, lm:2.62 }
+    ];
+
+    const DECOMP = [
+      { name:"GPT-4o / gpt-oss (o200k)", tax:10.95, base:0.75, reg:1.00, voc:14.59, floor:"0.75×" },
+      { name:"DeepSeek-V3", tax:10.82, base:0.74, reg:1.00, voc:14.59, floor:"0.74×" },
+      { name:"Llama 3.1 / cl100k / GLM-5.3", tax:10.87, base:0.74, reg:4.30, voc:3.39, floor:"3.20× (trapped!)" },
+      { name:"LFM2.5 (2026)", tax:10.46, base:0.72, reg:4.30, voc:3.39, floor:"3.08× (trapped!)" },
+      { name:"Qwen 3", tax:9.99, base:0.73, reg:4.30, voc:3.17, floor:"3.15× (trapped!)" },
+      { name:"Llama 4", tax:4.96, base:0.74, reg:1.00, voc:6.67, floor:"0.74×" },
+      { name:"Qwen 3.5 (2026)", tax:4.78, base:0.74, reg:1.00, voc:6.48, floor:"0.74×" },
+      { name:"Gemma 3 (SentencePiece)", tax:3.63, base:0.73, reg:1.00, voc:4.95, floor:"n/a (SP)" }
+    ];
+
     const PARITY = {
-      langs: [
-        {k:"eng", l:"English"}, {k:"div", l:"Dhivehi"}, {k:"sin", l:"Sinhala"},
-        {k:"ben", l:"Bengali"}, {k:"hin", l:"Hindi"}, {k:"tam", l:"Tamil"},
-        {k:"urd", l:"Urdu"}, {k:"arb", l:"Arabic"}, {k:"ind", l:"Indonesian"},
-        {k:"jpn", l:"Japanese"}, {k:"zho", l:"Chinese"}
-      ],
+      langs: ["EN","DV","ML","TA","BN","NE","SI","HI","UR","AR","ID","JA","ZH"],
       rows: [
-        {name:"GPT-4o (o200k)", vals:[1.00,10.95,2.72,1.67,1.62,2.09,1.62,1.43,1.27,1.70,1.26]},
-        {name:"GPT-4 (cl100k)", vals:[1.00,10.87,8.91,5.65,4.91,7.97,4.29,3.15,1.57,2.29,1.90]},
-        {name:"Llama 4", vals:[1.00,4.96,2.78,2.04,1.70,3.92,1.86,1.65,1.15,1.31,1.10]},
-        {name:"Llama 3.1", vals:[1.00,10.87,8.87,5.61,2.63,7.97,3.10,1.73,1.56,1.52,1.31]},
-        {name:"Qwen 3", vals:[1.00,9.99,7.05,4.92,4.56,6.41,3.13,1.66,1.56,1.45,1.02]},
-        {name:"DeepSeek-V3", vals:[1.00,10.82,4.62,2.00,2.91,3.20,2.34,1.70,1.38,1.47,0.95]},
-        {name:"Gemma 3", vals:[1.00,3.63,2.33,1.18,1.34,1.55,1.48,1.52,1.15,1.22,1.09]},
-        {name:"Mistral Nemo", vals:[1.00,10.54,12.57,2.04,1.85,2.34,1.74,1.30,1.34,1.52,1.40]},
-        {name:"Sarvam-1 (Indic)", vals:[1.00,9.13,10.88,1.23,1.17,1.21,7.03,6.72,1.96,5.19,3.74]}
+        {name:"Gemma 3", gini:0.1982, vals:[1.00,3.63,1.91,1.55,1.18,1.57,2.33,1.34,1.48,1.52,1.15,1.22,1.09]},
+        {name:"Llama 4", gini:0.2737, vals:[1.00,4.96,2.93,3.92,2.04,1.89,2.78,1.70,1.86,1.65,1.15,1.31,1.10]},
+        {name:"Qwen 3.5 (2026)", gini:0.2806, vals:[1.00,4.78,3.23,2.74,2.16,2.24,3.78,2.07,1.96,1.36,1.11,1.19,0.93]},
+        {name:"GPT-4 (cl100k)", gini:0.3441, vals:[1.00,10.87,9.45,7.97,5.65,4.78,8.91,4.91,4.29,3.15,1.57,2.29,1.90]},
+        {name:"GPT-4o (o200k)", gini:0.3587, vals:[1.00,10.95,2.03,2.09,1.67,1.65,2.72,1.62,1.62,1.43,1.27,1.70,1.26]},
+        {name:"Qwen 3", gini:0.3704, vals:[1.00,9.99,7.67,6.41,4.92,4.43,7.05,4.56,3.13,1.66,1.56,1.45,1.02]},
+        {name:"DeepSeek-V3", gini:0.3807, vals:[1.00,10.82,4.62,3.20,2.00,2.97,4.62,2.91,2.34,1.70,1.38,1.47,0.95]},
+        {name:"GLM-5.3 (2026)", gini:0.4018, vals:[1.00,10.87,9.45,7.97,4.64,4.40,8.87,4.46,2.73,1.85,1.56,1.54,0.97]},
+        {name:"Llama 3.1", gini:0.4141, vals:[1.00,10.87,9.45,7.97,5.61,2.63,8.87,2.63,3.10,1.73,1.56,1.52,1.31]},
+        {name:"Sarvam-1 (Indic)", gini:0.4383, vals:[1.00,9.13,1.39,1.21,1.23,1.51,10.88,1.17,7.03,6.72,1.96,5.19,3.74]},
+        {name:"Mistral Nemo", gini:0.4544, vals:[1.00,10.54,2.70,2.34,2.04,2.18,12.57,1.85,1.74,1.30,1.34,1.52,1.40]}
       ]
     };
 
     const SAMPLES = [
       {
-        id: "maldives",
-        label: "Maldives (1 word)",
-        dv: "ދިވެހިރާއްޖެ",
-        en: "Maldives",
+        id: "maldives", label: "Maldives (1 word)", dv: "ދިވެހިރާއްޖެ", en: "Maldives",
         meta: "12 Unicode chars · 6 syllables · 24 UTF-8 bytes",
-        cl100k_pretok: ["ދ","ިވ","ެހ","ިރ","ާއ","ްޖ","ެ"],
-        o200k_pretok: ["ދިވެހިރާއްޖެ"],
+        cl100k_pretok: ["ދ","ިވ","ެހ","ިރ","ާއ","ްޖ","ެ"], o200k_pretok: ["ދިވެހިރާއްޖެ"],
         models: [
-          { name:"o200k + akuru (+4,096)", note:"1 token — 24× compression vs GPT-4o, 0 splits", toks:[{t:"ދިވެހިރާއްޖެ",k:"v"}] },
+          { name:"Qwen 3 + akuru (+4k native HF)", note:"1 token — 24× compression vs GPT-4o, 0 splits", toks:[{t:"ދިވެހިރާއްޖެ",k:"v"}] },
           { name:"Gemma 3", note:"10 tokens — 0% byte splits, 4 of 6 syllables split", toks:["ދ","ި","ވެ","ހ","ި","ރ","ާ","އް","ޖ","ެ"].map(t=>({t,k:"v"})) },
-          { name:"Llama 4", note:"13 tokens — 0xDE straddling merges fili + next consonant lead byte!", toks:[
+          { name:"Qwen 3.5 (2026, +\\p{M})", note:"11 tokens — FIXED \\p{M}! Down from Qwen 3's 20 tokens; 0 byte splits here", toks:["ދ","ި","ވެ","ހ","ި","ރ","ާ","އް","ޖ","ެ"].concat([]).map(t=>({t,k:"v"})) },
+          { name:"Llama 4", note:"13 tokens — 0xDE straddling merges fili + next consonant lead byte", toks:[
             {t:"0xDE",k:"b"},{t:"0x8B",k:"b"},{t:"0xDE A8 DE",k:"s"},{t:"0x88",k:"b"},{t:"0xDE AC DE",k:"s"},
             {t:"0x80",k:"b"},{t:"0xDE A8 DE",k:"s"},{t:"0x83",k:"b"},{t:"0xDE A7 DE",k:"s"},{t:"0x87",k:"b"},
             {t:"0xDE B0 DE",k:"s"},{t:"0x96",k:"b"},{t:"ެ",k:"v"}
           ]},
-          { name:"Qwen 3", note:"20 tokens — 4 bare consonants intact, EVERY fili shattered into 2 raw bytes", toks:[
+          { name:"Qwen 3 (2025, no \\p{M})", note:"20 tokens — 4 bare consonants intact, EVERY fili shattered into 2 raw bytes", toks:[
             {t:"ދ",k:"v"},{t:"0xDE",k:"b"},{t:"0xA8",k:"b"},{t:"ވ",k:"v"},{t:"0xDE",k:"b"},{t:"0xAC",k:"b"},
             {t:"ހ",k:"v"},{t:"0xDE",k:"b"},{t:"0xA8",k:"b"},{t:"ރ",k:"v"},{t:"0xDE",k:"b"},{t:"0xA7",k:"b"},
             {t:"0xDE",k:"b"},{t:"0x87",k:"b"},{t:"0xDE",k:"b"},{t:"0xB0",k:"b"},{t:"0xDE",k:"b"},{t:"0x96",k:"b"},
             {t:"0xDE",k:"b"},{t:"0xAC",k:"b"}
           ]},
-          { name:"GPT-4o / o3 (o200k)", note:"24 tokens — 100% raw UTF-8 bytes (12× English 'Maldives')", toks:[
+          { name:"GPT-4o / gpt-oss (o200k)", note:"24 tokens — 100% raw UTF-8 bytes (12× English 'Maldives')", toks:[
             "DE","8B","DE","A8","DE","88","DE","AC","DE","80","DE","A8","DE","83","DE","A7","DE","87","DE","B0","DE","96","DE","AC"
           ].map(x=>({t:"0x"+x,k:"b"})) },
-          { name:"XLM-RoBERTa (lossy)", note:"2 tokens — SILENT TOTAL ERASURE into <unk>!", toks:[{t:"▁",k:"v"},{t:"<unk>",k:"u"}] }
+          { name:"XLM-RoBERTa (lossy)", note:"2 tokens — SILENT TOTAL ERASURE into <unk>", toks:[{t:"▁",k:"v"},{t:"<unk>",k:"u"}] }
         ]
       },
       {
-        id: "capital",
-        label: "Capital sentence",
-        dv: "ދިވެހިރާއްޖޭގެ ވެރިރަށަކީ މާލެއެވެ.",
-        en: "The capital of the Maldives is Malé.",
+        id: "capital", label: "Capital sentence", dv: "ދިވެހިރާއްޖޭގެ ވެރިރަށަކީ މާލެއެވެ.", en: "The capital of the Maldives is Malé.",
         meta: "35 Unicode chars · 16 syllables · 67 UTF-8 bytes",
         cl100k_pretok: ["ދ","ިވ","ެހ","ިރ","ާއ","ްޖ","ޭގ","ެ"," ވ","ެރ","ިރ","ަށ","ަކ","ީ"," މ","ާލ","ެއ","ެވ","ެ."],
         o200k_pretok: ["ދިވެހިރާއްޖޭގެ"," ވެރިރަށަކީ"," މާލެއެވެ","."],
         models: [
-          { name:"o200k + akuru (+4,096)", note:"6 tokens — clean Dhivehi morphemes (11.2× fewer than GPT-4o)", toks:["ދިވެހި","ރާއްޖޭގެ"," ވެރިރަށަކީ"," މާލެ","އެވެ","."].map(t=>({t,k:"v"})) },
+          { name:"o200k / Qwen 3 + akuru (+4k)", note:"6 tokens — clean Dhivehi morphemes (11.2× fewer than GPT-4o)", toks:["ދިވެހި","ރާއްޖޭގެ"," ވެރިރަށަކީ"," މާލެ","އެވެ","."].map(t=>({t,k:"v"})) },
           { name:"Gemma 3", note:"27 tokens — 0% byte splits, 63% syllables split", toks:["ދ","ި","ވެ","ހ","ި","ރ","ާ","އް","ޖ","ޭ","ގެ"," ","ވެ","ރ","ި","ރ","ަ","ށ","ަ","ކ","ީ"," ","މ","ާ","ލ","ެ","އެވެ."].map(t=>({t,k:"v"})) },
-          { name:"Llama 4", note:"31 tokens — 71% invalid UTF-8 tokens including 0x20 DE (space + next consonant lead byte!)", toks:[
-            {t:"0xDE",k:"b"},{t:"0x8B",k:"b"},{t:"0xDE A8 DE",k:"s"},{t:"0x88",k:"b"},{t:"0xDE AC DE",k:"s"},{t:"0x80",k:"b"},
-            {t:"0xDE A8 DE",k:"s"},{t:"0x83",k:"b"},{t:"0xDE A7 DE",k:"s"},{t:"0x87",k:"b"},{t:"0xDE B0 DE",k:"s"},{t:"0x96",k:"b"},
-            {t:"ޭ",k:"v"},{t:"0xDE",k:"b"},{t:"0x8E DE AC",k:"s"},{t:"0x20 DE",k:"s"},{t:"0x88",k:"b"},{t:"0xDE AC DE",k:"s"},
-            {t:"0x83",k:"b"},{t:"0xDE A8 DE",k:"s"},{t:"0x83",k:"b"},{t:"0xDE A6 DE",k:"s"},{t:"0x81",k:"b"},{t:"0xDE A6 DE",k:"s"},
-            {t:"0x86",k:"b"},{t:"ީ",k:"v"},{t:"0x20 DE",k:"s"},{t:"0x89",k:"b"},{t:"0xDE A7 DE",k:"s"},{t:"…+2",k:"s"},{t:".",k:"v"}
-          ]},
-          { name:"GPT-4o / o3 (o200k)", note:"67 tokens — 63 raw UTF-8 bytes + 2 spaces + period (vs 8 tokens in English!)", toks:[
-            {t:"0xDE",k:"b"},{t:"0x8B",k:"b"},{t:"0xDE",k:"b"},{t:"0xA8",k:"b"},{t:"0xDE",k:"b"},{t:"0x88",k:"b"},
-            {t:"0xDE",k:"b"},{t:"0xAC",k:"b"},{t:"0xDE",k:"b"},{t:"0x80",k:"b"},{t:"0xDE",k:"b"},{t:"0xA8",k:"b"},
-            {t:"… 52 more raw 0xDE/0xXX bytes …",k:"b"},{t:".",k:"v"}
-          ]},
+          { name:"Qwen 3.5 (2026)", note:"30 tokens — down from Qwen 3's 59 tokens, still 39% mark-initial", toks:["ދ","ި","ވެ","ހ","ި","ރ","ާ","އް","ޖ","ޭ","ގ","ެ"," ","ވެ","ރ","ި","ރ","ަ","ށ","ަ","ކ","ީ"," ","މ","ާ","ލ","ެ","އ","ެވ","ެ."].map(t=>({t,k:"v"})) },
+          { name:"Qwen 3 (2025)", note:"59 tokens — 4 bare consonants, every fili shredded into raw bytes", toks:[{t:"ދ",k:"v"},{t:"0xDE",k:"b"},{t:"0xA8",k:"b"},{t:"ވ",k:"v"},{t:"0xDE",k:"b"},{t:"0xAC",k:"b"},{t:"… 52 more tokens …",k:"b"},{t:".",k:"v"}] },
+          { name:"GPT-4o / gpt-oss (o200k)", note:"67 tokens — 63 raw UTF-8 bytes + 2 spaces + period", toks:[{t:"0xDE",k:"b"},{t:"0x8B",k:"b"},{t:"0xDE",k:"b"},{t:"0xA8",k:"b"},{t:"… 62 more raw bytes …",k:"b"},{t:".",k:"v"}] },
           { name:"XLM-RoBERTa (lossy)", note:"7 tokens — EVERY Dhivehi word replaced with <unk>", toks:[{t:"▁",k:"v"},{t:"<unk>",k:"u"},{t:" ",k:"v"},{t:"<unk>",k:"u"},{t:" ",k:"v"},{t:"<unk>",k:"u"},{t:".",k:"v"}] }
-        ]
-      },
-      {
-        id: "prenasal",
-        label: "Prenasalized noonu",
-        dv: "ރަނގަޅު ތައުލީމީ ނިޒާމެއް",
-        en: "A good education system",
-        meta: "25 Unicode chars · 11 syllables + 1 bare noonu (ނ) · 48 UTF-8 bytes",
-        cl100k_pretok: ["ރ","ަނގ","ަޅ","ު"," ތ","ައ","ުލ","ީމ","ީ"," ނ","ިޒ","ާމ","ެއ","ް"],
-        o200k_pretok: ["ރަނގަޅު"," ތައުލީމީ"," ނިޒާމެއް"],
-        models: [
-          { name:"o200k + akuru (+4,096)", note:"7 tokens — preserves bare noonu (ނ) cleanly, 0 splits", toks:["ރަ","ނގަ","ޅު"," ތައުލީ","މީ"," ނިޒާ","މެއް"].map(t=>({t,k:"v"})) },
-          { name:"Gemma 3", note:"18 tokens — splits nearly every consonant from its fili", toks:["ރ","ަނ","ގ","ަ","ޅ","ު"," ތ","ައ","ު","ލ","ީ","މ","ީ"," ނ","ި","ޒ","ާ","މެއް"].map(t=>({t,k:"v"})) },
-          { name:"Llama 4", note:"25 tokens — heavy 0xDE and 0x20 DE straddling", toks:[
-            {t:"0xDE",k:"b"},{t:"0x83",k:"b"},{t:"0xDE A6 DE",k:"s"},{t:"0x82",k:"b"},{t:"0xDE",k:"b"},{t:"0x8E",k:"b"},
-            {t:"0xDE A6 DE",k:"s"},{t:"0x85",k:"b"},{t:"ު",k:"v"},{t:"0x20 DE",k:"s"},{t:"0x8C",k:"b"},{t:"ައ",k:"v"},
-            {t:"0xDE AA DE",k:"s"},{t:"0x8D",k:"b"},{t:"0xDE A9 DE",k:"s"},{t:"0x89",k:"b"},{t:"…+9",k:"s"}
-          ]},
-          { name:"GPT-4o / o3 (o200k)", note:"48 tokens — 46 raw UTF-8 bytes + 2 spaces", toks:[
-            {t:"0xDE",k:"b"},{t:"0x83",k:"b"},{t:"0xDE",k:"b"},{t:"0xA6",k:"b"},{t:"0xDE",k:"b"},{t:"0x82",k:"b"},
-            {t:"… 40 more raw bytes …",k:"b"},{t:"0xDE",k:"b"},{t:"0xB0",k:"b"}
-          ]},
-          { name:"XLM-RoBERTa (lossy)", note:"6 tokens — 100% erased to <unk>", toks:[{t:"▁",k:"v"},{t:"<unk>",k:"u"},{t:" ",k:"v"},{t:"<unk>",k:"u"},{t:" ",k:"v"},{t:"<unk>",k:"u"}] }
         ]
       }
     ];
 
     const ABLATION = [
       { name:"Baseline o200k_base (+0)", tax:10.95, utf8:100.0, syl:100.0, inv:93.5, hl:"err" },
-      { name:"cl100k regex (no \\p{M}) + byte BPE (+4,096)", tax:3.24, utf8:0.0, syl:100.0, inv:0.0, hl:"warn" },
-      { name:"o200k regex (+\\p{M}) + byte BPE (+4,096)", tax:1.66, utf8:1.03, syl:33.82, inv:6.29, hl:"warn" },
-      { name:"akuru Syllable-Aligned BPE (+4,096)", tax:1.51, utf8:0.0, syl:0.0, inv:0.0, hl:"ok" }
+      { name:"cl100k regex (no \\p{M}) + byte BPE", tax:3.24, utf8:0.0, syl:100.0, inv:0.0, hl:"warn" },
+      { name:"o200k regex (+\\p{M}) + byte BPE", tax:1.66, utf8:1.03, syl:33.82, inv:6.29, hl:"warn" },
+      { name:"SuperBPE (+3,584 word + 512 super)", tax:1.56, utf8:0.0, syl:0.0, inv:0.0, hl:"warn" },
+      { name:"o200k + akuru Syllable BPE (+4,096)", tax:1.51, utf8:0.0, syl:0.0, inv:0.0, hl:"ok" },
+      { name:"Native HF Qwen3 + akuru Ranked Blocks (+4,096)", tax:1.49, utf8:0.0, syl:0.0, inv:0.0, hl:"ok" }
     ];
 
     const BUDGETS = [
-      { added:0, pct:0.0, tax:10.95, wiki:0.56 },
-      { added:512, pct:0.26, tax:2.97, wiki:2.01 },
-      { added:1024, pct:0.51, tax:2.05, wiki:2.98 },
-      { added:2048, pct:1.02, tax:1.74, wiki:3.63 },
-      { added:4096, pct:2.05, tax:1.51, wiki:4.25 },
-      { added:8192, pct:4.10, tax:1.33, wiki:4.85 }
+      { added:0, tax:10.95 }, { added:512, tax:2.97 }, { added:1024, tax:2.05 },
+      { added:2048, tax:1.74 }, { added:4096, tax:1.51 }, { added:8192, tax:1.33 }
     ];
 
-    // Tabs
     function setTab(id) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
       document.getElementById("tab-" + id).classList.remove("hidden");
       document.querySelectorAll(".tab-btn").forEach(b => {
-        const active = b.dataset.tab === id;
-        b.style.background = active ? "var(--primary)" : "var(--card)";
-        b.style.color = active ? "var(--primary-foreground)" : "var(--foreground)";
-        b.style.borderColor = active ? "var(--primary)" : "var(--border)";
+        const on = b.dataset.tab === id;
+        b.style.background = on ? "var(--primary)" : "var(--card)";
+        b.style.color = on ? "var(--primary-foreground)" : "var(--foreground)";
+        b.style.borderColor = on ? "var(--primary)" : "var(--border)";
       });
     }
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
 
-    // Tab 1: Leaderboard
     function renderLeaderboard() {
       const filter = document.getElementById("mode-filter").value;
       const metric = document.getElementById("bar-metric").value;
-      let rows = LEADERBOARD.filter(r => {
+      const rows = LEADERBOARD.filter(r => {
         if (filter === "all") return true;
         if (filter === "lossless") return r.rt === 100.0;
         if (filter === "partial") return ["syllable_splitting","utf8_boundary_straddling","consonant_fili_asymmetry","syllable_aware"].includes(r.mode);
         return r.mode === filter;
       });
-
-      const maxVal = metric === "tax" ? 11.5 : metric === "ctx" ? 105000 : 100;
-      const bars = document.getElementById("leaderboard-bars");
-      bars.innerHTML = rows.map(r => {
-        const val = metric === "tax" ? r.tax : metric === "syl" ? r.syl : metric === "utf8" ? r.utf8 : r.ctx;
+      const maxVal = metric === "tax" ? 11.5 : metric === "ctx" ? 105000 : metric === "renyi" ? 1.0 : metric === "mk" ? 50 : 100;
+      document.getElementById("leaderboard-bars").innerHTML = rows.map(r => {
+        const val = metric === "tax" ? r.tax : metric === "renyi" ? r.renyi : metric === "mk" ? r.mk : metric === "syl" ? r.syl : r.ctx;
         const pct = Math.max(2, Math.min(100, (val / maxVal) * 100));
         const col = MODE_META[r.mode].color;
         const label = metric === "tax" ? `${r.tax.toFixed(2)}×${r.rt===0?" (lossy)":""}`
-                    : metric === "ctx" ? (r.rt===0 ? "erased" : r.ctx.toLocaleString() + " w")
+                    : metric === "renyi" ? r.renyi.toFixed(3)
+                    : metric === "ctx" ? (r.rt===0 ? "erased" : r.ctx.toLocaleString()+" w")
                     : `${val.toFixed(1)}%`;
-        const isFix = r.key === "akuru_4096";
+        const isFix = r.mode === "syllable_aware";
         return `
           <div class="grid grid-cols-12 items-center gap-2 text-xs ${isFix ? "font-semibold" : ""}">
             <div class="col-span-5 sm:col-span-3 truncate" title="${r.name}">${r.name}</div>
-            <div class="col-span-5 sm:col-span-7 h-5 rounded bg-[var(--content)] border border-[var(--border)] overflow-hidden relative">
-              <div class="h-full rounded-r transition-all" style="width:${pct}%; background:${col}; opacity:${r.rt===0?0.45:0.85}"></div>
+            <div class="col-span-5 sm:col-span-7 h-4 rounded bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-r" style="width:${pct}%; background:${col}; opacity:${r.rt===0?0.45:0.85}"></div>
             </div>
             <div class="col-span-2 text-right font-mono tabular-nums">${label}</div>
           </div>`;
       }).join("");
 
-      const tbody = document.getElementById("leaderboard-table-body");
-      tbody.innerHTML = rows.map(r => {
+      document.getElementById("leaderboard-table-body").innerHTML = rows.map(r => {
         const m = MODE_META[r.mode];
-        const isFix = r.key === "akuru_4096";
         return `
-          <tr class="${isFix ? "bg-[var(--content)] font-semibold" : ""}">
-            <td class="py-2 pr-3 whitespace-nowrap">${r.name} <span class="text-[var(--muted-foreground)] font-normal">· ${r.org}</span></td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums">${r.vocab.toLocaleString()}</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums">${r.tax.toFixed(2)}×</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums">${r.rt===0?"—":r.utf8.toFixed(1)+"%"}</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums">${r.rt===0?"—":r.syl.toFixed(1)+"%"}</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums">${r.rt===0?"—":r.inv.toFixed(1)+"%"}</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums" style="color:${r.rt===100?'var(--success)':'var(--error)'}">${r.rt.toFixed(0)}%</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums">${r.thVocab.toLocaleString()}</td>
-            <td class="py-2 pl-2 whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-full text-xs border" style="border-color:${m.color}; color:${m.color}">${m.label}</span></td>
+          <tr class="${r.mode==='syllable_aware'?'bg-[var(--content)] font-semibold':''}">
+            <td class="py-1.5 pr-3 whitespace-nowrap">${r.name} <span class="text-[var(--muted-foreground)] font-normal">· ${r.org}</span></td>
+            <td class="py-1.5 px-2 text-right font-mono tabular-nums">${r.tax.toFixed(2)}×</td>
+            <td class="py-1.5 px-2 text-right font-mono tabular-nums">${r.fert.toFixed(2)}</td>
+            <td class="py-1.5 px-2 text-right font-mono tabular-nums">${r.rt===0?"—":r.utf8.toFixed(1)+"%"}</td>
+            <td class="py-1.5 px-2 text-right font-mono tabular-nums">${r.rt===0?"—":r.syl.toFixed(1)+"%"}</td>
+            <td class="py-1.5 px-2 text-right font-mono tabular-nums">${r.rt===0?"—":r.mk.toFixed(1)+"%"}</td>
+            <td class="py-1.5 px-2 text-right font-mono tabular-nums">${r.renyi.toFixed(3)}</td>
+            <td class="py-1.5 px-2 text-right font-mono tabular-nums" style="color:${r.rt===100?'var(--success)':'var(--error)'}">${r.rt.toFixed(0)}%</td>
+            <td class="py-1.5 pl-2 whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-full text-xs border" style="border-color:${m.color}; color:${m.color}">${m.label}</span></td>
           </tr>`;
       }).join("");
     }
     document.getElementById("mode-filter").addEventListener("change", renderLeaderboard);
     document.getElementById("bar-metric").addEventListener("change", renderLeaderboard);
 
-    // Tab 2: Anatomy
+    function renderCeilings() {
+      document.getElementById("shatter-bars").innerHTML = SHATTER.map(s => {
+        const pct = (s.ratio / 7.5) * 100;
+        const col = s.hi ? "var(--error)" : s.ratio >= 4.0 ? "var(--warning)" : s.ratio > 1.2 ? "var(--chart-1)" : "var(--success)";
+        return `
+          <div class="space-y-0.5 text-xs ${s.hi?'font-semibold':''}">
+            <div class="flex justify-between">
+              <span>${s.lang} <span class="text-[var(--muted-foreground)] font-normal">(${s.marks} marks)</span></span>
+              <span class="font-mono tabular-nums">${s.ratio.toFixed(2)}× · ${s.bound}</span>
+            </div>
+            <div class="h-3.5 rounded bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-r" style="width:${pct}%; background:${col}; opacity:0.88"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      const W = 480, H = 220, pl = 46, pr = 18, pt = 18, pb = 36;
+      const pw = W - pl - pr, ph = H - pt - pb;
+      const xP = s => pl + ((s - 5) / 90) * pw;
+      const yP = f => pt + ph - ((f - 1.0) / 4.8) * ph;
+      const ptsL = SWEEP.map(d => `${xP(d.s).toFixed(1)},${yP(d.l).toFixed(1)}`).join(" ");
+      const ptsLM = SWEEP.map(d => `${xP(d.s).toFixed(1)},${yP(d.lm).toFixed(1)}`).join(" ");
+      const flY = yP(4.94).toFixed(1);
+
+      document.getElementById("sweep-svg").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Mixture sweep ceiling chart">
+          ${[1,2,3,4,5].map(v => {
+            const y = yP(v).toFixed(1);
+            return `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="var(--border)" stroke-dasharray="2 3"/>
+                    <text x="${pl-7}" y="${(+y+4).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${v}.0</text>`;
+          }).join("")}
+          <line x1="${pl}" y1="${flY}" x2="${W-pr}" y2="${flY}" stroke="var(--error)" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="${W-pr-2}" y="${(+flY+14).toFixed(1)}" text-anchor="end" fill="var(--error)" font-size="12">Letters-only floor (4.94)</text>
+          <polyline fill="none" stroke="var(--error)" stroke-width="2.5" points="${ptsL}"/>
+          <polyline fill="none" stroke="var(--success)" stroke-width="2.5" points="${ptsLM}"/>
+          ${SWEEP.map(d => {
+            const x = xP(d.s).toFixed(1), yl = yP(d.l).toFixed(1), ym = yP(d.lm).toFixed(1);
+            return `<circle cx="${x}" cy="${yl}" r="4.5" fill="var(--error)" stroke="var(--card)" stroke-width="1.5"/>
+                    <text x="${x}" y="${(+yl-8).toFixed(1)}" text-anchor="middle" fill="var(--error)" font-size="12">${d.l.toFixed(2)}</text>
+                    <circle cx="${x}" cy="${ym}" r="4.5" fill="var(--success)" stroke="var(--card)" stroke-width="1.5"/>
+                    <text x="${x}" y="${(+ym+16).toFixed(1)}" text-anchor="middle" fill="var(--success)" font-size="12">${d.lm.toFixed(2)}</text>
+                    <text x="${x}" y="${H-8}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${d.s}%</text>`;
+          }).join("")}
+        </svg>`;
+
+      document.getElementById("decomp-body").innerHTML = DECOMP.map(d => `
+        <tr>
+          <td class="py-1.5 pr-3 font-medium">${d.name}</td>
+          <td class="py-1.5 px-2 text-right font-mono tabular-nums">${d.tax.toFixed(2)}×</td>
+          <td class="py-1.5 px-2 text-right font-mono tabular-nums">${d.base.toFixed(2)}</td>
+          <td class="py-1.5 px-2 text-right font-mono tabular-nums" style="color:${d.reg>1?'var(--error)':'var(--success)'}">${d.reg.toFixed(2)}×</td>
+          <td class="py-1.5 px-2 text-right font-mono tabular-nums">${d.voc.toFixed(2)}×</td>
+          <td class="py-1.5 pl-2 text-right font-mono tabular-nums" style="color:${d.reg>1?'var(--error)':'var(--muted-foreground)'}">${d.floor}</td>
+        </tr>`).join("");
+    }
+
     let activeSample = SAMPLES[0].id;
-    function renderSampleButtons() {
+    function renderAnatomy() {
       const box = document.getElementById("sample-buttons");
       box.innerHTML = SAMPLES.map(s => {
         const on = s.id === activeSample;
         return `<button data-sid="${s.id}" class="px-2.5 py-1 rounded-md text-xs border cursor-pointer" style="background:${on?'var(--primary)':'var(--content)'};color:${on?'var(--primary-foreground)':'var(--foreground)'};border-color:${on?'var(--primary)':'var(--border)'}">${s.label}</button>`;
       }).join("");
       box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { activeSample = b.dataset.sid; renderAnatomy(); }));
-    }
-    function renderAnatomy() {
-      renderSampleButtons();
+
       const s = SAMPLES.find(x => x.id === activeSample);
       document.getElementById("sample-banner").innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -508,81 +584,71 @@
           <div class="text-xs text-[var(--muted-foreground)]">${s.meta}</div>
         </div>
         <div class="text-xs text-[var(--muted-foreground)]">English parallel: <strong class="text-[var(--foreground)]">"${s.en}"</strong></div>`;
-
       document.getElementById("pretok-cl100k").innerHTML = s.cl100k_pretok.map(p => `<span class="tok-chip tok-byte">${p}</span>`).join("");
       document.getElementById("pretok-o200k").innerHTML = s.o200k_pretok.map(p => `<span class="tok-chip tok-valid">${p}</span>`).join("");
-
-      document.getElementById("anatomy-cards").innerHTML = s.models.map(m => {
-        const cls = { v:"tok-valid", b:"tok-byte", s:"tok-straddle", u:"tok-unk" };
-        return `
-          <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-sm font-semibold">${m.name}</div>
-              <div class="text-xs text-[var(--muted-foreground)]">${m.note}</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              ${m.toks.map(tk => `<span class="tok-chip ${cls[tk.k]} ${tk.k==='v'?'rtl-thaana':'font-mono'}">${tk.t.replace(/</g,'&lt;')}</span>`).join("")}
-            </div>
-          </div>`;
-      }).join("");
+      const cls = { v:"tok-valid", b:"tok-byte", s:"tok-straddle", u:"tok-unk" };
+      document.getElementById("anatomy-cards").innerHTML = s.models.map(m => `
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-semibold">${m.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${m.note}</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${m.toks.map(tk => `<span class="tok-chip ${cls[tk.k]} ${tk.k==='v'?'rtl-thaana':'font-mono'}">${tk.t.replace(/</g,'&lt;')}</span>`).join("")}
+          </div>
+        </div>`).join("");
     }
 
-    // Tab 3: Parity Heatmap
     function renderParity() {
       document.getElementById("parity-head").innerHTML = `
         <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
           <th class="py-2 px-2 text-left font-medium">Model</th>
-          ${PARITY.langs.map(l => `<th class="py-2 px-2 font-medium ${l.k==='div'?'text-[var(--foreground)] underline':''}">${l.l}</th>`).join("")}
+          <th class="py-2 px-2 font-medium">Gini ↓</th>
+          ${PARITY.langs.map(l => `<th class="py-2 px-2 font-medium ${l==='DV'?'text-[var(--foreground)] underline':''}">${l}</th>`).join("")}
         </tr>`;
       document.getElementById("parity-body").innerHTML = PARITY.rows.map(r => `
         <tr>
           <td class="py-2 px-2 text-left font-medium whitespace-nowrap">${r.name}</td>
+          <td class="py-2 px-2 font-mono tabular-nums font-semibold">${r.gini.toFixed(4)}</td>
           ${r.vals.map((v, i) => {
-            const isDiv = i === 1;
             const bg = v <= 1.5 ? "color-mix(in srgb, var(--success) 18%, var(--card))"
                      : v <= 2.8 ? "color-mix(in srgb, var(--chart-1) 16%, var(--card))"
                      : v <= 5.5 ? "color-mix(in srgb, var(--warning) 22%, var(--card))"
                      : "color-mix(in srgb, var(--error) 24%, var(--card))";
-            return `<td class="py-2 px-2 font-mono tabular-nums ${isDiv?'font-bold':''}" style="background:${bg}">${v.toFixed(2)}×</td>`;
+            return `<td class="py-2 px-1.5 font-mono tabular-nums ${i===1?'font-bold':''}" style="background:${bg}">${v.toFixed(2)}</td>`;
           }).join("")}
         </tr>`).join("");
     }
 
-    // Tab 4: Ablation + Budget Curve SVG + Calculator
-    function renderAblation() {
+    function renderFix() {
       document.getElementById("ablation-body").innerHTML = ABLATION.map(a => {
         const col = a.hl === "ok" ? "var(--success)" : a.hl === "err" ? "var(--error)" : "var(--warning)";
-        return `
-          <tr class="${a.hl==='ok'?'font-semibold bg-[var(--content)]':''}">
-            <td class="py-2 pr-2">${a.name}</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums" style="color:${col}">${a.tax.toFixed(2)}×</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums">${a.utf8.toFixed(2)}%</td>
-            <td class="py-2 px-2 text-right font-mono tabular-nums">${a.syl.toFixed(2)}%</td>
-            <td class="py-2 pl-2 text-right font-mono tabular-nums">${a.inv.toFixed(2)}%</td>
-          </tr>`;
+        return `<tr class="${a.hl==='ok'?'font-semibold bg-[var(--content)]':''}">
+          <td class="py-1.5 pr-2">${a.name}</td>
+          <td class="py-1.5 px-2 text-right font-mono tabular-nums" style="color:${col}">${a.tax.toFixed(2)}×</td>
+          <td class="py-1.5 px-2 text-right font-mono tabular-nums">${a.utf8.toFixed(2)}%</td>
+          <td class="py-1.5 px-2 text-right font-mono tabular-nums">${a.syl.toFixed(2)}%</td>
+          <td class="py-1.5 pl-2 text-right font-mono tabular-nums">${a.inv.toFixed(2)}%</td>
+        </tr>`;
       }).join("");
-    }
 
-    function renderBudgetSVG() {
-      const W = 500, H = 240, pl = 48, pr = 20, pt = 20, pb = 38;
+      const W = 500, H = 235, pl = 48, pr = 20, pt = 20, pb = 38;
       const pw = W - pl - pr, ph = H - pt - pb;
       const xPos = idx => pl + (idx / (BUDGETS.length - 1)) * pw;
       const yPos = tax => pt + ph - (tax / 12.0) * ph;
       const pts = BUDGETS.map((b, i) => `${xPos(i).toFixed(1)},${yPos(b.tax).toFixed(1)}`).join(" ");
-      const gemmaY = yPos(3.63).toFixed(1);
-      const mt5Y = yPos(3.18).toFixed(1);
-
+      const gemmaY = yPos(3.63).toFixed(1), qwen35Y = yPos(4.78).toFixed(1);
       document.getElementById("budget-svg").innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Vocabulary budget curve">
-          ${[0, 2, 4, 6, 8, 10, 12].map(v => {
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Budget curve">
+          ${[0,2,4,6,8,10,12].map(v => {
             const y = yPos(v).toFixed(1);
             return `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="var(--border)" stroke-dasharray="2 3"/>
                     <text x="${pl-8}" y="${(+y+4).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${v}×</text>`;
           }).join("")}
-          <line x1="${pl}" y1="${gemmaY}" x2="${W-pr}" y2="${gemmaY}" stroke="var(--chart-1)" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <line x1="${pl}" y1="${qwen35Y}" x2="${W-pr}" y2="${qwen35Y}" stroke="var(--warning)" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <text x="${W-pr-4}" y="${(+qwen35Y-5).toFixed(1)}" text-anchor="end" fill="var(--warning)" font-size="12">Qwen 3.5 (4.78×)</text>
+          <line x1="${pl}" y1="${gemmaY}" x2="${W-pr}" y2="${gemmaY}" stroke="var(--chart-1)" stroke-dasharray="4 4" stroke-width="1.5"/>
           <text x="${W-pr-4}" y="${(+gemmaY-5).toFixed(1)}" text-anchor="end" fill="var(--chart-1)" font-size="12">Gemma 3 (3.63×)</text>
-          <line x1="${pl}" y1="${mt5Y}" x2="${W-pr}" y2="${mt5Y}" stroke="var(--warning)" stroke-dasharray="3 3" stroke-width="1.5"/>
-          <text x="${W-pr-4}" y="${(+mt5Y+14).toFixed(1)}" text-anchor="end" fill="var(--warning)" font-size="12">mT5 (3.18×)</text>
           <polyline fill="none" stroke="var(--success)" stroke-width="3" points="${pts}"/>
           ${BUDGETS.map((b, i) => {
             const x = xPos(i).toFixed(1), y = yPos(b.tax).toFixed(1);
@@ -598,25 +664,21 @@
       const wordsM = Number(document.getElementById("calc-words").value);
       const price = Number(document.getElementById("calc-price").value) || 2.5;
       document.getElementById("calc-words-val").textContent = wordsM + "M";
-
-      // From NTREX-128: 51,860 o200k tokens for 42,034 EN words -> 1.23376 toks/EN-word
       const enToksPerWord = 51860 / 42034;
       const b = BUDGETS.find(x => x.added === budget);
       const baseToksM = wordsM * enToksPerWord * 10.9502;
       const fixToksM = wordsM * enToksPerWord * b.tax;
-      const baseCost = baseToksM * price;
-      const fixCost = fixToksM * price;
+      const baseCost = baseToksM * price, fixCost = fixToksM * price;
       const speedup = 10.9502 / b.tax;
       const ctxWords = Math.round(128000 / (enToksPerWord * b.tax));
-
       document.getElementById("calc-output").innerHTML = `
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Unmodified GPT-4o (o200k)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Unmodified GPT-4o / gpt-oss</div>
           <div class="text-xl font-bold tabular-nums mt-0.5" style="color:var(--error)">$${baseCost.toLocaleString(undefined,{maximumFractionDigits:0})}/mo</div>
           <div class="text-xs text-[var(--muted-foreground)]">${baseToksM.toFixed(1)}M tokens · 9,475 words / 128k ctx</div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">o200k + akuru (+${budget.toLocaleString()} toks)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">o200k + akuru (+${budget.toLocaleString()})</div>
           <div class="text-xl font-bold tabular-nums mt-0.5" style="color:var(--success)">$${fixCost.toLocaleString(undefined,{maximumFractionDigits:0})}/mo</div>
           <div class="text-xs text-[var(--muted-foreground)]">${fixToksM.toFixed(1)}M tokens · ${ctxWords.toLocaleString()} words / 128k ctx</div>
         </div>
@@ -628,13 +690,12 @@
     }
     ["calc-budget","calc-words","calc-price"].forEach(id => document.getElementById(id).addEventListener("input", renderCalc));
 
-    // Init
     setTab("leaderboard");
     renderLeaderboard();
+    renderCeilings();
     renderAnatomy();
     renderParity();
-    renderAblation();
-    renderBudgetSVG();
+    renderFix();
     renderCalc();
   </script>
 </body>

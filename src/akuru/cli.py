@@ -1,18 +1,24 @@
-"""Command-line interface for running the akuru Dhivehi tokenizer benchmark."""
+"""Command-line interface for running the akuru (v0.2.0) Dhivehi tokenizer benchmark."""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import json
-import sys
 import time
 from pathlib import Path
 
 from akuru.fix import O200kThaanaPatchedTokenizer, ThaanaSyllableBPE, run_ablation_and_budget_study
+from akuru.hf_patch import (
+    build_native_qwen3_thaana_tokenizer,
+    run_regmi_data_mixture_sweep,
+    run_superbpe_two_phase_study,
+    verify_native_qwen3_patch,
+)
 from akuru.metrics import (
     CL100K_PRETOK_RE,
     O200K_PRETOK_RE,
+    compute_pretoken_shatter_bounds,
     evaluate_multilingual_parity,
     evaluate_tokenizer_on_parallel,
     evaluate_wikipedia_ood,
@@ -21,8 +27,11 @@ from akuru.metrics import (
 from akuru.registry import TOKENIZER_SPECS, load_all_tokenizers
 from akuru.thaana import extract_thaana_spans
 
-PARITY_LANGS = ["eng", "div", "sin", "ben", "hin", "tam", "urd", "arb", "ind", "jpn", "zho"]
-PARITY_MODELS = ["o200k", "cl100k", "llama4", "llama3", "qwen3", "deepseek_v3", "gemma3", "mistral_nemo", "sarvam1"]
+PARITY_LANGS = ["eng", "div", "mal", "tam", "ben", "nep", "sin", "hin", "urd", "arb", "ind", "jpn", "zho"]
+PARITY_MODELS = [
+    "o200k", "cl100k", "llama4", "llama3", "qwen35", "qwen3",
+    "deepseek_v3", "glm53", "gemma3", "mistral_nemo", "sarvam1",
+]
 
 SAMPLE_SENTENCES = [
     ("maldives_word", "ދިވެހިރާއްޖެ", "Maldives"),
@@ -40,34 +49,40 @@ def run_full_benchmark(data_dir: Path, results_dir: Path) -> None:
     en_sentences = (ntrex_dir / "eng.txt").read_text(encoding="utf-8").splitlines()
     assert len(dv_sentences) == len(en_sentences) == 1997
 
-    print(f"[1/5] Loading {len(TOKENIZER_SPECS)} production tokenizers...")
+    print(f"[1/8] Loading {len(TOKENIZER_SPECS)} production tokenizers...")
     adapters = load_all_tokenizers()
 
-    print("[2/5] Benchmarking Dhivehi vs English on 1,997 NTREX-128 parallel sentences...")
+    print("[2/8] Computing Regmi et al. (2026) training-free shatter bounds across 13 NTREX-128 languages...")
+    shatter_bounds = compute_pretoken_shatter_bounds(ntrex_dir, PARITY_LANGS)
+    for row in shatter_bounds[:6]:
+        print(
+            f"  {row['lang']:4s} | GPT2 shatter={row['gpt2_shatter_ratio']:5.2f}x  "
+            f"bound={row['gpt2_bound_tok_per_word']} tok/w  mark_share={row['combining_mark_share']*100:4.1f}%"
+        )
+
+    print("[3/8] Benchmarking 24 tokenizers on 1,997 NTREX-128 Dhivehi/English parallel sentences...")
     dv_spans_cache = [extract_thaana_spans(s) for s in dv_sentences]
     leaderboard = []
     for adapter in adapters:
         row = evaluate_tokenizer_on_parallel(adapter, dv_sentences, en_sentences, dv_spans_cache)
         leaderboard.append(row)
         print(
-            f"  {row['name']:24s} tax={row['token_tax']:6.2f}x  "
-            f"utf8_split={row['utf8_byte_split_rate']*100:5.1f}%  "
-            f"syl_split={row['syllable_split_rate']*100:5.1f}%  "
-            f"rt={row['roundtrip_exact_rate']*100:5.1f}%  "
+            f"  {row['name']:24s} tax={row['token_tax']:6.2f}x  fert={row['dv_fertility']:5.2f}  "
+            f"utf8={row['utf8_byte_split_rate']*100:5.1f}%  syl={row['syllable_split_rate']*100:5.1f}%  "
+            f"mk_init={row['mark_initial_token_rate']*100:4.1f}%  renyi={row['renyi_efficiency_25']:.3f}  "
             f"mode={row['failure_mode']}"
         )
 
-    # Sort: lossless first (by token_tax ascending), then lossy (<unk> erasure) at bottom
     leaderboard.sort(key=lambda r: (r["unk_sentence_rate"] > 0.05, r["token_tax"]))
 
-    print("[3/5] Computing 11-language South Asian & script parity matrix on NTREX-128...")
+    print("[4/8] Computing 13-language parity matrix & Gini inequality across 11 frontier models...")
     parity_adapters = [a for a in adapters if a.spec.key in PARITY_MODELS]
-    parity_matrix = evaluate_multilingual_parity(parity_adapters, ntrex_dir, PARITY_LANGS)
+    parity_matrix, parity_gini = evaluate_multilingual_parity(parity_adapters, ntrex_dir, PARITY_LANGS)
 
-    print("[4/5] Running out-of-domain validation on 461 Dhivehi Wikipedia articles...")
+    print("[5/8] Running out-of-domain validation on 461 held-out Dhivehi Wikipedia articles...")
     wiki_ood = evaluate_wikipedia_ood(adapters, data_dir / "wiki_dv_eval.txt")
 
-    print("[5/5] Running pre-tokenizer ablation & akuru Thaana BPE vocabulary budget curve...")
+    print("[6/8] Running pre-tokenizer ablation & o200k + akuru vocabulary budget curve...")
     fix_results = run_ablation_and_budget_study(
         wiki_train_path=data_dir / "wiki_dv_train.txt",
         wiki_eval_path=data_dir / "wiki_dv_eval.txt",
@@ -77,8 +92,58 @@ def run_full_benchmark(data_dir: Path, results_dir: Path) -> None:
         save_patch_dir=results_dir / "patches",
     )
 
-    # Also generate live sentence anatomy traces for key tokenizers + akuru +4,096 patch
-    trace_keys = ["o200k", "cl100k", "llama4", "qwen3", "gemma3", "gemma2", "sarvam1", "nllb200", "xlmr"]
+    print("[7/8] Building & verifying native Hugging Face Qwen3 Thaana-Only + Ranked Blocks tokenizer.json...")
+    qwen3_patch_path = results_dir / "patches" / "akuru_qwen3_thaana_4096.json"
+    qwen3_build = build_native_qwen3_thaana_tokenizer(
+        wiki_train_path=data_dir / "wiki_dv_train.txt",
+        out_path=qwen3_patch_path,
+        added_budget=4096,
+    )
+    qwen3_verify = verify_native_qwen3_patch(
+        patch_path=qwen3_patch_path,
+        ntrex_dir=ntrex_dir,
+        wiki_eval_path=data_dir / "wiki_dv_eval.txt",
+        all_langs=PARITY_LANGS,
+    )
+    print(
+        f"  Native HF Qwen3+akuru: tax={qwen3_verify['token_tax']:.2f}x  "
+        f"utf8={qwen3_verify['utf8_byte_split_rate']*100:.2f}%  "
+        f"syl={qwen3_verify['syllable_split_rate']*100:.2f}%  "
+        f"mk_init={qwen3_verify['mark_initial_token_rate']*100:.2f}%  "
+        f"renyi={qwen3_verify['renyi_efficiency_25']:.3f}  "
+        f"12-lang invariance mismatches={qwen3_verify['non_thaana_invariance']['total_mismatches']}/"
+        f"{qwen3_verify['non_thaana_invariance']['sentences_checked']}"
+    )
+
+    print("[8/8] Running SuperBPE two-phase study & Regmi et al. (2026) data-mixture ceiling sweep...")
+    superbpe_res = run_superbpe_two_phase_study(
+        wiki_train_path=data_dir / "wiki_dv_train.txt",
+        dv_sentences=dv_sentences,
+        en_sentences=en_sentences,
+        total_budget=4096,
+        superword_merges=512,
+    )
+    print(
+        f"  SuperBPE (+3584 within-word + 512 superwords): tax={superbpe_res['token_tax']:.2f}x  "
+        f"renyi={superbpe_res['renyi_efficiency_25']:.3f}  "
+        f"utf8={superbpe_res['utf8_byte_split_rate']*100:.2f}%  "
+        f"syl={superbpe_res['syllable_split_rate']*100:.2f}%"
+    )
+    mixture_sweep = run_regmi_data_mixture_sweep(
+        wiki_train_path=data_dir / "wiki_dv_train.txt",
+        ntrex_dir=ntrex_dir,
+        shares=(0.05, 0.25, 0.50, 0.75, 0.95),
+        num_merges=4096,
+    )
+    for pt in mixture_sweep:
+        print(
+            f"  Mix {int(pt['dhivehi_share']*100):2d}% DV: "
+            f"letters-only={pt['letters_only_fertility']:.2f} (floor {pt['letters_only_floor']:.2f})  "
+            f"mark-aware={pt['mark_aware_fertility']:.2f} (floor {pt['mark_aware_floor']:.2f})"
+        )
+
+    # Live sentence traces including Qwen 3.5 & native HF Qwen3+akuru
+    trace_keys = ["o200k", "cl100k", "llama4", "qwen35", "qwen3", "gemma3", "sarvam1", "xlmr"]
     trace_adapters = [a for a in adapters if a.spec.key in trace_keys]
     patch_4096 = O200kThaanaPatchedTokenizer(
         ThaanaSyllableBPE.load(results_dir / "patches" / "akuru_thaana_bpe_4096.json")
@@ -88,17 +153,13 @@ def run_full_benchmark(data_dir: Path, results_dir: Path) -> None:
     for slug, dv_text, en_text in SAMPLE_SENTENCES:
         tr = trace_sentence_anatomy(trace_adapters, dv_text)
         tr["english"] = en_text
-        # Append akuru +4096 trace
         p_ids = patch_4096.encode_ids(dv_text)
         p_segs = patch_4096.token_bytes(p_ids)
         tr["traces"]["akuru_o200k_4096"] = {
             "name": "o200k + akuru (+4,096)",
             "n_tokens": len(p_ids),
             "aligned": True,
-            "splits": {
-                "utf8_byte_splits": 0,
-                "syllable_splits_total": 0,
-            },
+            "splits": {"utf8_byte_splits": 0, "syllable_splits_total": 0},
             "tokens": [
                 {
                     "id": tid,
@@ -107,6 +168,7 @@ def run_full_benchmark(data_dir: Path, results_dir: Path) -> None:
                     "n_bytes": len(raw),
                     "valid_utf8": True,
                     "is_unk": False,
+                    "mark_initial": False,
                     "decoded": raw.decode("utf-8"),
                 }
                 for tid, raw in zip(p_ids, p_segs)
@@ -116,8 +178,10 @@ def run_full_benchmark(data_dir: Path, results_dir: Path) -> None:
 
     corpus_summary = {
         "ntrex128_sentences": len(dv_sentences),
+        "ntrex128_languages": len(PARITY_LANGS),
         "dv_total_chars": sum(len(s) for s in dv_sentences),
         "dv_total_bytes": sum(len(s.encode("utf-8")) for s in dv_sentences),
+        "dv_total_words": sum(len(s.split()) for s in dv_sentences),
         "dv_total_thaana_codepoints": sum(len(sp.codepoint_byte_spans) for sp in dv_spans_cache),
         "dv_total_syllables": sum(len(sp.syllable_byte_spans) for sp in dv_spans_cache),
         "dv_bare_consonants": sum(sp.bare_consonant_count for sp in dv_spans_cache),
@@ -126,16 +190,24 @@ def run_full_benchmark(data_dir: Path, results_dir: Path) -> None:
     }
 
     full_output = {
-        "version": "0.1.0",
+        "version": "0.2.0",
         "elapsed_seconds": round(time.time() - t0, 2),
         "corpus_summary": corpus_summary,
+        "pretoken_shatter_bounds": shatter_bounds,
         "leaderboard": leaderboard,
         "multilingual_parity": {
             "languages": PARITY_LANGS,
             "matrix": parity_matrix,
+            "gini_coefficient": parity_gini,
         },
         "wikipedia_ood": wiki_ood,
         "fix_study": fix_results,
+        "native_qwen3_hf_patch": {
+            "build": qwen3_build,
+            "verification": qwen3_verify,
+        },
+        "superbpe_study": superbpe_res,
+        "regmi_mixture_sweep": mixture_sweep,
         "sentence_traces": traces,
     }
 
@@ -143,12 +215,11 @@ def run_full_benchmark(data_dir: Path, results_dir: Path) -> None:
         json.dumps(full_output, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    # Also write flat CSV for leaderboard
     csv_fields = [
-        "key", "name", "org", "vocab_size", "token_tax", "median_sentence_tax",
-        "utf8_byte_split_rate", "syllable_split_rate", "invalid_utf8_token_rate",
-        "roundtrip_exact_rate", "unk_sentence_rate", "dv_chars_per_token",
-        "dv_equiv_en_words_per_128k_ctx", "failure_mode",
+        "key", "name", "org", "vocab_size", "token_tax", "dv_fertility", "pretoken_floor",
+        "renyi_efficiency_25", "utf8_byte_split_rate", "syllable_split_rate",
+        "mark_initial_token_rate", "invalid_utf8_token_rate", "roundtrip_exact_rate",
+        "unk_sentence_rate", "dv_chars_per_token", "dv_equiv_en_words_per_128k_ctx", "failure_mode",
     ]
     with (results_dir / "leaderboard.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=csv_fields)
@@ -165,9 +236,9 @@ def inspect_text(text: str) -> None:
     print(f"cl100k regex pre-tokens (NO \\p{{M}}): {CL100K_PRETOK_RE.findall(text)}")
     print(f"o200k  regex pre-tokens (WITH \\p{{M}}): {O200K_PRETOK_RE.findall(text)}")
     print()
-    adapters = load_all_tokenizers(["o200k", "cl100k", "llama4", "qwen3", "gemma3", "xlmr"])
+    adapters = load_all_tokenizers(["o200k", "qwen35", "qwen3", "llama4", "gemma3", "xlmr"])
     tr = trace_sentence_anatomy(adapters, text)
-    for k, info in tr["traces"].items():
+    for _, info in tr["traces"].items():
         toks = [t["decoded"] if t["valid_utf8"] else f"[{t['hex']}]" for t in info["tokens"]]
         print(f"{info['name']:24s} ({info['n_tokens']:2d} toks): {' | '.join(toks)}")
 
@@ -176,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="akuru", description="Dhivehi (Thaana) LLM Tokenizer Benchmark")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_run = sub.add_parser("run", help="Run the full benchmark and write results/")
+    p_run = sub.add_parser("run", help="Run the full v0.2.0 benchmark and write results/")
     p_run.add_argument("--data-dir", type=Path, default=Path("data"))
     p_run.add_argument("--results-dir", type=Path, default=Path("results"))
 

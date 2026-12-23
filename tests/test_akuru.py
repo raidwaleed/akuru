@@ -1,15 +1,21 @@
-"""Verification test suite for akuru: Thaana analysis, pre-tokenizer bug, and lossless BPE fix."""
+"""Verification test suite for akuru v0.2.0: Thaana analysis, 2026 metrics, native HF patch, and invariants."""
 
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
 
 from akuru.fix import O200kThaanaPatchedTokenizer, ThaanaSyllableBPE, _all_canonical_thaana_atoms
-from akuru.metrics import CL100K_PRETOK_RE, O200K_PRETOK_RE
-from akuru.registry import TokenizerAdapter, TOKENIZER_SPECS
+from akuru.metrics import (
+    CL100K_PRETOK_RE,
+    O200K_PRETOK_RE,
+    gini_coefficient,
+    renyi_efficiency,
+)
+from akuru.registry import TOKENIZER_SPECS
 from akuru.thaana import (
     count_splits,
     extract_thaana_spans,
@@ -21,14 +27,12 @@ from akuru.thaana import (
 
 
 def test_thaana_unicode_classification() -> None:
-    # Core consonants + Arabic dotted consonants + Addu naa
     assert is_thaana_consonant("ދ")
     assert is_thaana_consonant("ހ")
     assert is_thaana_consonant("ޱ")  # U+07B1
     assert not is_thaana_consonant("ި")
     assert not is_thaana_consonant("A")
 
-    # Fili marks (U+07A6..U+07B0)
     for fili in ("ަ", "ާ", "ި", "ީ", "ު", "ޫ", "ެ", "ޭ", "ޮ", "ޯ", "ް"):
         assert is_thaana(fili)
         assert is_thaana_fili(fili)
@@ -36,7 +40,6 @@ def test_thaana_unicode_classification() -> None:
 
 
 def test_thaana_span_extraction_and_prenasal_noonu() -> None:
-    # "ދިވެހިރާއްޖެ" = 6 consonant+fili syllables = 12 codepoints = 24 UTF-8 bytes
     word = "ދިވެހިރާއްޖެ"
     spans = extract_thaana_spans(word)
     assert len(spans.codepoint_byte_spans) == 12
@@ -44,7 +47,6 @@ def test_thaana_span_extraction_and_prenasal_noonu() -> None:
     assert spans.bare_consonant_count == 0
     assert spans.fili_count == 6
 
-    # Prenasalized word "ރަނގަޅު" has bare noonu (ނ without fili): 3 syllables + 1 bare consonant
     prenasal = "ރަނގަޅު"
     sp2 = extract_thaana_spans(prenasal)
     assert len(sp2.syllable_byte_spans) == 3
@@ -54,22 +56,19 @@ def test_thaana_span_extraction_and_prenasal_noonu() -> None:
 
 
 def test_split_counting_exactness() -> None:
-    word = "ދިވެހިރާއްޖެ"  # 24 bytes, 12 codepoints, 6 syllables
+    word = "ދިވެހިރާއްޖެ"
     spans = extract_thaana_spans(word)
 
-    # Case 1: 24 single-byte tokens -> 100% byte split, 100% syllable split, 0 clean-cp syllable splits
     st_bytes = count_splits([1] * 24, spans)
     assert st_bytes["utf8_byte_splits"] == 12
     assert st_bytes["syllable_splits_total"] == 6
     assert st_bytes["syllable_splits_clean_cp"] == 0
 
-    # Case 2: 12 single-codepoint tokens (2 bytes each) -> 0 byte splits, 6 clean-cp syllable splits
     st_cp = count_splits([2] * 12, spans)
     assert st_cp["utf8_byte_splits"] == 0
     assert st_cp["syllable_splits_total"] == 6
     assert st_cp["syllable_splits_clean_cp"] == 6
 
-    # Case 3: 6 syllable tokens (4 bytes each) -> 0 byte splits, 0 syllable splits
     st_syl = count_splits([4] * 6, spans)
     assert st_syl["utf8_byte_splits"] == 0
     assert st_syl["syllable_splits_total"] == 0
@@ -77,17 +76,28 @@ def test_split_counting_exactness() -> None:
 
 
 def test_cl100k_pretokenizer_backwards_slice_bug() -> None:
-    """Prove that cl100k/Qwen/Llama-3 regex slices every Thaana word backwards across fili."""
     word = "ދިވެހިރާއްޖެ"
     cl_pieces = CL100K_PRETOK_RE.findall(word)
     o2_pieces = O200K_PRETOK_RE.findall(word)
 
-    # o200k keeps the entire Dhivehi word intact as 1 pre-token
     assert o2_pieces == [word]
-
-    # cl100k shatters it into 7 pieces, gluing each fili onto the NEXT consonant!
     assert len(cl_pieces) == 7
     assert cl_pieces == ["ދ", "ިވ", "ެހ", "ިރ", "ާއ", "ްޖ", "ެ"]
+
+
+def test_renyi_and_gini_metrics() -> None:
+    # Uniform distribution -> Rényi efficiency = 1.0
+    uniform = Counter({i: 100 for i in range(16)})
+    assert renyi_efficiency(uniform, alpha=2.5) == pytest.approx(1.0, abs=1e-9)
+
+    # Skewed distribution -> strictly lower efficiency
+    skewed = Counter({0: 1000, 1: 1, 2: 1, 3: 1})
+    assert 0.0 < renyi_efficiency(skewed, alpha=2.5) < 0.2
+
+    # Equal values -> Gini = 0.0
+    assert gini_coefficient([1.0, 1.0, 1.0, 1.0]) == pytest.approx(0.0, abs=1e-9)
+    # Unequal values -> Gini > 0
+    assert gini_coefficient([1.0, 1.0, 1.0, 10.0]) > 0.4
 
 
 def test_thaana_syllable_bpe_guarantees_on_adversarial_inputs() -> None:
@@ -105,14 +115,13 @@ def test_thaana_syllable_bpe_guarantees_on_adversarial_inputs() -> None:
         "Hello, world! 12345",
         "ދިވެހިރާއްޖެ",
         "ދިވެހިރާއްޖޭގެ ވެރިރަށަކީ މާލެއެވެ.",
-        "ރަނގަޅު",  # bare prenasal noonu
+        "ރަނގަޅު",
         "Code-switching: Malé (މާލެ) is 4.1755° N, 73.5093° E — މަރުޙަބާ!",
-        "Unseen OOV gibberish: ޱޫޡޭޥޯޘީޗް",  # includes Addu naa U+07B1 + Arabic dotted consonants
+        "Unseen OOV gibberish: ޱޫޡޭޥޯޘީޗް",
         "Punctuation: ، ؛ ؟ «ދިވެހި»\n\t  trailing  ",
         "Emoji + Thaana: 🇲🇻 ދިވެހި 🌊",
     ]
 
-    # Verify 100% lossless round-trip, 0% UTF-8 byte splits, 0% syllable splits on ALL cases
     for text in adversarial_cases:
         ids = patched.encode_ids(text)
         assert patched.decode_ids(ids) == text
@@ -123,42 +132,60 @@ def test_thaana_syllable_bpe_guarantees_on_adversarial_inputs() -> None:
         assert st["utf8_byte_splits"] == 0, f"Byte split on {text!r}"
         assert st["syllable_splits_total"] == 0, f"Syllable split on {text!r}"
 
-    # Verify 0% English regression against unmodified o200k_base
     en_text = "The Maldives is an archipelagic state in South Asia, situated in the Indian Ocean."
     assert patched.encode_ids(en_text) == patched.base.encode(en_text)
 
 
 def test_canonical_thaana_atom_count() -> None:
     atoms = _all_canonical_thaana_atoms()
-    # 1 space + 64 Thaana block codepoints + 39*11 canonical consonant+fili syllables = 494
     assert len(atoms) == 1 + 64 + 39 * 11
 
 
-def test_benchmark_artifacts_exist_and_consistent() -> None:
-    """Verify generated results/benchmark.json invariants once benchmark has run."""
+def test_v02_benchmark_artifacts_and_2026_findings() -> None:
     res_path = Path("results/benchmark.json")
     if not res_path.exists():
         pytest.skip("results/benchmark.json not generated yet")
 
     data = json.loads(res_path.read_text(encoding="utf-8"))
+    assert data["version"] == "0.2.0"
     assert data["corpus_summary"]["ntrex128_sentences"] == 1997
+    assert data["corpus_summary"]["ntrex128_languages"] == 13
     assert len(data["leaderboard"]) == len(TOKENIZER_SPECS)
 
+    # 1. Regmi et al. (2026) training-free shatter bound: Dhivehi beats Malayalam (#1 whitespace script)
+    bounds_by_lang = {r["lang"]: r for r in data["pretoken_shatter_bounds"]}
+    assert bounds_by_lang["div"]["gpt2_shatter_ratio"] > bounds_by_lang["mal"]["gpt2_shatter_ratio"]
+    assert bounds_by_lang["div"]["gpt2_bound_tok_per_word"] > bounds_by_lang["mal"]["gpt2_bound_tok_per_word"]
+
+    # 2. Core leaderboard invariants across 24 models
     by_key = {r["key"]: r for r in data["leaderboard"]}
-    # Verify key empirical findings hold strictly
     assert by_key["o200k"]["utf8_byte_split_rate"] > 0.99
-    assert by_key["cl100k"]["vocab_audit"]["regex_has_pM"] is False
-    assert by_key["o200k"]["vocab_audit"]["regex_has_pM"] is True
+    assert by_key["qwen35"]["vocab_audit"]["regex_has_pM"] is True
+    assert by_key["qwen3"]["vocab_audit"]["regex_has_pM"] is False
+    assert by_key["qwen35"]["token_tax"] < by_key["qwen3"]["token_tax"]
     assert by_key["xlmr"]["unk_sentence_rate"] > 0.95
     assert by_key["nllb200"]["unk_sentence_rate"] > 0.95
 
-    # Verify akuru +4096 patch beats every production tokenizer with 0% splits and 100% roundtrip
-    ab = data["fix_study"]["ablation_4096"]
-    ak = ab["akuru_syllable_aligned_bpe"]
-    assert ak["roundtrip_exact_rate"] == 1.0
-    assert ak["utf8_byte_split_rate"] == 0.0
-    assert ak["syllable_split_rate"] == 0.0
-    assert ak["english_zero_regression"] is True
-    assert ak["token_tax"] < by_key["gemma3"]["token_tax"]
-    # And cl100k regex ablation proves missing \p{M} traps syllable splits near 100%
-    assert ab["cl100k_regex_no_pM_byte_bpe"]["syllable_split_rate"] > 0.90
+    # 3. Native Hugging Face Qwen3 patch (Chaudhary regex + Ancoda ranked blocks)
+    qv = data["native_qwen3_hf_patch"]["verification"]
+    assert qv["roundtrip_exact_rate"] == 1.0
+    assert qv["utf8_byte_split_rate"] == 0.0
+    assert qv["syllable_split_rate"] == 0.0
+    # Only the 70 orphaned-fili typos present in source NTREX-128 div.txt remain (70/78,935 = 0.089%)
+    assert qv["mark_initial_token_rate"] < 0.001
+    assert qv["non_thaana_invariance"]["total_mismatches"] == 0
+    assert qv["non_thaana_invariance"]["languages_checked"] == 12
+    assert qv["token_tax"] < 1.55
+
+    # 4. SuperBPE two-phase extension stays lossless with 0% splits (and shows tight-budget OOD trade-off)
+    sb = data["superbpe_study"]
+    assert sb["roundtrip_exact_rate"] == 1.0
+    assert sb["utf8_byte_split_rate"] == 0.0
+    assert sb["syllable_split_rate"] == 0.0
+    assert sb["token_tax"] < 1.65
+
+    # 5. Regmi mixture sweep: letters-only stays trapped near floor while mark-aware drops sharply
+    sw = data["regmi_mixture_sweep"]
+    cl_drop = sw[0]["letters_only_fertility"] - sw[-1]["letters_only_fertility"]
+    lm_drop = sw[0]["mark_aware_fertility"] - sw[-1]["mark_aware_fertility"]
+    assert lm_drop > cl_drop * 1.5

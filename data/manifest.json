@@ -54,6 +54,16 @@
       "source_file": "newstest2019-ref.zho-CN.txt",
       "lines": 1997,
       "sha256": "8bcd6f0868d33f26c8da12f55a82f66088a7b60a5f7b0b1a99dcec51daa8054a"
+    },
+    "mal": {
+      "source_file": "newstest2019-ref.mal.txt",
+      "lines": 1997,
+      "sha256": "75ccc6035099e5e6c14437e287d175e060eedb291d2d7f0ebf895aae2503ce81"
+    },
+    "nep": {
+      "source_file": "newstest2019-ref.nep.txt",
+      "lines": 1997,
+      "sha256": "c4c2187654fa93a71624d6ae5ef912274a703be2ad47eb715c354e1001b1b8f7"
     }
   },
   "wiki_dv": {
