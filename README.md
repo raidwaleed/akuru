@@ -2,6 +2,8 @@
 
 **Measuring and fixing how large-language-model tokenizers treat Dhivehi (ދިވެހި / Thaana script).**
 
+**Live interactive explorer:** https://raidwaleed.github.io/akuru/
+
 Dhivehi is the national language of the Maldives, written right-to-left in **Thaana** (`U+0780–U+07BF`), an abugida where nearly every consonant (*akuru*, Unicode category `Lo`) carries a mandatory vowel or *sukun* mark (*fili*, Unicode category `Mn`). Every Thaana codepoint encodes to 2 UTF-8 bytes (`0xDE 0x80..0xBF`), so every syllable occupies 4 UTF-8 bytes.
 
 `akuru` benchmarks **20 production LLM tokenizers** across **1,997 human-translated parallel sentences** from Microsoft Research's [NTREX-128](https://github.com/MicrosoftTranslator/NTREX) (`div` vs `eng`, plus 9 regional/script peers) and **461 held-out Dhivehi Wikipedia articles** (952,846 chars), uncovers the exact architectural bugs behind the **Dhivehi Token Tax**, and ships a **lossless, syllable-aligned BPE vocabulary patch** that eliminates it with zero English regression.
