@@ -1,0 +1,51 @@
+{
+  "build": {
+    "base_repo": "unsloth/Meta-Llama-3.1-8B",
+    "output_path": "results/patches/akuru_llama3_thaana_4096.json",
+    "base_vocab_size": 128000,
+    "new_vocab_size": 132096,
+    "total_added_tokens": 4096,
+    "block0_codepoint_merges": 64,
+    "block1_syllable_merges": 429,
+    "block2_learned_merges": 3603
+  },
+  "verification": {
+    "loader": "stock tokenizers.Tokenizer.from_file (zero custom wrapper)",
+    "vocab_size": 132352,
+    "dv_tokens_total": 78151,
+    "en_tokens_total": 52235,
+    "dv_fertility": 2.3079,
+    "token_tax": 1.4961,
+    "token_tax_ci95": [
+      1.4835,
+      1.5094
+    ],
+    "renyi_efficiency_25": 0.7086,
+    "roundtrip_exact_rate": 1.0,
+    "utf8_byte_split_rate": 0.0,
+    "syllable_split_rate": 0.0,
+    "mark_initial_token_rate": 0.000896,
+    "invalid_utf8_token_rate": 0.0,
+    "wiki_eval_chars_per_token": 4.2448,
+    "non_thaana_invariance": {
+      "languages_checked": 12,
+      "sentences_checked": 23964,
+      "exact_token_id_matches": 23964,
+      "total_mismatches": 0,
+      "per_lang_diffs": {
+        "eng": 0,
+        "mal": 0,
+        "tam": 0,
+        "ben": 0,
+        "nep": 0,
+        "sin": 0,
+        "hin": 0,
+        "urd": 0,
+        "arb": 0,
+        "ind": 0,
+        "jpn": 0,
+        "zho": 0
+      }
+    }
+  }
+}

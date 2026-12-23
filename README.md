@@ -2,11 +2,12 @@
 
 **Measuring and fixing how large-language-model tokenizers treat Dhivehi (ދިވެހި / Thaana script).**
 
-**Live interactive explorer:** https://raidwaleed.github.io/akuru/
+**Live interactive explorer:** https://raidwaleed.github.io/akuru/  
+**Preprint manuscript:** [`paper/akuru_preprint.md`](paper/akuru_preprint.md) · **Citation:** [`CITATION.cff`](CITATION.cff)
 
 Dhivehi is the national language of the Maldives, written right-to-left in **Thaana** (`U+0780–U+07BF`), an abugida with **no inherent vowel**: nearly every consonant (*akuru*, Unicode category `Lo`) carries a mandatory vowel or *sukun* combining mark (*fili*, Unicode category `Mn`). Every Thaana codepoint encodes to 2 UTF-8 bytes (`0xDE 0x80..0xBF`), so every syllable occupies 4 UTF-8 bytes.
 
-`akuru` (v0.2.0) benchmarks **24 production LLM tokenizers** (including 2026 releases `Qwen 3.5`, `OpenAI gpt-oss`, `GLM-5.3`, and `LFM2.5`) across **1,997 human-translated parallel sentences** from Microsoft Research's [NTREX-128](https://github.com/MicrosoftTranslator/NTREX) in **13 languages** plus **461 held-out Dhivehi Wikipedia articles** (952,846 chars), grounds every measurement in 2026 tokenization literature, and ships a **zero-wrapper, native Hugging Face `tokenizer.json` repair** for `Qwen3-8B` alongside a drop-in `o200k_base` extension.
+`akuru` (v0.3.0) benchmarks **24 production LLM tokenizers** (including 2026 releases `Qwen 3.5`, `OpenAI gpt-oss`, `GLM-5.3`, and `LFM2.5`) across **1,997 human-translated parallel sentences** from Microsoft Research's [NTREX-128](https://github.com/MicrosoftTranslator/NTREX) in **13 languages** plus **461 held-out Dhivehi Wikipedia articles** (952,846 chars), audits **deployed Dhivehi models on Hugging Face Hub**, ships **zero-wrapper native Hugging Face `tokenizer.json` repairs for both `Qwen3-8B` and `Llama-3.1-8B`**, and validates the gains at the **model level** via a **3-arm × 3-seed from-scratch causal Transformer Bits-Per-Byte (BPB) study**.
 
 *(Meta's 204-language FLORES-200 benchmark omits Dhivehi entirely, which is why recent multi-script audits missed Thaana and why NTREX-128 is used here.)*
 
@@ -116,13 +117,38 @@ All extensions are trained strictly on `data/wiki_dv_train.txt` (2,764 Dhivehi W
 | Two-phase `SuperBPE` (+3,584 word + 512 super) | 1.56× | 0.00% | 0.00% | 0.00% | 0% EN regression |
 | `o200k` + `akuru` Syllable-Aligned BPE (+512 / +2k / +4k / +8k) | **2.97 / 1.74 / 1.51 / 1.33×** | **0.00%** | **0.00%** | **0.00%** | **0% EN regression** |
 | **Native HF `Qwen3` + `akuru` Ranked Blocks (+4,096)** | **1.49×** | **0.00%** | **0.00%** | **0.00%** | **0 / 23,964 diffs (12 langs)** |
+| **Native HF `Llama 3.1` + `akuru` Ranked Blocks (+4,096)** | **1.50×** | **0.00%** | **0.00%** | **0.00%** | **0 / 23,964 diffs (12 langs)** |
+
+Both zero-wrapper native `tokenizer.json` patches load directly via `tokenizers.Tokenizer.from_file(...)` and are attached to the [GitHub Release `v0.3.0`](https://github.com/raidwaleed/akuru/releases).
+
+---
+
+## From-scratch causal LM validation (3 arms × 3 seeds, Bits Per Byte)
+
+Training identical **2.0M-parameter** Llama-style causal Transformers (`MiniLlamaLM`: RMSNorm, SwiGLU, tied embeddings, `vocab_size = 4,096`) from scratch across **3 random seeds (`42, 43, 44`)** on `wiki_dv_train.txt` and evaluating exact UTF-8 **Bits Per Byte (BPB)** on held-out `wiki_dv_eval.txt` and out-of-domain NTREX-128 news (`results/lm_bpb.json`):
+
+| Arm (all 2.0M params, 3-seed mean ± std) | Learned $\|V\|$ | B/tok | Eq-Tokens Wiki BPB ↓ | Eq-Tokens NTREX BPB ↓ | Eq-Bytes Wiki BPB ↓ | Eq-Bytes NTREX BPB ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| **Arm A**: `cl100k` (no `\p{M}`) byte BPE | **1,645** *(exhausted!)* | 3.27 | `2.1040 ± 0.1537` | `1.5484 ± 0.0890` | `2.1040 ± 0.1537` *(s=250)* | `1.5484 ± 0.0890` *(s=250)* |
+| **Arm B**: `o200k` (`+\p{M}`) byte BPE | 4,096 | 6.50 | `1.8745 ± 0.0040` | `1.3972 ± 0.0069` | `1.9817 ± 0.0102` *(s=126)* | `1.4702 ± 0.0113` *(s=126)* |
+| **Arm C**: **`akuru` Protected BPE** | **4,096** | **6.83** | **`1.8341 ± 0.0154`** | **`1.3579 ± 0.0057`** | **`1.9651 ± 0.0143`** *(s=120)* | **`1.4358 ± 0.0028`** *(s=120)* |
+
+- **`akuru` vs `cl100k` (no `\p{M}`)**: **−12.83%** Wiki BPB and **−12.31%** NTREX BPB at equal compute (**−7.27%** NTREX BPB at equal bytes read using **48%** of Arm A's compute). Note that Arm A exhausts every possible merge inside Dhivehi pre-tokens at only **1,645 / 4,096** tokens!
+- **`akuru` vs `o200k` (`+\p{M}`) raw byte BPE**: **−2.16%** Wiki BPB and **−2.82%** NTREX BPB at equal compute, AND **−0.84%** Wiki BPB / **−2.34%** NTREX BPB at equal bytes read — winning on **every single seed** (12/12 pairings), showing that protecting Thaana's 429 canonical syllables improves model likelihood even beyond fixing `\p{M}` alone.
+
+---
+
+## Live Hugging Face ecosystem census & orthographic stress tests
+
+- **Deployed Dhivehi models on Hugging Face Hub (`results/hf_census.json`)**: Out of **34** deployed Dhivehi text models with `tokenizer.json`, **67.6% (23/34)** are broken or fragmented — **20.6% (7/34)** silently erase Dhivehi into `<unk>` (including `nomic-ai/nomic-embed-text-v2-moe`), **41.2% (14/34)** heavily fragment words (`27–34` tokens on a 3-word sentence, including `shahukareem/dhivehi-roberta-base`), and **5.9% (2/34)** fall back to raw UTF-8 bytes. Across **70** top text-generation models on HF Hub, **65.7%** of repositories (**72.7%** of 30-day downloads) still ship a letters-only `\p{L}+` pre-tokenizer.
+- **5-Category Orthographic Stress Test (`results/robustness.json`)**: Across Maldivian English–Dhivehi code-switching, Arabic *tiki-jehi* loanwords (`U+0798–U+07A5`), Addu Southern `ޱ` (`U+07B1`), Thaana punctuation (`، ؛ ؟`), and 10% dropped-*fili* typing noise, both native HF patches (`Qwen 3 + akuru` & `Llama 3.1 + akuru`) maintain **0.0% UTF-8 splits**, **0.0% syllable splits**, **100.0% lossless round-trip**, and **3.2×–7.0× fewer tokens** than `o200k_base`.
 
 ---
 
 ## Related work (2023–2026)
 
 - **Regmi, Pudasaini & Pun (Aug 2026)** — *Vowel Signs Are Not Letters: A Pre-tokenization Ceiling on Multilingual Tokenizer Fertility* ([arXiv:2608.26449](https://arxiv.org/abs/2608.26449)). Formalized `|T(s)| >= |P(s)|`, the 5%–95% mixture sweep, and 26-language shatter bounds on FLORES-200 (which omits Dhivehi). `akuru` extends their bound to Dhivehi on NTREX-128, showing Thaana (`6.89×`) exceeds their highest whitespace-delimited script (Malayalam, `6.06×`).
-- **Chaudhary (Oct 2026)** — *Merge-Based Vocabulary Extension Stalls at the Pre-Tokenizer* ([arXiv:2610.33016](https://arxiv.org/abs/2610.33016)). Introduced the 3-factor premium decomposition and script-specific English-preserving regex repair for Nepali. `akuru` adapts this to Thaana (`[\u07A6-\u07B0]`) inside `Qwen3-8B` and verifies exact token-ID invariance across 12 non-Thaana languages (23,964 sentences).
+- **Chaudhary (Oct 2026)** — *Merge-Based Vocabulary Extension Stalls at the Pre-Tokenizer* ([arXiv:2610.33016](https://arxiv.org/abs/2610.33016)). Introduced the 3-factor premium decomposition and script-specific English-preserving regex repair for Nepali. `akuru` adapts this to Thaana (`[\u07A6-\u07B0]`) inside `Qwen3-8B` and `Llama-3.1-8B` and verifies exact token-ID invariance across 12 non-Thaana languages (23,964 sentences).
 - **Shahi / Ancoda Labs (Dec 2026)** — *Fewer Tokens Are Not Enough: A Devanagari Tokenizer with Protected Letter Units* ([arXiv:2612.03368](https://arxiv.org/abs/2612.03368)). Introduced Ranked Blocks (Block 0/1/2) inside an ordinary byte-level BPE merge table. Because Thaana has only 39×11 = 429 canonical syllables (no complex Brahmic conjuncts), Block 1 achieves **100.000% syllable coverage** inside a standard `tokenizer.json`.
 - **Darshana (Mar 2026)** — *Separate Before You Compress: The WWHO Tokenization Architecture* ([arXiv:2603.25309](https://arxiv.org/abs/2603.25309)); **Velayuthan & Sarveswaran (COLING 2025)** — *Grapheme Pair Encoding*.
 - **Liu et al. (COLM 2025) & Faster Superword Tokenization (COLM 2026, [arXiv:2604.05192](https://arxiv.org/abs/2604.05192))** — Two-phase SuperBPE / BoundlessBPE.
@@ -134,18 +160,26 @@ All extensions are trained strictly on `data/wiki_dv_train.txt` (2,764 Dhivehi W
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,lm]"
 
 # 1. Fetch NTREX-128 (13 languages) and Dhivehi Wikipedia (85/15 split) with SHA-256 manifest
 python scripts/fetch_data.py
 
-# 2. Run the full v0.2.0 suite (24 models, 13 languages, native HF Qwen3 patch, SuperBPE, mixture sweep)
+# 2. Run the full 24-model tokenizer benchmark, 13-lang parity, shatter bounds, SuperBPE & mixture sweep
 akuru run --data-dir data --results-dir results
 
-# 3. Inspect any Dhivehi phrase live
-akuru inspect "ދިވެހިރާއްޖޭގެ ވެރިރަށަކީ މާލެއެވެ."
+# 3. Build zero-wrapper native Hugging Face tokenizer.json patches (Qwen3 or Llama 3.1)
+akuru patch --base qwen3 --budget 4096
+akuru patch --base llama3 --budget 4096
 
-# 4. Verify all invariants
+# 4. Run live Hugging Face Dhivehi & top text-gen ecosystem census
+akuru census --out results/hf_census.json
+
+# 5. Run the 3-arm x 3-seed from-scratch MiniLlamaLM Bits-Per-Byte study
+akuru eval-lm --data-dir data --out results/lm_bpb.json --steps 250
+
+# 6. Inspect any Dhivehi phrase live & verify all invariants
+akuru inspect "ދިވެހިރާއްޖޭގެ ވެރިރަށަކީ މާލެއެވެ."
 pytest -v
 ```
 

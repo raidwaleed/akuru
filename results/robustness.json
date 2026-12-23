@@ -1,0 +1,292 @@
+{
+  "code_switching": {
+    "o200k": {
+      "tokens": 324,
+      "bytes_per_token": 1.426,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama4": {
+      "tokens": 184,
+      "bytes_per_token": 2.511,
+      "utf8_split_pct": 33.04,
+      "syllable_split_pct": 96.49,
+      "roundtrip_pct": 100.0
+    },
+    "qwen35": {
+      "tokens": 183,
+      "bytes_per_token": 2.525,
+      "utf8_split_pct": 2.61,
+      "syllable_split_pct": 70.18,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3": {
+      "tokens": 311,
+      "bytes_per_token": 1.486,
+      "utf8_split_pct": 83.48,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "gemma3": {
+      "tokens": 158,
+      "bytes_per_token": 2.924,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 50.88,
+      "roundtrip_pct": 100.0
+    },
+    "sarvam1": {
+      "tokens": 350,
+      "bytes_per_token": 1.32,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3_akuru_4096": {
+      "tokens": 108,
+      "bytes_per_token": 4.278,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama3_akuru_4096": {
+      "tokens": 102,
+      "bytes_per_token": 4.529,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    }
+  },
+  "arabic_tiki_jehi": {
+    "o200k": {
+      "tokens": 513,
+      "bytes_per_token": 1.0,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama4": {
+      "tokens": 244,
+      "bytes_per_token": 2.102,
+      "utf8_split_pct": 38.93,
+      "syllable_split_pct": 98.36,
+      "roundtrip_pct": 100.0
+    },
+    "qwen35": {
+      "tokens": 259,
+      "bytes_per_token": 1.981,
+      "utf8_split_pct": 13.11,
+      "syllable_split_pct": 89.34,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3": {
+      "tokens": 476,
+      "bytes_per_token": 1.078,
+      "utf8_split_pct": 84.84,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "gemma3": {
+      "tokens": 200,
+      "bytes_per_token": 2.565,
+      "utf8_split_pct": 0.82,
+      "syllable_split_pct": 77.05,
+      "roundtrip_pct": 100.0
+    },
+    "sarvam1": {
+      "tokens": 518,
+      "bytes_per_token": 0.99,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3_akuru_4096": {
+      "tokens": 73,
+      "bytes_per_token": 7.027,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama3_akuru_4096": {
+      "tokens": 73,
+      "bytes_per_token": 7.027,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    }
+  },
+  "addu_southern_naa": {
+    "o200k": {
+      "tokens": 346,
+      "bytes_per_token": 1.032,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama4": {
+      "tokens": 177,
+      "bytes_per_token": 2.017,
+      "utf8_split_pct": 39.22,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "qwen35": {
+      "tokens": 186,
+      "bytes_per_token": 1.919,
+      "utf8_split_pct": 16.34,
+      "syllable_split_pct": 84.21,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3": {
+      "tokens": 335,
+      "bytes_per_token": 1.066,
+      "utf8_split_pct": 92.16,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "gemma3": {
+      "tokens": 149,
+      "bytes_per_token": 2.396,
+      "utf8_split_pct": 6.54,
+      "syllable_split_pct": 71.05,
+      "roundtrip_pct": 100.0
+    },
+    "sarvam1": {
+      "tokens": 356,
+      "bytes_per_token": 1.003,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3_akuru_4096": {
+      "tokens": 69,
+      "bytes_per_token": 5.174,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama3_akuru_4096": {
+      "tokens": 68,
+      "bytes_per_token": 5.25,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    }
+  },
+  "punctuation_and_numerals": {
+    "o200k": {
+      "tokens": 274,
+      "bytes_per_token": 1.164,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama4": {
+      "tokens": 154,
+      "bytes_per_token": 2.071,
+      "utf8_split_pct": 34.31,
+      "syllable_split_pct": 98.04,
+      "roundtrip_pct": 100.0
+    },
+    "qwen35": {
+      "tokens": 167,
+      "bytes_per_token": 1.91,
+      "utf8_split_pct": 2.94,
+      "syllable_split_pct": 72.55,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3": {
+      "tokens": 279,
+      "bytes_per_token": 1.143,
+      "utf8_split_pct": 84.31,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "gemma3": {
+      "tokens": 151,
+      "bytes_per_token": 2.113,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 64.71,
+      "roundtrip_pct": 100.0
+    },
+    "sarvam1": {
+      "tokens": 313,
+      "bytes_per_token": 1.019,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3_akuru_4096": {
+      "tokens": 100,
+      "bytes_per_token": 3.19,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama3_akuru_4096": {
+      "tokens": 79,
+      "bytes_per_token": 4.038,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    }
+  },
+  "misspelled_10pct_dropped_fili": {
+    "o200k": {
+      "tokens": 51190,
+      "bytes_per_token": 1.006,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama4": {
+      "tokens": 24672,
+      "bytes_per_token": 2.087,
+      "utf8_split_pct": 40.06,
+      "syllable_split_pct": 98.6,
+      "roundtrip_pct": 100.0
+    },
+    "qwen35": {
+      "tokens": 23227,
+      "bytes_per_token": 2.217,
+      "utf8_split_pct": 5.62,
+      "syllable_split_pct": 77.12,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3": {
+      "tokens": 47618,
+      "bytes_per_token": 1.081,
+      "utf8_split_pct": 84.73,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "gemma3": {
+      "tokens": 17923,
+      "bytes_per_token": 2.873,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 65.06,
+      "roundtrip_pct": 100.0
+    },
+    "sarvam1": {
+      "tokens": 51524,
+      "bytes_per_token": 0.999,
+      "utf8_split_pct": 100.0,
+      "syllable_split_pct": 100.0,
+      "roundtrip_pct": 100.0
+    },
+    "qwen3_akuru_4096": {
+      "tokens": 8639,
+      "bytes_per_token": 5.96,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    },
+    "llama3_akuru_4096": {
+      "tokens": 8554,
+      "bytes_per_token": 6.019,
+      "utf8_split_pct": 0.0,
+      "syllable_split_pct": 0.0,
+      "roundtrip_pct": 100.0
+    }
+  }
+}

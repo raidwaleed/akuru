@@ -1,0 +1,572 @@
+{
+  "probe_sentence": "ދިވެހިރާއްޖޭގެ ވެރިރަށަކީ މާލެއެވެ.",
+  "probe_utf8_bytes": 67,
+  "deployed_dhivehi_models": {
+    "candidate_text_repos_scanned": 50,
+    "models_with_tokenizer_json": 34,
+    "status_breakdown": {
+      "unk_erasure": 7,
+      "efficient_thaana": 11,
+      "fragmented_thaana": 14,
+      "byte_fallback": 2
+    },
+    "pretokenizer_breakdown": {
+      "unknown": 15,
+      "other": 9,
+      "mark_aware_regex": 2,
+      "letters_only_regex": 3,
+      "letters_only_bytelevel_default": 5
+    },
+    "models": [
+      {
+        "repo": "nomic-ai/nomic-embed-text-v2-moe",
+        "pipeline_tag": "sentence-similarity",
+        "downloads_30d": 470269,
+        "vocab_size": 250002,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 7,
+        "probe_unks": 3,
+        "roundtrip_ok": false,
+        "thaana_vocab_direct": 0,
+        "status": "unk_erasure"
+      },
+      {
+        "repo": "google/madlad400-3b-mt",
+        "pipeline_tag": "translation",
+        "downloads_30d": 98047,
+        "vocab_size": 256000,
+        "pretokenizer_class": "other",
+        "probe_tokens": 13,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 1256,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "google/madlad400-10b-mt",
+        "pipeline_tag": "translation",
+        "downloads_30d": 8798,
+        "vocab_size": 256000,
+        "pretokenizer_class": "other",
+        "probe_tokens": 13,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 1256,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "jbochi/madlad400-3b-mt",
+        "pipeline_tag": "translation",
+        "downloads_30d": 1673,
+        "vocab_size": 256000,
+        "pretokenizer_class": "other",
+        "probe_tokens": 13,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 1256,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "inclusionAI/SingGuard-NSFA-0.8B",
+        "pipeline_tag": "image-text-to-text",
+        "downloads_30d": 1538,
+        "vocab_size": 248081,
+        "pretokenizer_class": "mark_aware_regex",
+        "probe_tokens": 29,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 0,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "google/madlad400-7b-mt",
+        "pipeline_tag": "translation",
+        "downloads_30d": 1536,
+        "vocab_size": 256000,
+        "pretokenizer_class": "other",
+        "probe_tokens": 13,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 1256,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "inclusionAI/SingGuard-NSFA-4B",
+        "pipeline_tag": "image-text-to-text",
+        "downloads_30d": 1502,
+        "vocab_size": 248081,
+        "pretokenizer_class": "mark_aware_regex",
+        "probe_tokens": 29,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 0,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "google/madlad400-7b-mt-bt",
+        "pipeline_tag": "translation",
+        "downloads_30d": 855,
+        "vocab_size": 256000,
+        "pretokenizer_class": "other",
+        "probe_tokens": 13,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 1256,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "jbochi/madlad400-7b-mt-bt",
+        "pipeline_tag": "translation",
+        "downloads_30d": 846,
+        "vocab_size": 256000,
+        "pretokenizer_class": "other",
+        "probe_tokens": 13,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 1256,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "olaverse/MIST-QG-1.1",
+        "pipeline_tag": "text-generation",
+        "downloads_30d": 586,
+        "vocab_size": 248077,
+        "pretokenizer_class": "letters_only_regex",
+        "probe_tokens": 34,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 0,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "olaverse/MIST-QG-1.0",
+        "pipeline_tag": "text-generation",
+        "downloads_30d": 404,
+        "vocab_size": 248077,
+        "pretokenizer_class": "letters_only_regex",
+        "probe_tokens": 34,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 0,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "Metabaron6/IronJean-v2-ModernBERT-WAF",
+        "pipeline_tag": "text-classification",
+        "downloads_30d": 400,
+        "vocab_size": 50391,
+        "pretokenizer_class": "letters_only_bytelevel_default",
+        "probe_tokens": 67,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 0,
+        "status": "byte_fallback"
+      },
+      {
+        "repo": "google/madlad400-8b-lm",
+        "pipeline_tag": "text-generation",
+        "downloads_30d": 326,
+        "vocab_size": 256000,
+        "pretokenizer_class": "other",
+        "probe_tokens": 13,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 1256,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "shahukareem/dhivehi-roberta-base",
+        "pipeline_tag": "fill-mask",
+        "downloads_30d": 170,
+        "vocab_size": 17352,
+        "pretokenizer_class": "letters_only_bytelevel_default",
+        "probe_tokens": 32,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 0,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "alakxender/dhivehi-quick-spell-check-t5",
+        "pipeline_tag": null,
+        "downloads_30d": 89,
+        "vocab_size": 32000,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 5,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 29762,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "alakxender/gemma-3-270m-dhivehi-ctx",
+        "pipeline_tag": "text-generation",
+        "downloads_30d": 49,
+        "vocab_size": 262145,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 27,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 104,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "alakxender/t5-dhivehi-typo-corrector-asr",
+        "pipeline_tag": null,
+        "downloads_30d": 47,
+        "vocab_size": 32000,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 5,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 29762,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "alakxender/dhivehi-nougat-small-dv01-01",
+        "pipeline_tag": "image-text-to-text",
+        "downloads_30d": 46,
+        "vocab_size": 50000,
+        "pretokenizer_class": "letters_only_bytelevel_default",
+        "probe_tokens": 3584,
+        "probe_unks": 0,
+        "roundtrip_ok": false,
+        "thaana_vocab_direct": 0,
+        "status": "unk_erasure"
+      },
+      {
+        "repo": "alakxender/gemma-3-270m-dhivehi-pt",
+        "pipeline_tag": "text-generation",
+        "downloads_30d": 34,
+        "vocab_size": 262145,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 27,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 104,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "alakxender/t5-dhivehi-title-generation-xs",
+        "pipeline_tag": null,
+        "downloads_30d": 29,
+        "vocab_size": 32000,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 5,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 29762,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "Neobe/dhivehi-en-mt5-large-paragraph",
+        "pipeline_tag": "translation",
+        "downloads_30d": 28,
+        "vocab_size": 250100,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 27,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 108,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "Neobe/en-dhivehi-mt5-large-paragraph",
+        "pipeline_tag": "translation",
+        "downloads_30d": 27,
+        "vocab_size": 250100,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 27,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 108,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "Neobe/en-dhivehi-mt5-large-sentence",
+        "pipeline_tag": "translation",
+        "downloads_30d": 23,
+        "vocab_size": 250100,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 27,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 108,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "alakxender/dhivehi-nougat-base",
+        "pipeline_tag": "image-text-to-text",
+        "downloads_30d": 21,
+        "vocab_size": 50000,
+        "pretokenizer_class": "letters_only_bytelevel_default",
+        "probe_tokens": 4096,
+        "probe_unks": 0,
+        "roundtrip_ok": false,
+        "thaana_vocab_direct": 0,
+        "status": "unk_erasure"
+      },
+      {
+        "repo": "politecat314/dhivehi-transliteration",
+        "pipeline_tag": null,
+        "downloads_30d": 21,
+        "vocab_size": 32100,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 128,
+        "probe_unks": 0,
+        "roundtrip_ok": false,
+        "thaana_vocab_direct": 15661,
+        "status": "unk_erasure"
+      },
+      {
+        "repo": "hahsm/qwen2.5-3b-dhivehi",
+        "pipeline_tag": "text-generation",
+        "downloads_30d": 17,
+        "vocab_size": 155634,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 9,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 3969,
+        "status": "efficient_thaana"
+      },
+      {
+        "repo": "mohamedrayyan/gemma-e4b-dhivehi-lora-v1",
+        "pipeline_tag": "text-generation",
+        "downloads_30d": 16,
+        "vocab_size": 262144,
+        "pretokenizer_class": "other",
+        "probe_tokens": 27,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 104,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "alakxender/e5-dhivehi-articles-mnr",
+        "pipeline_tag": "sentence-similarity",
+        "downloads_30d": 14,
+        "vocab_size": 258002,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 9,
+        "probe_unks": 1,
+        "roundtrip_ok": false,
+        "thaana_vocab_direct": 8000,
+        "status": "unk_erasure"
+      },
+      {
+        "repo": "Neobe/en-dhivehi-qwen3-4b-lora-sentence",
+        "pipeline_tag": "translation",
+        "downloads_30d": 14,
+        "vocab_size": 151669,
+        "pretokenizer_class": "letters_only_regex",
+        "probe_tokens": 59,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 0,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "alakxender/dhivehi-gpt2-base",
+        "pipeline_tag": null,
+        "downloads_30d": 12,
+        "vocab_size": 50258,
+        "pretokenizer_class": "letters_only_bytelevel_default",
+        "probe_tokens": 67,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 0,
+        "status": "byte_fallback"
+      },
+      {
+        "repo": "alakxender/gemma-3-270m-dhivehi-text-classifier",
+        "pipeline_tag": "text-generation",
+        "downloads_30d": 11,
+        "vocab_size": 262145,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 27,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 104,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "Neobe/dhivehi-en-mt5-large-sentence",
+        "pipeline_tag": "translation",
+        "downloads_30d": 11,
+        "vocab_size": 250100,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 27,
+        "probe_unks": 0,
+        "roundtrip_ok": true,
+        "thaana_vocab_direct": 108,
+        "status": "fragmented_thaana"
+      },
+      {
+        "repo": "alakxender/dhivehi-bert-mlm",
+        "pipeline_tag": "fill-mask",
+        "downloads_30d": 10,
+        "vocab_size": 32000,
+        "pretokenizer_class": "other",
+        "probe_tokens": 8,
+        "probe_unks": 1,
+        "roundtrip_ok": false,
+        "thaana_vocab_direct": 31995,
+        "status": "unk_erasure"
+      },
+      {
+        "repo": "Xeolex/nllb-dhivehi-english-cleaned-best",
+        "pipeline_tag": "translation",
+        "downloads_30d": 10,
+        "vocab_size": 256205,
+        "pretokenizer_class": "unknown",
+        "probe_tokens": 17,
+        "probe_unks": 7,
+        "roundtrip_ok": false,
+        "thaana_vocab_direct": 1,
+        "status": "unk_erasure"
+      }
+    ]
+  },
+  "top_textgen_models": {
+    "models_classified": 70,
+    "counts_by_class": {
+      "letters_only_bytelevel_default": 5,
+      "mark_aware_regex": 16,
+      "letters_only_regex": 41,
+      "other": 6,
+      "bytelevel_no_regex": 1,
+      "sentencepiece_metaspace": 1
+    },
+    "letters_only_repo_pct": 65.7,
+    "letters_only_download_pct": 72.7,
+    "mark_aware_repo_pct": 22.9,
+    "sample_models": [
+      {
+        "repo": "openai-community/gpt2",
+        "downloads_30d": 27619073,
+        "pretokenizer_class": "letters_only_bytelevel_default"
+      },
+      {
+        "repo": "deepseek-ai/DeepSeek-V3.2",
+        "downloads_30d": 14078806,
+        "pretokenizer_class": "mark_aware_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-14B",
+        "downloads_30d": 11411551,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-0.6B",
+        "downloads_30d": 10168999,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-4B-Instruct-2507",
+        "downloads_30d": 10117610,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "openai/gpt-oss-20b",
+        "downloads_30d": 5026457,
+        "pretokenizer_class": "mark_aware_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-8B",
+        "downloads_30d": 4805019,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "dphn/dolphin-2.9.1-yi-1.5-34b",
+        "downloads_30d": 4801859,
+        "pretokenizer_class": "other"
+      },
+      {
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "downloads_30d": 4738591,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-32B",
+        "downloads_30d": 3957398,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+        "downloads_30d": 3609439,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "downloads_30d": 3177233,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-4B",
+        "downloads_30d": 3125688,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+        "downloads_30d": 2450848,
+        "pretokenizer_class": "mark_aware_regex"
+      },
+      {
+        "repo": "deepseek-ai/DeepSeek-R1",
+        "downloads_30d": 2325523,
+        "pretokenizer_class": "mark_aware_regex"
+      },
+      {
+        "repo": "Qwen/Qwen2.5-3B-Instruct",
+        "downloads_30d": 2160502,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-1.7B",
+        "downloads_30d": 1782071,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+        "downloads_30d": 1664976,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "openai/gpt-oss-120b",
+        "downloads_30d": 1579857,
+        "pretokenizer_class": "mark_aware_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-14B-AWQ",
+        "downloads_30d": 1578663,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "downloads_30d": 1515315,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-14B-FP8",
+        "downloads_30d": 1513384,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "trl-internal-testing/tiny-Qwen3ForCausalLM",
+        "downloads_30d": 1481569,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+        "downloads_30d": 1473325,
+        "pretokenizer_class": "letters_only_regex"
+      },
+      {
+        "repo": "joshuaswarren/SelfForge-35B",
+        "downloads_30d": 1407615,
+        "pretokenizer_class": "mark_aware_regex"
+      }
+    ]
+  }
+}

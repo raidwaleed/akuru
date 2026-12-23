@@ -1,0 +1,307 @@
+{
+  "architecture": {
+    "model": "MiniLlamaLM (RMSNorm, SwiGLU, tied embeddings, causal SDPA)",
+    "parameters": 2582208,
+    "vocab_size": 4096,
+    "d_model": 192,
+    "n_layers": 4,
+    "n_heads": 4,
+    "d_ff": 512,
+    "seq_len": 128,
+    "batch_size": 16,
+    "total_steps": 250,
+    "total_tokens_per_run": 512000,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "eval_corpora": {
+    "wiki_dv_eval_bytes": 130526,
+    "ntrex_dv_eval_bytes": 108284
+  },
+  "elapsed_seconds": 435.77,
+  "arms": {
+    "arm_a_no_pM": {
+      "name": "Arm A: cl100k regex (no \\p{M}) + byte BPE",
+      "model_vocab_size": 4096,
+      "learned_vocab_size": 1645,
+      "train_bytes_per_token": 3.2699,
+      "equal_bytes_step": 250,
+      "equal_tokens_bytes_seen": 1674166,
+      "summary": {
+        "equal_tokens_wiki_bpb": {
+          "mean": 2.104,
+          "std": 0.1537
+        },
+        "equal_tokens_ntrex_bpb": {
+          "mean": 1.5484,
+          "std": 0.089
+        },
+        "equal_bytes_wiki_bpb": {
+          "mean": 2.104,
+          "std": 0.1537
+        },
+        "equal_bytes_ntrex_bpb": {
+          "mean": 1.5484,
+          "std": 0.089
+        },
+        "decode_bytes_per_sec": {
+          "mean": 1048.7,
+          "std": 109.8776
+        },
+        "decode_tokens_per_sec": {
+          "mean": 340.7667,
+          "std": 35.9406
+        }
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "equal_bytes_step": 250,
+          "equal_bytes_wiki_bpb": 2.2812,
+          "equal_bytes_ntrex_bpb": 1.6509,
+          "equal_tokens_wiki_bpb": 2.2812,
+          "equal_tokens_ntrex_bpb": 1.6509,
+          "decode_bytes_per_sec": 922.2,
+          "decode_tokens_per_sec": 299.6
+        },
+        {
+          "seed": 43,
+          "equal_bytes_step": 250,
+          "equal_bytes_wiki_bpb": 2.0237,
+          "equal_bytes_ntrex_bpb": 1.5035,
+          "equal_tokens_wiki_bpb": 2.0237,
+          "equal_tokens_ntrex_bpb": 1.5035,
+          "decode_bytes_per_sec": 1120.4,
+          "decode_tokens_per_sec": 356.8
+        },
+        {
+          "seed": 44,
+          "equal_bytes_step": 250,
+          "equal_bytes_wiki_bpb": 2.007,
+          "equal_bytes_ntrex_bpb": 1.4909,
+          "equal_tokens_wiki_bpb": 2.007,
+          "equal_tokens_ntrex_bpb": 1.4909,
+          "decode_bytes_per_sec": 1103.5,
+          "decode_tokens_per_sec": 365.9
+        }
+      ]
+    },
+    "arm_b_with_pM": {
+      "name": "Arm B: o200k regex (+\\p{M}) + byte BPE",
+      "model_vocab_size": 4096,
+      "learned_vocab_size": 4096,
+      "train_bytes_per_token": 6.496,
+      "equal_bytes_step": 126,
+      "equal_tokens_bytes_seen": 3325947,
+      "summary": {
+        "equal_tokens_wiki_bpb": {
+          "mean": 1.8745,
+          "std": 0.004
+        },
+        "equal_tokens_ntrex_bpb": {
+          "mean": 1.3972,
+          "std": 0.0069
+        },
+        "equal_bytes_wiki_bpb": {
+          "mean": 1.9817,
+          "std": 0.0102
+        },
+        "equal_bytes_ntrex_bpb": {
+          "mean": 1.4702,
+          "std": 0.0113
+        },
+        "decode_bytes_per_sec": {
+          "mean": 363.6333,
+          "std": 6.901
+        },
+        "decode_tokens_per_sec": {
+          "mean": 358.0333,
+          "std": 6.801
+        }
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "equal_bytes_step": 126,
+          "equal_bytes_wiki_bpb": 1.99,
+          "equal_bytes_ntrex_bpb": 1.4788,
+          "equal_tokens_wiki_bpb": 1.8716,
+          "equal_tokens_ntrex_bpb": 1.3997,
+          "decode_bytes_per_sec": 356.8,
+          "decode_tokens_per_sec": 351.3
+        },
+        {
+          "seed": 43,
+          "equal_bytes_step": 126,
+          "equal_bytes_wiki_bpb": 1.9849,
+          "equal_bytes_ntrex_bpb": 1.4743,
+          "equal_tokens_wiki_bpb": 1.8729,
+          "equal_tokens_ntrex_bpb": 1.4026,
+          "decode_bytes_per_sec": 363.5,
+          "decode_tokens_per_sec": 357.9
+        },
+        {
+          "seed": 44,
+          "equal_bytes_step": 126,
+          "equal_bytes_wiki_bpb": 1.9703,
+          "equal_bytes_ntrex_bpb": 1.4574,
+          "equal_tokens_wiki_bpb": 1.879,
+          "equal_tokens_ntrex_bpb": 1.3894,
+          "decode_bytes_per_sec": 370.6,
+          "decode_tokens_per_sec": 364.9
+        }
+      ]
+    },
+    "arm_c_akuru": {
+      "name": "Arm C: akuru Syllable-Aligned Protected BPE",
+      "model_vocab_size": 4096,
+      "learned_vocab_size": 4096,
+      "train_bytes_per_token": 6.8262,
+      "equal_bytes_step": 120,
+      "equal_tokens_bytes_seen": 3495029,
+      "summary": {
+        "equal_tokens_wiki_bpb": {
+          "mean": 1.8341,
+          "std": 0.0154
+        },
+        "equal_tokens_ntrex_bpb": {
+          "mean": 1.3579,
+          "std": 0.0057
+        },
+        "equal_bytes_wiki_bpb": {
+          "mean": 1.9651,
+          "std": 0.0143
+        },
+        "equal_bytes_ntrex_bpb": {
+          "mean": 1.4358,
+          "std": 0.0028
+        },
+        "decode_bytes_per_sec": {
+          "mean": 347.7667,
+          "std": 43.4172
+        },
+        "decode_tokens_per_sec": {
+          "mean": 347.7667,
+          "std": 43.4172
+        }
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "equal_bytes_step": 120,
+          "equal_bytes_wiki_bpb": 1.9614,
+          "equal_bytes_ntrex_bpb": 1.4389,
+          "equal_tokens_wiki_bpb": 1.8392,
+          "equal_tokens_ntrex_bpb": 1.3595,
+          "decode_bytes_per_sec": 387.3,
+          "decode_tokens_per_sec": 387.3
+        },
+        {
+          "seed": 43,
+          "equal_bytes_step": 120,
+          "equal_bytes_wiki_bpb": 1.9809,
+          "equal_bytes_ntrex_bpb": 1.435,
+          "equal_tokens_wiki_bpb": 1.8463,
+          "equal_tokens_ntrex_bpb": 1.3626,
+          "decode_bytes_per_sec": 301.3,
+          "decode_tokens_per_sec": 301.3
+        },
+        {
+          "seed": 44,
+          "equal_bytes_step": 120,
+          "equal_bytes_wiki_bpb": 1.953,
+          "equal_bytes_ntrex_bpb": 1.4335,
+          "equal_tokens_wiki_bpb": 1.8168,
+          "equal_tokens_ntrex_bpb": 1.3516,
+          "decode_bytes_per_sec": 354.7,
+          "decode_tokens_per_sec": 354.7
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "akuru_vs_no_pM_equal_tokens_wiki": {
+      "diff_bpb": -0.2699,
+      "rel_pct": -12.83,
+      "seed_diffs": [
+        -0.442,
+        -0.1774,
+        -0.1902
+      ],
+      "verdict": "arm_c_akuru_better"
+    },
+    "akuru_vs_no_pM_equal_tokens_ntrex": {
+      "diff_bpb": -0.1905,
+      "rel_pct": -12.31,
+      "seed_diffs": [
+        -0.2914,
+        -0.1409,
+        -0.1393
+      ],
+      "verdict": "arm_c_akuru_better"
+    },
+    "akuru_vs_no_pM_equal_bytes_wiki": {
+      "diff_bpb": -0.1389,
+      "rel_pct": -6.6,
+      "seed_diffs": [
+        -0.3198,
+        -0.0428,
+        -0.054
+      ],
+      "verdict": "no_measurable_difference"
+    },
+    "akuru_vs_no_pM_equal_bytes_ntrex": {
+      "diff_bpb": -0.1126,
+      "rel_pct": -7.27,
+      "seed_diffs": [
+        -0.212,
+        -0.0685,
+        -0.0574
+      ],
+      "verdict": "arm_c_akuru_better"
+    },
+    "akuru_vs_with_pM_equal_tokens_wiki": {
+      "diff_bpb": -0.0404,
+      "rel_pct": -2.16,
+      "seed_diffs": [
+        -0.0324,
+        -0.0266,
+        -0.0622
+      ],
+      "verdict": "arm_c_akuru_better"
+    },
+    "akuru_vs_with_pM_equal_tokens_ntrex": {
+      "diff_bpb": -0.0393,
+      "rel_pct": -2.82,
+      "seed_diffs": [
+        -0.0402,
+        -0.04,
+        -0.0378
+      ],
+      "verdict": "arm_c_akuru_better"
+    },
+    "akuru_vs_with_pM_equal_bytes_wiki": {
+      "diff_bpb": -0.0166,
+      "rel_pct": -0.84,
+      "seed_diffs": [
+        -0.0286,
+        -0.004,
+        -0.0173
+      ],
+      "verdict": "arm_c_akuru_better"
+    },
+    "akuru_vs_with_pM_equal_bytes_ntrex": {
+      "diff_bpb": -0.0344,
+      "rel_pct": -2.34,
+      "seed_diffs": [
+        -0.0399,
+        -0.0393,
+        -0.0239
+      ],
+      "verdict": "arm_c_akuru_better"
+    }
+  }
+}

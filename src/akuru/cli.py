@@ -247,18 +247,58 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="akuru", description="Dhivehi (Thaana) LLM Tokenizer Benchmark")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_run = sub.add_parser("run", help="Run the full v0.2.0 benchmark and write results/")
+    p_run = sub.add_parser("run", help="Run the full tokenizer benchmark and write results/")
     p_run.add_argument("--data-dir", type=Path, default=Path("data"))
     p_run.add_argument("--results-dir", type=Path, default=Path("results"))
 
     p_ins = sub.add_parser("inspect", help="Inspect how tokenizers split a Dhivehi phrase")
     p_ins.add_argument("text", type=str)
 
+    p_patch = sub.add_parser("patch", help="Build a native Hugging Face tokenizer.json with Thaana Ranked Blocks")
+    p_patch.add_argument("--base", choices=["qwen3", "llama3"], default="qwen3")
+    p_patch.add_argument("--train-file", type=Path, default=Path("data/wiki_dv_train.txt"))
+    p_patch.add_argument("--out", type=Path, default=None)
+    p_patch.add_argument("--budget", type=int, default=4096)
+
+    p_cen = sub.add_parser("census", help="Audit deployed Dhivehi models & top text-gen models on Hugging Face Hub")
+    p_cen.add_argument("--out", type=Path, default=Path("results/hf_census.json"))
+
+    p_lm = sub.add_parser("eval-lm", help="Run 3-arm x 3-seed from-scratch causal LM Bits-Per-Byte validation")
+    p_lm.add_argument("--data-dir", type=Path, default=Path("data"))
+    p_lm.add_argument("--out", type=Path, default=Path("results/lm_bpb.json"))
+    p_lm.add_argument("--steps", type=int, default=350)
+
     args = parser.parse_args(argv)
     if args.cmd == "run":
         run_full_benchmark(args.data_dir, args.results_dir)
     elif args.cmd == "inspect":
         inspect_text(args.text)
+    elif args.cmd == "patch":
+        from akuru.hf_patch import build_native_llama3_thaana_tokenizer, build_native_qwen3_thaana_tokenizer
+
+        out_p = args.out or Path(f"results/patches/akuru_{args.base}_thaana_{args.budget}.json")
+        fn = build_native_qwen3_thaana_tokenizer if args.base == "qwen3" else build_native_llama3_thaana_tokenizer
+        info = fn(args.train_file, out_p, added_budget=args.budget)
+        print(json.dumps(info, indent=2))
+    elif args.cmd == "census":
+        from akuru.census import run_hf_census
+
+        res = run_hf_census(args.out)
+        print(json.dumps({
+            "deployed_dhivehi": res["deployed_dhivehi_models"]["status_breakdown"],
+            "top_textgen_letters_only_pct": res["top_textgen_models"]["letters_only_repo_pct"],
+        }, indent=2))
+    elif args.cmd == "eval-lm":
+        from akuru.lm_eval import run_model_level_bpb_experiment
+
+        res = run_model_level_bpb_experiment(
+            wiki_train_path=args.data_dir / "wiki_dv_train.txt",
+            wiki_eval_path=args.data_dir / "wiki_dv_eval.txt",
+            ntrex_dv_path=args.data_dir / "ntrex128/div.txt",
+            out_path=args.out,
+            total_steps=args.steps,
+        )
+        print(json.dumps(res["comparisons"], indent=2))
     return 0
 
 

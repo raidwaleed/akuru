@@ -9,3 +9,4 @@ build/
 data/wiki_dv_train.txt
 data/wiki_dv_eval.txt
 results/patches/akuru_qwen3_thaana_4096.json
+results/patches/akuru_llama3_thaana_4096.json

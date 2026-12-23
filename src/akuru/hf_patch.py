@@ -73,16 +73,16 @@ def _patch_qwen3_regex_thaana_only(pat: str) -> str:
     return patched
 
 
-def build_native_qwen3_thaana_tokenizer(
+def build_native_hf_thaana_tokenizer(
     wiki_train_path: Path,
     out_path: Path,
     added_budget: int = 4096,
     base_repo: str = "Qwen/Qwen3-8B",
 ) -> dict[str, Any]:
-    """Build a 100% standard Hugging Face tokenizer.json extending Qwen3 with Ranked Thaana Blocks.
+    """Build a 100% standard Hugging Face tokenizer.json extending Qwen3 or Llama 3.1 with Ranked Thaana Blocks.
 
     Architecture inside native BPE merges:
-      - Base Qwen3 vocab & merges kept untouched (IDs 0..N-1)
+      - Base vocab & merges kept untouched (IDs 0..N-1)
       - Thaana-only regex repair (zero change to non-Thaana languages)
       - Block 0: all missing Thaana single-codepoint merges (0xDE + 0x80..0xBF)
       - Block 1: ALL 429 canonical (consonant + fili) syllable merges (100% coverage guarantee)
@@ -180,6 +180,32 @@ def build_native_qwen3_thaana_tokenizer(
         "block1_syllable_merges": block1_added,
         "block2_learned_merges": block2_added,
     }
+
+
+def build_native_qwen3_thaana_tokenizer(
+    wiki_train_path: Path,
+    out_path: Path,
+    added_budget: int = 4096,
+) -> dict[str, Any]:
+    return build_native_hf_thaana_tokenizer(
+        wiki_train_path=wiki_train_path,
+        out_path=out_path,
+        added_budget=added_budget,
+        base_repo="Qwen/Qwen3-8B",
+    )
+
+
+def build_native_llama3_thaana_tokenizer(
+    wiki_train_path: Path,
+    out_path: Path,
+    added_budget: int = 4096,
+) -> dict[str, Any]:
+    return build_native_hf_thaana_tokenizer(
+        wiki_train_path=wiki_train_path,
+        out_path=out_path,
+        added_budget=added_budget,
+        base_repo="unsloth/Meta-Llama-3.1-8B",
+    )
 
 
 def verify_native_qwen3_patch(

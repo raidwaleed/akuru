@@ -39,10 +39,10 @@
         <div class="space-y-1">
           <div class="flex items-center gap-2.5 flex-wrap">
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight">akuru · <span class="rtl-thaana">އަކުރު</span></h1>
-            <span class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] font-medium">v0.2.0 · 24 Models · 13 Languages · NTREX-128</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] font-medium">v0.3.0 · 24 Models · 13 Langs · 3-Seed Neural LM BPB · HF Census</span>
           </div>
           <p class="text-sm text-[var(--muted-foreground)] max-w-3xl">
-            Extending 2026 tokenization science (Regmi et al., Chaudhary, Ancoda, SuperBPE) to <strong>Dhivehi (Thaana)</strong> — proving Thaana hits the <strong>#1 highest pre-tokenization shatter ceiling (6.89×)</strong> of any whitespace-delimited script on Earth, auditing 24 production models, and shipping a <strong>zero-wrapper native Hugging Face Qwen3 repair</strong> with <strong>0 / 23,964</strong> cross-lingual regressions.
+            Extending 2026 tokenization science (Regmi et al., Chaudhary, Ancoda, SuperBPE) to <strong>Dhivehi (Thaana)</strong> — proving Thaana hits the <strong>#1 highest pre-tokenization shatter ceiling (6.89×)</strong> of any whitespace-delimited script on Earth, auditing deployed HF Dhivehi models, shipping <strong>zero-wrapper native HF Qwen3 &amp; Llama 3.1 repairs</strong> (<strong>0 / 23,964</strong> cross-lingual diffs), and confirming <strong>−2.82% / −12.31% lower held-out Bits Per Byte</strong> in from-scratch causal Transformers.
           </p>
         </div>
       </div>
@@ -55,19 +55,19 @@
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Beats Malayalam (6.06×) · 49.7% Mn marks</div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">GPT-4o &amp; gpt-oss Tax</div>
-          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--warning)">10.95×</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">15/22 lossless LLMs have 0 Thaana tokens</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Deployed HF Dhivehi Broken</div>
+          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--warning)">67.6%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">23/34 models fragmented or &lt;unk&gt; erasing</div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Native HF Qwen3 + akuru</div>
-          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--success)">1.49×</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">9.99× → 1.49× · Rényi 0.713 · 0% splits</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Native HF Qwen3 &amp; Llama 3.1</div>
+          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--success)">1.49× / 1.50×</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">0 / 23,964 diffs across 12 non-Thaana langs</div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">12-Lang Token-ID Invariance</div>
-          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--primary)">0 / 23,964</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Zero diffs across all 12 non-Thaana langs</div>
+          <div class="text-xs text-[var(--muted-foreground)]">From-Scratch LM BPB Gain</div>
+          <div class="text-2xl font-bold tabular-nums mt-0.5" style="color: var(--primary)">−12.3% / −2.8%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">vs no-\p{M} &amp; +\p{M} byte BPE (3/3 seeds)</div>
         </div>
       </div>
     </header>
@@ -75,10 +75,11 @@
     <!-- Navigation Tabs -->
     <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" role="tablist">
       <button data-tab="leaderboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">1. Leaderboard (24 Models)</button>
-      <button data-tab="ceilings" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">2. 2026 Shatter Ceiling &amp; Sweep</button>
-      <button data-tab="anatomy" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">3. Token Anatomy &amp; Qwen 3→3.5</button>
-      <button data-tab="parity" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">4. 13-Lang Gini Parity</button>
-      <button data-tab="fix" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">5. Native HF Patch &amp; SuperBPE</button>
+      <button data-tab="ceilings" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">2. Shatter Ceiling &amp; Sweep</button>
+      <button data-tab="lm" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">3. Neural LM BPB &amp; HF Census</button>
+      <button data-tab="anatomy" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">4. Token Anatomy &amp; Qwen 3→3.5</button>
+      <button data-tab="parity" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">5. 13-Lang Gini Parity</button>
+      <button data-tab="fix" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition cursor-pointer">6. Native HF Patches &amp; SuperBPE</button>
     </nav>
 
     <!-- TAB 1: LEADERBOARD -->
@@ -306,8 +307,73 @@
       </div>
     </section>
 
+    <!-- TAB: NEURAL LM BPB, HF ECOSYSTEM CENSUS & STRESS TESTS -->
+    <section id="tab-lm" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-semibold">From-Scratch Causal LM Validation (3 Arms × 3 Seeds)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Identical 2.0M-param Llama-style Transformers trained from scratch on Dhivehi Wikipedia (vocab 4,096). Lower UTF-8 Bits Per Byte (BPB) is better. Arm A exhausts all possible merges at just 1,645/4,096 tokens.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-2 font-medium">Arm (3-seed mean)</th>
+                  <th class="py-2 px-1.5 text-right font-medium">|V|</th>
+                  <th class="py-2 px-1.5 text-right font-medium">Eq-Tok Wiki</th>
+                  <th class="py-2 px-1.5 text-right font-medium">Eq-Tok News</th>
+                  <th class="py-2 pl-1.5 text-right font-medium">Eq-Byte News</th>
+                </tr>
+              </thead>
+              <tbody id="lm-table-body" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div><strong>vs cl100k (no \p{M}):</strong> <span style="color:var(--success)" class="font-semibold">−12.83% Wiki / −12.31% News</span> at equal compute; <span style="color:var(--success)" class="font-semibold">−7.27% News</span> at equal bytes (48% of compute).</div>
+            <div><strong>vs o200k (+\p{M} byte BPE):</strong> <span style="color:var(--success)" class="font-semibold">−2.16% Wiki / −2.82% News</span> at equal compute AND <span style="color:var(--success)" class="font-semibold">−2.34% News</span> at equal bytes — winning on <strong>every seed (12/12)</strong>!</div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-semibold">Live Hugging Face Hub Dhivehi Ecosystem Census</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Audited 34 deployed Dhivehi text models with <code class="text-[var(--code-foreground)]">tokenizer.json</code> + top 70 text-generation models (Dec 2026 live snapshot).</p>
+          </div>
+          <div id="census-bars" class="space-y-2"></div>
+          <div class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div><strong>Silent erasure in production:</strong> <code class="text-[var(--code-foreground)]">nomic-ai/nomic-embed-text-v2-moe</code> tags <code class="text-[var(--code-foreground)]">dv</code> yet maps every Dhivehi word to <code class="text-[var(--code-foreground)]">&lt;unk&gt;</code>.</div>
+            <div><strong>Hidden default bug:</strong> <code class="text-[var(--code-foreground)]">shahukareem/dhivehi-roberta-base</code> inherited HF's <code class="text-[var(--code-foreground)]">ByteLevel(use_regex=True)</code> letters-only default (32 tokens for a 3-word sentence).</div>
+            <div><strong>Top HF text-gen ecosystem:</strong> <strong>65.7%</strong> of repos (<strong>72.7%</strong> of 30d downloads) still ship a letters-only <code class="text-[var(--code-foreground)]">\p{L}+</code> pre-tokenizer.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-semibold">5-Category Dhivehi Orthographic Stress-Test Suite</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Token counts (lower is better) across realistic Maldivian edge cases. Both native HF patches maintain <strong>0.0% syllable splits</strong> and <strong>100.0% round-trip</strong> across all 5 suites.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-right border-collapse min-w-[660px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 text-left font-medium">Stress Suite</th>
+                <th class="py-2 px-2 font-medium">GPT-4o (o200k)</th>
+                <th class="py-2 px-2 font-medium">Qwen 3.5</th>
+                <th class="py-2 px-2 font-medium">Gemma 3</th>
+                <th class="py-2 px-2 font-medium">Qwen 3 + akuru</th>
+                <th class="py-2 pl-2 font-medium">Llama 3.1 + akuru</th>
+              </tr>
+            </thead>
+            <tbody id="stress-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <footer class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2 pt-2">
-      <span>akuru (އަކުރު) v0.2.0 · 24 models · 13 NTREX-128 languages · 461 held-out Wikipedia articles</span>
+      <span>akuru (އަކުރު) v0.3.0 · 24 models · 13 NTREX-128 languages · 3-seed LM BPB · HF ecosystem census</span>
       <span>MIT License · github.com/raidwaleed/akuru</span>
     </footer>
   </div>
@@ -315,6 +381,7 @@
   <script>
     const LEADERBOARD = [
       { key:"qwen3_akuru", name:"Qwen 3 + akuru (+4k native HF)", org:"Alibaba + akuru", tax:1.49, fert:2.33, utf8:0.0, syl:0.0, mk:0.09, renyi:0.713, rt:100.0, ctx:68167, mode:"syllable_aware" },
+      { key:"llama3_akuru", name:"Llama 3.1 + akuru (+4k native HF)", org:"Meta + akuru", tax:1.50, fert:2.34, utf8:0.0, syl:0.0, mk:0.09, renyi:0.709, rt:100.0, ctx:67940, mode:"syllable_aware" },
       { key:"o200k_akuru", name:"o200k + akuru (+4k wrapper)", org:"OpenAI + akuru", tax:1.51, fert:2.31, utf8:0.0, syl:0.0, mk:0.09, renyi:0.710, rt:100.0, ctx:68786, mode:"syllable_aware" },
       { key:"mt5", name:"mT5", org:"Google", tax:3.18, fert:6.10, utf8:0.0, syl:61.3, mk:39.2, renyi:0.593, rt:100.0, ctx:26065, mode:"syllable_splitting" },
       { key:"gemma3", name:"Gemma 3", org:"Google", tax:3.63, fert:5.69, utf8:0.0, syl:64.4, mk:44.1, renyi:0.769, rt:100.0, ctx:27932, mode:"syllable_splitting" },
@@ -690,9 +757,62 @@
     }
     ["calc-budget","calc-words","calc-price"].forEach(id => document.getElementById(id).addEventListener("input", renderCalc));
 
+    function renderLMAndCensus() {
+      const lmRows = [
+        { name:"Arm A: cl100k (no \\p{M}) byte BPE", v:"1,645*", tw:"2.104 ± .154", tn:"1.548 ± .089", bn:"1.548 (s=250)", hi:"err" },
+        { name:"Arm B: o200k (+\\p{M}) byte BPE", v:"4,096", tw:"1.875 ± .004", tn:"1.397 ± .007", bn:"1.470 (s=126)", hi:"warn" },
+        { name:"Arm C: akuru Protected BPE", v:"4,096", tw:"1.834 ± .015", tn:"1.358 ± .006", bn:"1.436 (s=120)", hi:"ok" }
+      ];
+      document.getElementById("lm-table-body").innerHTML = lmRows.map(r => {
+        const col = r.hi==="ok" ? "var(--success)" : r.hi==="err" ? "var(--error)" : "var(--warning)";
+        return `<tr class="${r.hi==='ok'?'bg-[var(--content)] font-semibold':''}">
+          <td class="py-2 pr-2">${r.name}</td>
+          <td class="py-2 px-1.5 text-right font-mono">${r.v}</td>
+          <td class="py-2 px-1.5 text-right font-mono" style="color:${col}">${r.tw}</td>
+          <td class="py-2 px-1.5 text-right font-mono" style="color:${col}">${r.tn}</td>
+          <td class="py-2 pl-1.5 text-right font-mono" style="color:${col}">${r.bn}</td>
+        </tr>`;
+      }).join("");
+
+      const census = [
+        { label:"Fragmented Thaana (27–34 toks / 3-word sent)", count:14, pct:41.2, col:"var(--warning)" },
+        { label:"Efficient Thaana (MADLAD-400 / custom T5)", count:11, pct:32.4, col:"var(--success)" },
+        { label:"Silent <unk> Erasure (0% round-trip)", count:7, pct:20.6, col:"var(--error)" },
+        { label:"100% Raw UTF-8 Byte Fallback (67 toks)", count:2, pct:5.9, col:"var(--chart-4)" }
+      ];
+      document.getElementById("census-bars").innerHTML = census.map(c => `
+        <div class="space-y-0.5 text-xs">
+          <div class="flex justify-between">
+            <span>${c.label}</span>
+            <span class="font-mono tabular-nums">${c.count}/34 (${c.pct.toFixed(1)}%)</span>
+          </div>
+          <div class="h-3.5 rounded bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-r" style="width:${c.pct*2}%; max-width:100%; background:${c.col}; opacity:0.88"></div>
+          </div>
+        </div>`).join("");
+
+      const stress = [
+        { name:"Code-switching (Maldivian EN + DV)", o2:324, q35:183, g3:158, qa:108, la:102 },
+        { name:"Arabic tiki-jehi loanwords (U+0798–07A5)", o2:513, q35:259, g3:200, qa:73, la:73 },
+        { name:"Addu Southern dialect naa (ޱ, U+07B1)", o2:346, q35:186, g3:149, qa:69, la:68 },
+        { name:"Thaana punctuation (، ؛ ؟) & numerals", o2:274, q35:167, g3:151, qa:100, la:79 },
+        { name:"10% dropped-fili typing noise (200 sents)", o2:51190, q35:23227, g3:17923, qa:8639, la:8554 }
+      ];
+      document.getElementById("stress-body").innerHTML = stress.map(s => `
+        <tr>
+          <td class="py-1.5 pr-3 text-left font-medium">${s.name}</td>
+          <td class="py-1.5 px-2 font-mono tabular-nums" style="color:var(--error)">${s.o2.toLocaleString()}</td>
+          <td class="py-1.5 px-2 font-mono tabular-nums">${s.q35.toLocaleString()}</td>
+          <td class="py-1.5 px-2 font-mono tabular-nums">${s.g3.toLocaleString()}</td>
+          <td class="py-1.5 px-2 font-mono tabular-nums font-semibold" style="color:var(--success)">${s.qa.toLocaleString()}</td>
+          <td class="py-1.5 pl-2 font-mono tabular-nums font-semibold" style="color:var(--success)">${s.la.toLocaleString()}</td>
+        </tr>`).join("");
+    }
+
     setTab("leaderboard");
     renderLeaderboard();
     renderCeilings();
+    renderLMAndCensus();
     renderAnatomy();
     renderParity();
     renderFix();

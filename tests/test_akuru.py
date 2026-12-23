@@ -189,3 +189,45 @@ def test_v02_benchmark_artifacts_and_2026_findings() -> None:
     cl_drop = sw[0]["letters_only_fertility"] - sw[-1]["letters_only_fertility"]
     lm_drop = sw[0]["mark_aware_fertility"] - sw[-1]["mark_aware_fertility"]
     assert lm_drop > cl_drop * 1.5
+
+
+def test_v03_census_llama3_robustness_and_lm_bpb() -> None:
+    # 1. Native HF Llama 3.1 patch
+    lp = Path("results/llama3_hf_patch.json")
+    if lp.exists():
+        ld = json.loads(lp.read_text(encoding="utf-8"))["verification"]
+        assert ld["roundtrip_exact_rate"] == 1.0
+        assert ld["utf8_byte_split_rate"] == 0.0
+        assert ld["syllable_split_rate"] == 0.0
+        assert ld["non_thaana_invariance"]["total_mismatches"] == 0
+        assert ld["non_thaana_invariance"]["sentences_checked"] == 23964
+        assert ld["token_tax"] < 1.55
+
+    # 2. Hugging Face ecosystem census
+    cp = Path("results/hf_census.json")
+    if cp.exists():
+        cd = json.loads(cp.read_text(encoding="utf-8"))
+        assert cd["deployed_dhivehi_models"]["models_with_tokenizer_json"] >= 20
+        assert cd["top_textgen_models"]["letters_only_repo_pct"] > 50.0
+
+    # 3. 5-category orthographic stress-test suite
+    rp = Path("results/robustness.json")
+    if rp.exists():
+        rd = json.loads(rp.read_text(encoding="utf-8"))
+        for suite in ("code_switching", "arabic_tiki_jehi", "addu_southern_naa", "punctuation_and_numerals", "misspelled_10pct_dropped_fili"):
+            assert rd[suite]["qwen3_akuru_4096"]["syllable_split_pct"] == 0.0
+            assert rd[suite]["llama3_akuru_4096"]["syllable_split_pct"] == 0.0
+            assert rd[suite]["qwen3_akuru_4096"]["roundtrip_pct"] == 100.0
+            assert rd[suite]["llama3_akuru_4096"]["roundtrip_pct"] == 100.0
+
+    # 4. From-scratch 3-arm x 3-seed neural causal LM BPB validation
+    bp = Path("results/lm_bpb.json")
+    if bp.exists():
+        bd = json.loads(bp.read_text(encoding="utf-8"))
+        assert bd["arms"]["arm_a_no_pM"]["learned_vocab_size"] < 2000  # merge exhaustion
+        assert bd["arms"]["arm_c_akuru"]["learned_vocab_size"] == 4096
+        comps = bd["comparisons"]
+        assert comps["akuru_vs_no_pM_equal_tokens_ntrex"]["verdict"] == "arm_c_akuru_better"
+        assert comps["akuru_vs_with_pM_equal_tokens_ntrex"]["verdict"] == "arm_c_akuru_better"
+        assert comps["akuru_vs_with_pM_equal_bytes_ntrex"]["verdict"] == "arm_c_akuru_better"
+

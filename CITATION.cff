@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "akuru (އަކުރު): Measuring and Fixing How LLM Tokenizers Treat Dhivehi (Thaana Script)"
+message: "If you use this benchmark, tokenizer patches, or findings in your research, please cite it as below."
+type: software
+authors:
+  - family-names: Waleed
+    given-names: Raidh Shaaz
+    orcid: "https://orcid.org/0009-0003-8360-7835"
+repository-code: "https://github.com/raidwaleed/akuru"
+url: "https://raidwaleed.github.io/akuru/"
+license: MIT
+version: "0.3.0"
+date-released: "2026-12-23"
+keywords:
+  - tokenization
+  - dhivehi
+  - thaana
+  - bpe
+  - low-resource-nlp
+  - multilingual-llm
+  - pre-tokenization
+  - abugida
